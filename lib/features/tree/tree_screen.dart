@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/data/node.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/node_icons.dart';
 import '../../core/widgets/node_widgets.dart';
 
 /// Raaste tab — stack ke sabse upar wala node dikhata hai.
@@ -122,16 +123,27 @@ class _ChoiceViewState extends ConsumerState<_ChoiceView> {
       padding: const EdgeInsets.only(bottom: 24),
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-          child: Text(widget.node.nameHi ?? '',
-              style: Theme.of(context).textTheme.headlineMedium),
-        ),
-        if (widget.node.oneLineHi != null)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-            child: Text(widget.node.oneLineHi!,
-                style: Theme.of(context).textTheme.bodyLarge),
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              NodeIconBadge(node: widget.node, size: 54),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(widget.node.nameHi ?? '',
+                        style: Theme.of(context).textTheme.headlineMedium),
+                    if (widget.node.oneLineHi != null)
+                      Text(widget.node.oneLineHi!,
+                          style: Theme.of(context).textTheme.bodyLarge),
+                  ],
+                ),
+              ),
+            ],
           ),
+        ),
         GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -164,8 +176,7 @@ class _ChoiceViewState extends ConsumerState<_ChoiceView> {
             Card(
               child: ListTile(
                 minTileHeight: 56,
-                leading: Icon(AppIcons.swap,
-                    color: Theme.of(context).colorScheme.secondary),
+                leading: NodeIconBadge(node: alt, size: 42),
                 title: Text(alt.nameHi ?? alt.nameEn ?? ''),
                 subtitle: alt.oneLineHi != null ? Text(alt.oneLineHi!) : null,
                 trailing: const Icon(AppIcons.forward),
@@ -199,19 +210,21 @@ class _NodeCard extends ConsumerWidget {
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Icon(iconForType(node.type),
-                  size: 30, color: theme.colorScheme.primary),
-              const SizedBox(height: 8),
+              const SizedBox(height: 4),
+              NodeIconBadge(node: node, size: 62),
+              const SizedBox(height: 10),
               Text(node.nameHi ?? node.nameEn ?? '',
                   style: theme.textTheme.titleMedium,
+                  textAlign: TextAlign.center,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis),
               if (node.nameEn != null)
                 Text(node.nameEn!,
                     style: theme.textTheme.bodySmall
                         ?.copyWith(color: Colors.grey[700]),
+                    textAlign: TextAlign.center,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis),
               const Spacer(),
@@ -254,15 +267,26 @@ class _PathView extends ConsumerWidget {
       padding: const EdgeInsets.only(bottom: 32),
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-          child: Text(node.nameHi ?? '',
-              style: theme.textTheme.headlineMedium),
-        ),
-        if (node.oneLineHi != null)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
-            child: Text(node.oneLineHi!, style: theme.textTheme.bodyLarge),
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              NodeIconBadge(node: node, size: 64),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(node.nameHi ?? '',
+                        style: theme.textTheme.headlineMedium),
+                    if (node.oneLineHi != null)
+                      Text(node.oneLineHi!, style: theme.textTheme.bodyLarge),
+                  ],
+                ),
+              ),
+            ],
           ),
+        ),
         if (node.isBuilding)
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
@@ -338,7 +362,7 @@ class _PathView extends ConsumerWidget {
             Card(
               child: ListTile(
                 minTileHeight: 56,
-                leading: const Icon(AppIcons.swap),
+                leading: NodeIconBadge(node: alt, size: 42),
                 title: Text(alt.nameHi ?? ''),
                 subtitle: alt.oneLineHi != null ? Text(alt.oneLineHi!) : null,
                 onTap: () =>
@@ -427,7 +451,7 @@ class _CareerTile extends StatelessWidget {
       color: theme.colorScheme.primaryContainer,
       child: ListTile(
         minTileHeight: 72,
-        leading: const Icon(AppIcons.career, size: 30),
+        leading: NodeIconBadge(node: career, size: 48),
         title: Text(career.nameHi ?? '',
             style: theme.textTheme.titleMedium),
         subtitle: Text(career.oneLineHi ?? 'पहली नौकरी / काम'),
@@ -451,15 +475,26 @@ class _DetailView extends ConsumerWidget {
       padding: const EdgeInsets.only(bottom: 24),
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-          child: Text(node.nameHi ?? node.nameEn ?? '',
-              style: theme.textTheme.headlineMedium),
-        ),
-        if (node.nameEn != null)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
-            child: Text(node.nameEn!, style: theme.textTheme.bodyMedium),
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              NodeIconBadge(node: node, size: 58),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(node.nameHi ?? node.nameEn ?? '',
+                        style: theme.textTheme.headlineMedium),
+                    if (node.nameEn != null)
+                      Text(node.nameEn!, style: theme.textTheme.bodyMedium),
+                  ],
+                ),
+              ),
+            ],
           ),
+        ),
         if (node.isBuilding)
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),

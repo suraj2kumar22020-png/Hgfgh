@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/data/profile.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/node_icons.dart';
 
 /// Ghar (v4 screen 5): namaskar + Mera Raasta card + deadline card +
 /// Hafte ka Field + 5 jad-darwaze. Pehle screen par ek hi bada kaam.
@@ -156,8 +157,7 @@ class HomeScreen extends ConsumerWidget {
             Card(
               child: ListTile(
                 minTileHeight: 72,
-                leading: Icon(AppIcons.door,
-                    size: 30, color: theme.colorScheme.primary),
+                leading: NodeIconBadge(node: door, size: 50),
                 title: Text(door.nameHi ?? '',
                     style: theme.textTheme.titleMedium),
                 subtitle: door.oneLineHi != null ? Text(door.oneLineHi!) : null,

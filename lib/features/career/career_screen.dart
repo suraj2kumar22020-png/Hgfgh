@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/data/node.dart';
 import '../../core/providers.dart';
+import '../../core/widgets/node_icons.dart';
 import '../../core/widgets/node_widgets.dart';
 
 /// Career page (v4 screen 9): tabs — जानकारी / काम और नौकरी / सवाल।
@@ -42,7 +43,16 @@ class CareerScreen extends ConsumerWidget {
           length: 3,
           child: Scaffold(
             appBar: AppBar(
-              title: Text(career.nameHi ?? 'Career'),
+              title: Row(
+                children: [
+                  NodeIconBadge(node: career, size: 36),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(career.nameHi ?? 'Career',
+                        overflow: TextOverflow.ellipsis),
+                  ),
+                ],
+              ),
               bottom: const TabBar(
                 tabs: [
                   Tab(text: 'जानकारी'),

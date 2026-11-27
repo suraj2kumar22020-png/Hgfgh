@@ -44,6 +44,34 @@ abstract final class AppIcons {
   static const add = Icons.add_rounded;
   static const check = Icons.check_rounded;
   static const family = Icons.groups_rounded;
+
+  // Har field/raaste ki apni pehchan (logo) — node_icons.dart inhe node id se
+  // chunata hai. Set wahi ek hai: Material Icons.
+  static const calculator = Icons.calculate_rounded;
+  static const chart = Icons.trending_up_rounded;
+  static const flask = Icons.science_rounded;
+  static const biotech = Icons.biotech_rounded;
+  static const medical = Icons.medical_services_rounded;
+  static const heartPulse = Icons.monitor_heart_rounded;
+  static const gear = Icons.engineering_rounded;
+  static const machine = Icons.precision_manufacturing_rounded;
+  static const tools = Icons.handyman_rounded;
+  static const wrench = Icons.build_rounded;
+  static const blocks = Icons.build_circle_rounded;
+  static const bolt = Icons.bolt_rounded;
+  static const code = Icons.code_rounded;
+  static const scales = Icons.balance_rounded;
+  static const gavel = Icons.gavel_rounded;
+  static const bank = Icons.account_balance_rounded;
+  static const defence = Icons.military_tech_rounded;
+  static const palette = Icons.palette_rounded;
+  static const designPen = Icons.design_services_rounded;
+  static const briefcase = Icons.business_center_rounded;
+  static const sports = Icons.sports_soccer_rounded;
+  static const book = Icons.menu_book_rounded;
+  static const badge = Icons.badge_rounded;
+  static const premium = Icons.workspace_premium_rounded;
+  static const factCheck = Icons.fact_check_rounded;
 }
 
 ThemeData buildRaastaTheme({required bool dark}) {
