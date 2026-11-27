@@ -1,0 +1,187 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/data/profile.dart';
+import '../../core/providers.dart';
+import '../../core/theme/app_theme.dart';
+
+/// Ghar (v4 screen 5): namaskar + Mera Raasta card + deadline card +
+/// Hafte ka Field + 5 jad-darwaze. Pehle screen par ek hi bada kaam.
+class HomeScreen extends ConsumerWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final profiles = ref.watch(profilesProvider);
+    final graphAsync = ref.watch(graphProvider);
+    final seedAsync = ref.watch(seedDataProvider);
+    final active = profiles.active;
+
+    if (!profiles.loaded || active == null) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+
+    final plans = ref.watch(plansProvider);
+    final doors = graphAsync.value?.rootDoors ?? const [];
+    final graph = graphAsync.value;
+    final planACourse =
+        plans.planA != null && graph != null ? graph.node(plans.planA!.courseId) : null;
+    final planACareer =
+        plans.planA != null && graph != null ? graph.node(plans.planA!.careerId) : null;
+    final kadam = graph != null ? aajKaKadam(graph, plans) : null;
+
+    // Deadline card: bundle ke exam_calendar se (V1 = card, calendar V2).
+    final calendar = seedAsync.value?.examCalendar ?? const [];
+    final nextExam = calendar.isEmpty ? null : calendar.first as Map;
+
+    // Hafte ka Field (52 kahaniyan — content pipeline se bharega).
+    final fields = seedAsync.value?.fieldOfWeek ?? const [];
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('रास्ता'),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 12),
+            child: GestureDetector(
+              onTap: () => context.push('/profile'),
+              child: CircleAvatar(
+                backgroundColor: Color(active.colorValue),
+                child: Text(
+                  active.name.isNotEmpty ? active.name[0] : '?',
+                  style: const TextStyle(
+                      color: Colors.white, fontWeight: FontWeight.w700),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.only(top: 8, bottom: 24),
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+            child: Text('नमस्ते, ${active.name}',
+                style: theme.textTheme.headlineMedium),
+          ),
+          if (stageLabel(active.stageId) != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: Text('तुम अभी: ${stageLabel(active.stageId)}',
+                  style: theme.textTheme.bodyMedium),
+            ),
+
+          // ---- Mera Raasta card ----
+          Card(
+            color: theme.colorScheme.primaryContainer,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const Icon(AppIcons.myPath),
+                      const SizedBox(width: 8),
+                      Text('मेरा रास्ता', style: theme.textTheme.titleMedium),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  if (planACareer != null) ...[
+                    Text(planACareer.nameHi ?? '',
+                        style: theme.textTheme.titleLarge),
+                    if (planACourse != null)
+                      Text('रास्ता: ${planACourse.nameHi ?? ''}'),
+                    if (kadam != null) ...[
+                      const SizedBox(height: 8),
+                      Text('आज का कदम: $kadam',
+                          style: theme.textTheme.bodyLarge
+                              ?.copyWith(fontWeight: FontWeight.w700)),
+                    ],
+                    const SizedBox(height: 8),
+                    FilledButton(
+                      onPressed: () =>
+                          StatefulNavigationShell.of(context).goBranch(2),
+                      child: const Text('मेरा रास्ता देखो'),
+                    ),
+                  ] else ...[
+                    const Text('अभी कोई रास्ता नहीं चुना।'),
+                    const SizedBox(height: 8),
+                    FilledButton(
+                      onPressed: () =>
+                          StatefulNavigationShell.of(context).goBranch(1),
+                      child: const Text('रास्ता चुनो'),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+
+          // ---- Deadline card (bundle data se; khaali ho to nahi dikhega) ----
+          if (nextExam != null)
+            Card(
+              child: ListTile(
+                minTileHeight: 64,
+                leading: const Icon(AppIcons.calendar,
+                    color: AppColors.warningText),
+                title: Text(
+                    '${nextExam['exam_id'] ?? 'Exam'} — आख़िरी तारीख़ पास है'),
+                subtitle: const Text('पूरी जानकारी रास्ते के पेज पर देखो'),
+              ),
+            ),
+
+          // ---- Hafte ka Field ----
+          if (fields.isNotEmpty)
+            Card(
+              child: ListTile(
+                minTileHeight: 64,
+                leading: const Icon(AppIcons.career),
+                title: const Text('इस हफ़्ते का Field'),
+                subtitle: Text(
+                    ((fields.first as Map)['title_hi'] ?? '').toString()),
+              ),
+            ),
+
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+            child: Text('कहाँ से शुरू करोगे?',
+                style: theme.textTheme.titleMedium),
+          ),
+          for (final door in doors)
+            Card(
+              child: ListTile(
+                minTileHeight: 72,
+                leading: Icon(AppIcons.door,
+                    size: 30, color: theme.colorScheme.primary),
+                title: Text(door.nameHi ?? '',
+                    style: theme.textTheme.titleMedium),
+                subtitle: door.oneLineHi != null ? Text(door.oneLineHi!) : null,
+                trailing: const Icon(AppIcons.forward),
+                onTap: () {
+                  ref.read(treeNavProvider.notifier).openDoor(door.id);
+                  StatefulNavigationShell.of(context).goBranch(1);
+                },
+              ),
+            ),
+
+          const SizedBox(height: 8),
+          Card(
+            child: ListTile(
+              minTileHeight: 64,
+              leading: const Icon(AppIcons.shield, color: AppColors.teal),
+              title: const Text('पैसे माँगे तो रुको — ठगी से बचो'),
+              subtitle: const Text('लाल झंडे और भरोसे की जानकारी'),
+              trailing: const Icon(AppIcons.forward),
+              onTap: () => context.push('/trust'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
