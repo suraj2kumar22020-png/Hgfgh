@@ -15,8 +15,8 @@ void main() {
     graph = RoadmapGraph(seed);
   });
 
-  test('merged data me 213 nodes hain (55 seed + 162 batch - 4 upgrade)', () {
-    expect(graph.totalCount, 213);
+  test('merged data me 1614 nodes hain (saare 250 fields ke roadmap)', () {
+    expect(graph.totalCount, 1614);
   });
 
   test('5 jad-darwaze dikhte hain', () {
@@ -35,9 +35,9 @@ void main() {
   });
 
   test('building node badge ke saath dikhta hai', () {
-    final kids = graph.visibleChildrenOf('a10.commerce');
-    final bba = kids.firstWhere((n) => n.id == 'path.bba_mba');
-    expect(bba.isBuilding, isTrue);
+    // path.bba_mba batch-02 se live ho gaya; path.law ab bhi building hai
+    final law = graph.node('path.law');
+    expect(law?.isBuilding, isTrue);
   });
 
   test('batch-01 upgrade: path.btech ab live poora roadmap hai', () {

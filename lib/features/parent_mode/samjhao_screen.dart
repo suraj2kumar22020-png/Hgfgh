@@ -162,7 +162,7 @@ class SamjhaoScreen extends ConsumerWidget {
             if (frauds.isNotEmpty)
               guide([
                 for (final f in frauds.take(3))
-                  '• ${((f as Map)['title_hi'] ?? '').toString()}'
+                  '• ${((f as Map)[en ? 'title_en' : 'title_hi'] ?? '').toString()}'
               ].join('\n')),
             guide(en
                 ? 'Always pay only to the institute\'s official account/receipt.'

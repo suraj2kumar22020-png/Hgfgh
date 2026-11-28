@@ -18,10 +18,10 @@ void main() {
 
   tearDown(() async => db.close());
 
-  test('seed import: DB se 213 nodes wapas milte hain', () async {
+  test('seed import: DB se 1614 nodes wapas milte hain', () async {
     await db.importSeedIfNewer(seed);
     final nodes = await db.loadAllNodes();
-    expect(nodes.length, 213);
+    expect(nodes.length, 1614);
     final ca = nodes.firstWhere((n) => n.id == 'path.ca');
     expect(ca.children, contains('career.ca'));
     // English varnan DB round-trip me bhi bacha rahe (payload JSON)
@@ -35,7 +35,7 @@ void main() {
       () async {
     await db.importSeedIfNewer(seed);
     await db.importSeedIfNewer(seed);
-    expect((await db.loadAllNodes()).length, 213);
+    expect((await db.loadAllNodes()).length, 1614);
   });
 
   test('do profiles ki progress bilkul alag rehti hai', () async {
