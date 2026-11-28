@@ -7,6 +7,7 @@ import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/node_icons.dart';
 import '../../core/widgets/node_widgets.dart';
+import 'sphere_view.dart';
 
 /// Raaste tab — stack ke sabse upar wala node dikhata hai.
 /// Choice = card drill-down, Course(jiske kadam hain) = timeline,
@@ -105,11 +106,72 @@ class _ChoiceView extends ConsumerStatefulWidget {
 
 class _ChoiceViewState extends ConsumerState<_ChoiceView> {
   bool _showAll = false;
+  bool _sphere = true; // Naya default: ghumta hua gola; toggle se grid.
 
   @override
   void didUpdateWidget(covariant _ChoiceView old) {
     super.didUpdateWidget(old);
     if (old.node.id != widget.node.id) _showAll = false;
+  }
+
+  void _openNode(RoadmapNode node) {
+    if (node.type == NodeType.career) {
+      context.push('/career/${node.id}');
+    } else {
+      ref.read(treeNavProvider.notifier).push(node.id);
+    }
+  }
+
+  Widget _header(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          NodeIconBadge(node: widget.node, size: 54),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(widget.node.nameHi ?? '',
+                    style: Theme.of(context).textTheme.headlineMedium),
+                if (widget.node.oneLineHi != null)
+                  Text(widget.node.oneLineHi!,
+                      style: Theme.of(context).textTheme.bodyLarge),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          _ViewToggle(
+            sphere: _sphere,
+            onToggle: () => setState(() => _sphere = !_sphere),
+          ),
+        ],
+      ),
+    );
+  }
+
+  List<Widget> _altDoorTiles(List<RoadmapNode> altDoors) {
+    return [
+      const SizedBox(height: 12),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Text('अगर मन बदले तो?',
+            style: Theme.of(context).textTheme.titleMedium),
+      ),
+      for (final alt in altDoors)
+        Card(
+          child: ListTile(
+            minTileHeight: 56,
+            leading: NodeIconBadge(node: alt, size: 42),
+            title: Text(alt.nameHi ?? alt.nameEn ?? ''),
+            subtitle: alt.oneLineHi != null ? Text(alt.oneLineHi!) : null,
+            trailing: const Icon(AppIcons.forward),
+            onTap: () => ref.read(treeNavProvider.notifier).push(alt.id),
+          ),
+        ),
+    ];
   }
 
   @override
@@ -119,31 +181,37 @@ class _ChoiceViewState extends ConsumerState<_ChoiceView> {
     final visible = _showAll ? kids : kids.take(8).toList();
     final altDoors = graph.visibleAltDoorsOf(widget.node.id);
 
+    if (_sphere) {
+      return Column(
+        children: [
+          _header(context),
+          Expanded(
+            child: SphereView(
+              key: ValueKey(widget.node.id),
+              headline: widget.node.id == 'root'
+                  ? 'अपना रास्ता चुनो'
+                  : (widget.node.nameHi ?? ''),
+              children: kids,
+              onTapNode: _openNode,
+            ),
+          ),
+          if (altDoors.isNotEmpty)
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxHeight: 168),
+              child: ListView(
+                shrinkWrap: true,
+                padding: const EdgeInsets.only(bottom: 12),
+                children: _altDoorTiles(altDoors),
+              ),
+            ),
+        ],
+      );
+    }
+
     return ListView(
       padding: const EdgeInsets.only(bottom: 24),
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              NodeIconBadge(node: widget.node, size: 54),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(widget.node.nameHi ?? '',
-                        style: Theme.of(context).textTheme.headlineMedium),
-                    if (widget.node.oneLineHi != null)
-                      Text(widget.node.oneLineHi!,
-                          style: Theme.of(context).textTheme.bodyLarge),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
+        _header(context),
         GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -165,27 +233,47 @@ class _ChoiceViewState extends ConsumerState<_ChoiceView> {
               child: Text('और देखो (${kids.length - 8} और)'),
             ),
           ),
-        if (altDoors.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Text('अगर मन बदले तो?',
-                style: Theme.of(context).textTheme.titleMedium),
-          ),
-          for (final alt in altDoors)
-            Card(
-              child: ListTile(
-                minTileHeight: 56,
-                leading: NodeIconBadge(node: alt, size: 42),
-                title: Text(alt.nameHi ?? alt.nameEn ?? ''),
-                subtitle: alt.oneLineHi != null ? Text(alt.oneLineHi!) : null,
-                trailing: const Icon(AppIcons.forward),
-                onTap: () =>
-                    ref.read(treeNavProvider.notifier).push(alt.id),
-              ),
-            ),
-        ],
+        if (altDoors.isNotEmpty) ..._altDoorTiles(altDoors),
       ],
+    );
+  }
+}
+
+/// Gola ⇄ grid toggle — reference wale 2×2 grid button ki bhaavna.
+/// Gola mode me chaar chaukor (grid par jaane ka sanket), grid mode me
+/// gola (sphere) ka icon.
+class _ViewToggle extends StatelessWidget {
+  final bool sphere;
+  final VoidCallback onToggle;
+  const _ViewToggle({required this.sphere, required this.onToggle});
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.onSurface;
+    return IconButton(
+      tooltip: sphere ? 'ग्रिड में देखो' : 'गोले में देखो',
+      onPressed: onToggle,
+      icon: sphere
+          ? SizedBox(
+              width: 21,
+              height: 21,
+              child: GridView.count(
+                crossAxisCount: 2,
+                mainAxisSpacing: 3,
+                crossAxisSpacing: 3,
+                physics: const NeverScrollableScrollPhysics(),
+                children: [
+                  for (var i = 0; i < 4; i++)
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: color,
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                ],
+              ),
+            )
+          : Icon(Icons.public, color: color),
     );
   }
 }
