@@ -121,6 +121,7 @@ class MyPathScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.only(top: 8, bottom: 24),
         children: [
+          const _GoalCard(),
           planCard('A', plans.planA),
           planCard('B', plans.planB),
           const SizedBox(height: 8),
@@ -151,6 +152,109 @@ class MyPathScreen extends ConsumerWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+
+/// Mera Goal — roadmap par goal chun-te hi yahan aa jata hai.
+/// Khol/band (expand/collapse) karke kadam yahin se tick hote hain.
+class _GoalCard extends ConsumerStatefulWidget {
+  const _GoalCard();
+
+  @override
+  ConsumerState<_GoalCard> createState() => _GoalCardState();
+}
+
+class _GoalCardState extends ConsumerState<_GoalCard> {
+  bool _expanded = true;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final s = ref.watch(stringsProvider);
+    final en = s.en;
+    final goalId = ref.watch(goalProvider);
+    final catalog = ref.watch(catalogProvider).value;
+    final graph = ref.watch(graphProvider).value;
+    if (goalId == null || catalog == null || graph == null) {
+      return const SizedBox.shrink();
+    }
+    final field = catalog.byId(goalId);
+    if (field == null || field.pathId == null) return const SizedBox.shrink();
+    final steps = graph.stepsOf(field.pathId!);
+    final plans = ref.watch(plansProvider);
+    final doneCount = steps.where((st) => plans.doneSteps.contains(st.id)).length;
+
+    return WaterCard(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            InkWell(
+              onTap: () => setState(() => _expanded = !_expanded),
+              child: Row(
+                children: [
+                  const Icon(AppIcons.goal, color: AppColors.aquaDeep),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                        '${en ? 'My Goal' : 'मेरा Goal'} — ${field.name(en)}',
+                        style: theme.textTheme.titleMedium),
+                  ),
+                  Icon(_expanded
+                      ? Icons.expand_less_rounded
+                      : Icons.expand_more_rounded),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            LinearProgressIndicator(
+              value: steps.isEmpty ? 0 : doneCount / steps.length,
+              minHeight: 8,
+              borderRadius: BorderRadius.circular(6),
+            ),
+            const SizedBox(height: 6),
+            Text(en
+                ? '$doneCount / ${steps.length} steps done'
+                : '$doneCount / ${steps.length} कदम पूरे'),
+            if (_expanded) ...[
+              const SizedBox(height: 6),
+              for (final st in steps)
+                CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  value: plans.doneSteps.contains(st.id),
+                  onChanged: (_) =>
+                      ref.read(plansProvider.notifier).toggleStep(st.id),
+                  title: Text(nodeName(st, en)),
+                  subtitle: nodeDuration(st, en) != null
+                      ? Text('${en ? 'Time' : 'समय'}: ${nodeDuration(st, en)}')
+                      : null,
+                ),
+              Row(
+                children: [
+                  TextButton(
+                    onPressed: () => context.push('/roadmap/${field.id}'),
+                    child: Text(en ? 'Open roadmap' : 'Roadmap खोलो'),
+                  ),
+                  TextButton(
+                    onPressed: () => context.push('/padhai/${field.id}'),
+                    child: Text(en ? 'Padhai Plan' : 'पढ़ाई प्लान'),
+                  ),
+                  const Spacer(),
+                  TextButton(
+                    onPressed: () =>
+                        ref.read(goalProvider.notifier).clearGoal(),
+                    child: Text(en ? 'Remove goal' : 'Goal हटाओ'),
+                  ),
+                ],
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }

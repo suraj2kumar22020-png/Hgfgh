@@ -1,7 +1,7 @@
 name: raasta
 description: "Raasta — Class 9 se pehli naukri tak, har bacche ka jaancha hua kadam-dar-kadam raasta. Muft, Hindi-first, offline."
 publish_to: 'none'
-version: 0.3.0+3
+version: 0.4.0+5
 
 environment:
   sdk: ^3.5.4
@@ -15,6 +15,9 @@ dependencies:
   sqlite3_flutter_libs: ^0.5.28
   path_provider: ^2.1.5
   path: ^1.9.0
+  flutter_local_notifications: ^17.2.4
+  home_widget: ^0.7.0+1
+  timezone: ^0.9.4
 
 dev_dependencies:
   flutter_test:
@@ -29,6 +32,9 @@ flutter:
     - assets/data/roadmap_data.json
     - assets/data/field_catalog.json
     - assets/images/welcome_career.webp
+    - assets/images/liquid_bg.webp
+    - assets/images/liquid_wave.webp
+    - assets/images/liquid_drop.webp
     - assets/images/fields/
   fonts:
     - family: NotoSansDevanagari

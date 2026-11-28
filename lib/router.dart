@@ -6,6 +6,8 @@ import 'core/providers.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/water_card.dart';
 import 'features/career/career_screen.dart';
+import 'features/daily/daily_screen.dart';
+import 'features/study/study_plan_screen.dart';
 import 'features/home/home_screen.dart';
 import 'features/me/me_screen.dart';
 import 'features/my_path/my_path_screen.dart';
@@ -81,6 +83,12 @@ final routerProvider = Provider<GoRouter>((ref) {
               builder: (context, state) => const MeScreen(),
             ),
           ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/aaj',
+              builder: (context, state) => const DailyScreen(),
+            ),
+          ]),
         ],
       ),
       GoRoute(
@@ -95,6 +103,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/roadmap/:fieldId',
         builder: (context, state) =>
             RoadmapScreen(fieldId: state.pathParameters['fieldId']!),
+      ),
+      GoRoute(
+        path: '/padhai/:fieldId',
+        builder: (context, state) =>
+            StudyPlanScreen(fieldId: state.pathParameters['fieldId']!),
       ),
       GoRoute(
         path: '/career/:id',
@@ -126,11 +139,12 @@ class AppShell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final p = paletteOf(context);
     final s = ref.watch(stringsProvider);
-    final items = [
-      (AppIcons.home, s.tabHome),
-      (AppIcons.routes, s.tabPaths),
-      (AppIcons.myPath, s.tabMyPath),
-      (AppIcons.me, s.tabMe),
+    final items = <(IconData, String, int)>[
+      (AppIcons.home, s.tabHome, 0),
+      (AppIcons.routes, s.tabPaths, 1),
+      (AppIcons.myPath, s.tabMyPath, 2),
+      (AppIcons.calendar, s.tabAaj, 4),
+      (AppIcons.me, s.tabMe, 3),
     ];
     return Scaffold(
       body: shell,
@@ -148,14 +162,14 @@ class AppShell extends ConsumerWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                for (var i = 0; i < items.length; i++)
+                for (final item in items)
                   _NavItem(
-                    icon: items[i].$1,
-                    label: items[i].$2,
-                    selected: shell.currentIndex == i,
+                    icon: item.$1,
+                    label: item.$2,
+                    selected: shell.currentIndex == item.$3,
                     onTap: () => shell.goBranch(
-                      i,
-                      initialLocation: i == shell.currentIndex,
+                      item.$3,
+                      initialLocation: item.$3 == shell.currentIndex,
                     ),
                   ),
               ],

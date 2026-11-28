@@ -59,15 +59,17 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
           padding: EdgeInsets.zero,
           children: [
             // Background tasveer — CAREER par chadhta aadmi, water style me.
-            SizedBox(
-              height: 300,
+            // AspectRatio: poori composition har screen par dikhe (cover-crop
+            // phone par C aur R akshar kaat deta tha).
+            AspectRatio(
+              aspectRatio: 1280 / 670,
               child: Stack(
                 fit: StackFit.expand,
                 children: [
                   Image.asset(
                     'assets/images/welcome_career.webp',
                     fit: BoxFit.cover,
-                    alignment: Alignment.topCenter,
+                    alignment: Alignment.center,
                   ),
                   Container(
                     decoration: BoxDecoration(

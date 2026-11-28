@@ -184,25 +184,53 @@ class FieldIconBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final v = visualForCatalogField(field);
+    final radius = BorderRadius.circular(size * 0.32);
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(size * 0.32),
+        borderRadius: radius,
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [v.color, Color.lerp(v.color, Colors.black, 0.28)!],
+          colors: [
+            Color.lerp(v.color, Colors.white, 0.30)!,
+            v.color,
+            Color.lerp(v.color, Colors.black, 0.28)!,
+          ],
+          stops: const [0.0, 0.5, 1.0],
         ),
+        border: Border.all(color: Colors.white.withOpacity(0.35), width: 1),
         boxShadow: [
           BoxShadow(
-            color: v.color.withOpacity(0.28),
-            blurRadius: 10,
-            offset: const Offset(0, 5),
+            color: v.color.withOpacity(0.38),
+            blurRadius: 12,
+            offset: const Offset(0, 6),
           ),
         ],
       ),
-      child: Icon(v.icon, color: Colors.white, size: size * 0.54),
+      child: Stack(
+        children: [
+          // Glass ki chamak — upar ki safed sheen.
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: radius,
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.white.withOpacity(0.38),
+                    Colors.white.withOpacity(0.0),
+                  ],
+                  stops: const [0.0, 0.55],
+                ),
+              ),
+            ),
+          ),
+          Center(child: Icon(v.icon, color: Colors.white, size: size * 0.54)),
+        ],
+      ),
     );
   }
 }
@@ -220,25 +248,52 @@ class NodeIconBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final v = visualForNode(node);
     final dark = Theme.of(context).brightness == Brightness.dark;
+    final radius = BorderRadius.circular(size * 0.32);
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(size * 0.32),
+        borderRadius: radius,
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [v.color, Color.lerp(v.color, Colors.black, 0.28)!],
+          colors: [
+            Color.lerp(v.color, Colors.white, 0.30)!,
+            v.color,
+            Color.lerp(v.color, Colors.black, 0.28)!,
+          ],
+          stops: const [0.0, 0.5, 1.0],
         ),
+        border: Border.all(color: Colors.white.withOpacity(0.35), width: 1),
         boxShadow: [
           BoxShadow(
-            color: v.color.withOpacity(dark ? 0.50 : 0.28),
-            blurRadius: dark ? 18 : 10,
-            offset: const Offset(0, 5),
+            color: v.color.withOpacity(dark ? 0.50 : 0.38),
+            blurRadius: dark ? 18 : 12,
+            offset: const Offset(0, 6),
           ),
         ],
       ),
-      child: Icon(v.icon, color: Colors.white, size: size * 0.54),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: radius,
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.white.withOpacity(0.38),
+                    Colors.white.withOpacity(0.0),
+                  ],
+                  stops: const [0.0, 0.55],
+                ),
+              ),
+            ),
+          ),
+          Center(child: Icon(v.icon, color: Colors.white, size: size * 0.54)),
+        ],
+      ),
     );
   }
 }

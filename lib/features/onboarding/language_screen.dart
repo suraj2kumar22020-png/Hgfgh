@@ -26,25 +26,31 @@ class LanguageScreen extends ConsumerWidget {
             children: [
               Center(
                 child: Container(
-                  width: 84,
-                  height: 84,
+                  width: 118,
+                  height: 118,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    gradient: const LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [AppColors.aquaLight, AppColors.aqua],
-                    ),
+                    border:
+                        Border.all(color: Colors.white.withOpacity(0.9), width: 2),
                     boxShadow: [
                       BoxShadow(
                         color: AppColors.aqua.withOpacity(0.35),
-                        blurRadius: 20,
-                        offset: const Offset(0, 8),
+                        blurRadius: 26,
+                        offset: const Offset(0, 12),
+                      ),
+                      BoxShadow(
+                        color: Colors.white.withOpacity(0.8),
+                        blurRadius: 6,
+                        offset: const Offset(0, -2),
                       ),
                     ],
                   ),
-                  child: const Icon(AppIcons.drop,
-                      size: 44, color: Colors.white),
+                  child: ClipOval(
+                    child: Image.asset(
+                      'assets/images/liquid_drop.webp',
+                      fit: BoxFit.cover,
+                    ),
+                  ),
                 ),
               ),
               const SizedBox(height: 20),

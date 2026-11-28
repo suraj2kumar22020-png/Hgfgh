@@ -82,6 +82,7 @@ class S {
   String get tabHome => en ? 'Home' : 'घर';
   String get tabPaths => en ? 'Paths' : 'रास्ते';
   String get tabMyPath => en ? 'My Path' : 'मेरा रास्ता';
+  String get tabAaj => en ? 'Aaj' : 'आज';
   String get tabMe => en ? 'Me' : 'मैं';
 
   String get language => en ? 'Language' : 'भाषा';

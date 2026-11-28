@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/daily_providers.dart';
 import '../../core/data/catalog.dart';
 import '../../core/providers.dart';
+import '../../core/widget_update.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/node_icons.dart';
 import '../../core/widgets/water_card.dart';
@@ -24,6 +26,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   final _searchCtrl = TextEditingController();
   String _query = '';
   String? _categoryEn;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await ref.read(dailyProvider.notifier).recordVisit();
+      await refreshDailySystems(ref);
+    });
+  }
 
   @override
   void dispose() {
