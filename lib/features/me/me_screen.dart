@@ -1,9 +1,13 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/data/profile.dart';
 import '../../core/i18n/strings.dart';
+import '../../core/backup.dart';
+import '../../core/file_bridge.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/water_card.dart';
@@ -163,6 +167,7 @@ class MeScreen extends ConsumerWidget {
               onTap: () => context.push('/trust'),
             ),
           ),
+          const _BackupCard(),
           WaterCard(
             child: ListTile(
               minTileHeight: 60,
@@ -174,6 +179,105 @@ class MeScreen extends ConsumerWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+
+/// Backup — export (share sheet se file) / import (file chun kar).
+/// Internet nahi: file native pul se aati-jaati hai.
+class _BackupCard extends ConsumerStatefulWidget {
+  const _BackupCard();
+
+  @override
+  ConsumerState<_BackupCard> createState() => _BackupCardState();
+}
+
+class _BackupCardState extends ConsumerState<_BackupCard> {
+  bool _busy = false;
+
+  Future<void> _export() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      final svc = BackupService(ref.read(databaseProvider));
+      final f = await svc.exportToFile();
+      await FileBridge.shareFile(f.path, text: 'Raasta backup');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(ref.read(stringsProvider).backupDone)),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _import() async {
+    if (_busy) return;
+    final path = await FileBridge.pickFile();
+    if (path == null) return;
+    setState(() => _busy = true);
+    try {
+      final svc = BackupService(ref.read(databaseProvider));
+      final ok = await svc.importFromFile(File(path));
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+              content: Text(ok
+                  ? ref.read(stringsProvider).backupRestored
+                  : ref.read(stringsProvider).backupFailed)),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = ref.watch(stringsProvider);
+    return WaterCard(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.backup_rounded, color: AppColors.aquaDeep),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(s.backupTitle,
+                      style: Theme.of(context).textTheme.titleMedium),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(s.backupSub, style: Theme.of(context).textTheme.bodySmall),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: _busy ? null : _export,
+                    icon: const Icon(Icons.upload_file_rounded, size: 18),
+                    label: Text(s.backupExport),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: _busy ? null : _import,
+                    icon: const Icon(Icons.file_download_rounded, size: 18),
+                    label: Text(s.backupImport),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

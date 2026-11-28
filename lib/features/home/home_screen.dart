@@ -78,40 +78,75 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // --- Header: namaskar ---
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 14, 20, 4),
-              child: Row(
+            // --- Header: CAREER tasveer + namaskar ---
+            // User ka order: upar wale hisse me wahi CAREER wala image
+            // (water-glass akshar + briefcase wala chadhta aadmi) jo
+            // Welcome par hai; naam ke peeche dhundhli parat NAHI —
+            // naam seedha tasveer par, gehra rang + halki safed
+            // text-shadow ke saath taaki har akshar saaf padhe.
+            SizedBox(
+              height: 176,
+              child: Stack(
+                fit: StackFit.expand,
                 children: [
-                  Expanded(
-                    child: Column(
+                  Image.asset(
+                    'assets/images/welcome_career.webp',
+                    fit: BoxFit.cover,
+                    alignment: const Alignment(0, -0.30),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
+                    child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          profile != null
-                              ? s.hello(profile.name)
-                              : s.appName,
-                          style: theme.textTheme.headlineMedium,
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                profile != null
+                                    ? s.hello(profile.name)
+                                    : s.appName,
+                                style: theme.textTheme.headlineMedium
+                                    ?.copyWith(shadows: const [
+                                  Shadow(
+                                      color: Color(0x8CFFFFFF),
+                                      blurRadius: 8,
+                                      offset: Offset(0, 1)),
+                                ]),
+                              ),
+                              Text(
+                                s.tagline,
+                                style:
+                                    theme.textTheme.bodySmall?.copyWith(
+                                        color: AppColors.ink.withOpacity(0.82),
+                                        shadows: const [
+                                      Shadow(
+                                          color: Color(0x8CFFFFFF),
+                                          blurRadius: 8,
+                                          offset: Offset(0, 1)),
+                                    ]),
+                              ),
+                            ],
+                          ),
                         ),
-                        Text(
-                          s.tagline,
-                          style: theme.textTheme.bodySmall,
-                        ),
+                        if (profile != null)
+                          CircleAvatar(
+                            radius: 24,
+                            backgroundColor: Color(profile.colorValue),
+                            child: Text(
+                              profile.name.isNotEmpty
+                                  ? profile.name[0]
+                                  : '?',
+                              style: const TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 20),
+                            ),
+                          ),
                       ],
                     ),
                   ),
-                  if (profile != null)
-                    CircleAvatar(
-                      radius: 24,
-                      backgroundColor: Color(profile.colorValue),
-                      child: Text(
-                        profile.name.isNotEmpty ? profile.name[0] : '?',
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 20),
-                      ),
-                    ),
                 ],
               ),
             ),
@@ -195,6 +230,31 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      // ---------- Do fields ki tulna ----------
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 10, 16, 2),
+                        child: WaterCard(
+                          onTap: () => context.push('/compare'),
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Row(
+                              children: [
+                                const Icon(Icons.compare_arrows_rounded,
+                                    color: AppColors.aquaDeep, size: 26),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Text(s.compareTitle,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium),
+                                ),
+                                const Icon(AppIcons.forward,
+                                    color: AppColors.aqua),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
                       SizedBox(
                         height: 52,
                         child: ListView(

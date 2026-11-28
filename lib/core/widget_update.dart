@@ -23,7 +23,7 @@ Future<void> refreshDailySystems(WidgetRef ref) async {
       goalName = catalog.byId(goalId)?.name(en);
     }
     final graph = await ref.read(graphProvider.future);
-    nextStep = aajKaKadam(graph, plans);
+    nextStep = aajKaKadam(graph, plans, en: en);
     if (nextStep == null && goalId != null) {
       final field = catalog.byId(goalId);
       if (field?.pathId != null) {
@@ -69,6 +69,8 @@ Future<void> refreshDailySystems(WidgetRef ref) async {
           countdown = en ? '$name: $left days left' : '$name: $left दिन बाकी';
         }
       }
+      await HomeWidget.saveWidgetData<String>(
+          'widget_title', en ? "💧 Today's Step" : '💧 आज का कदम');
       await HomeWidget.saveWidgetData<String>('aaj_ka_kadam', kadam);
       await HomeWidget.saveWidgetData<String>('exam_countdown', countdown);
       await HomeWidget.updateWidget(androidName: 'HomeScreenWidgetProvider');

@@ -122,12 +122,32 @@ class MyPathScreen extends ConsumerWidget {
         padding: const EdgeInsets.only(top: 8, bottom: 24),
         children: [
           const _GoalCard(),
+          WaterCard(
+            onTap: () => context.push('/progress'),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  const Icon(Icons.emoji_events_rounded,
+                      color: AppColors.aquaDeep, size: 26),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(ref.watch(stringsProvider).viewProgressCard,
+                        style: theme.textTheme.titleMedium),
+                  ),
+                  const Icon(AppIcons.forward, color: AppColors.aqua),
+                ],
+              ),
+            ),
+          ),
           planCard('A', plans.planA),
           planCard('B', plans.planB),
           const SizedBox(height: 8),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Text('Documents — तैयार रखो',
+            child: Text(ref.watch(stringsProvider).en
+                  ? 'Documents — keep these ready'
+                  : 'Documents — तैयार रखो',
                 style: theme.textTheme.titleMedium),
           ),
           WaterCard(

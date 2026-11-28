@@ -1,0 +1,480 @@
+{
+  "stories": {
+    "eng.btech": {
+      "person": "Narayana Murthy",
+      "title_en": "Co-founder of Infosys",
+      "title_hi": "Infosys के सह-संस्थापक",
+      "story_en": "He completed his M.Tech from IIT Kanpur and worked in India and abroad before co-founding Infosys in 1981 with six colleagues. Infosys grew into one of India's largest IT companies and helped make Bengaluru a global technology centre.",
+      "story_hi": "उन्होंने IIT कानपुर से M.Tech किया और भारत व विदेश में काम करने के बाद 1981 में छह साथियों के साथ Infosys की सह-स्थापना की। Infosys भारत की सबसे बड़ी IT कंपनियों में से एक बनी और बेंगलुरु को वैश्विक तकनीक केंद्र बनाने में मदद की।"
+    },
+    "eng.cse": {
+      "person": "Satya Nadella",
+      "title_en": "Chairman and CEO of Microsoft",
+      "title_hi": "Microsoft के अध्यक्ष और CEO",
+      "story_en": "He studied electrical engineering in Manipal, earned a master's in computer science in the US, and joined Microsoft in 1992. Rising through its cloud business, he became Microsoft's CEO in 2014.",
+      "story_hi": "उन्होंने मणिपाल में इलेक्ट्रिकल इंजीनियरिंग पढ़ी, अमेरिका में कंप्यूटर साइंस में मास्टर्स किया और 1992 में Microsoft से जुड़े। इसके क्लाउड व्यवसाय से आगे बढ़ते हुए वे 2014 में Microsoft के CEO बने।"
+    },
+    "eng.aiml": {
+      "person": "Geoffrey Hinton",
+      "title_en": "Computer scientist known as a pioneer of deep learning",
+      "title_hi": "डीप लर्निंग के अग्रणी माने जाने वाले कंप्यूटर वैज्ञानिक",
+      "story_en": "He earned his PhD in artificial intelligence from the University of Edinburgh in 1978 and became a professor at the University of Toronto. His work on neural networks earned him the 2018 Turing Award, shared with Yoshua Bengio and Yann LeCun.",
+      "story_hi": "उन्होंने 1978 में एडिनबर्ग विश्वविद्यालय से कृत्रिम बुद्धिमत्ता में PhD की और टोरंटो विश्वविद्यालय में प्रोफ़ेसर बने। न्यूरल नेटवर्क पर उनके काम के लिए उन्हें योशुआ बेंगियो और यान लेकुन के साथ 2018 का ट्यूरिंग पुरस्कार मिला।"
+    },
+    "eng.ee": {
+      "person": "Nikola Tesla",
+      "title_en": "Inventor and electrical engineer known for alternating current",
+      "title_hi": "प्रत्यावर्ती धारा (AC) के लिए प्रसिद्ध आविष्कारक और इलेक्ट्रिकल इंजीनियर",
+      "story_en": "Born in present-day Croatia, he worked on electrical engineering in Europe before moving to the United States in 1884. His alternating-current motors and power system became the standard way electricity is supplied to homes and cities.",
+      "story_hi": "वर्तमान क्रोएशिया में जन्मे वे अमेरिका जाने से पहले यूरोप में इलेक्ट्रिकल इंजीनियरिंग का काम करते थे; वे 1884 में अमेरिका गए। उनकी प्रत्यावर्ती धारा वाली मोटर और बिजली प्रणाली घरों व शहरों तक बिजली पहुँचाने का मानक तरीका बनी।"
+    },
+    "eng.civil": {
+      "person": "M. Visvesvaraya",
+      "title_en": "Civil engineer and statesman",
+      "title_hi": "सिविल इंजीनियर और राजनेता",
+      "story_en": "He studied civil engineering in Pune and served as chief engineer of Mysore state, where he designed the Krishna Raja Sagara dam and irrigation works. He later became Diwan of Mysore, received the Bharat Ratna, and his birthday is celebrated as Engineers' Day in India.",
+      "story_hi": "उन्होंने पुणे में सिविल इंजीनियरिंग पढ़ी और मैसूर राज्य के मुख्य इंजीनियर रहे, जहाँ उन्होंने कृष्ण राजा सागर बाँध और सिंचाई कार्य डिज़ाइन किए। बाद में वे मैसूर के दीवान बने, उन्हें भारत रत्न मिला और उनका जन्मदिन भारत में इंजीनियर्स डे के रूप में मनाया जाता है।"
+    },
+    "eng.aero": {
+      "person": "Dr. A. P. J. Abdul Kalam",
+      "title_en": "Aerospace scientist and former President of India",
+      "title_hi": "एयरोस्पेस वैज्ञानिक और भारत के पूर्व राष्ट्रपति",
+      "story_en": "He studied aeronautical engineering at the Madras Institute of Technology and worked at DRDO and ISRO on India's missile and space programmes. Known as the 'Missile Man of India', he later served as President of India from 2002 to 2007.",
+      "story_hi": "उन्होंने मद्रास इंस्टीट्यूट ऑफ़ टेक्नोलॉजी में एयरोनॉटिकल इंजीनियरिंग पढ़ी और DRDO व ISRO में भारत के मिसाइल व अंतरिक्ष कार्यक्रमों पर काम किया। 'मिसाइल मैन ऑफ़ इंडिया' कहलाने वाले वे बाद में 2002 से 2007 तक भारत के राष्ट्रपति रहे।"
+    },
+    "eng.auto": {
+      "person": "Henry Ford",
+      "title_en": "Founder of the Ford Motor Company",
+      "title_hi": "Ford Motor Company के संस्थापक",
+      "story_en": "He worked as chief engineer at the Edison Illuminating Company while building his own cars in his spare time, and founded the Ford Motor Company in 1903. His Model T and moving assembly line made cars affordable for ordinary families.",
+      "story_hi": "वे एडिसन इल्यूमिनेटिंग कंपनी में मुख्य इंजीनियर के रूप में काम करते हुए खाली समय में अपनी कारें बनाते थे और 1903 में उन्होंने Ford Motor Company की स्थापना की। उनकी Model T और चलती असेंबली लाइन ने कारों को आम परिवारों के लिए किफ़ायती बना दिया।"
+    },
+    "eng.ece": {
+      "person": "Claude Shannon",
+      "title_en": "Mathematician and electrical engineer, founder of information theory",
+      "title_hi": "गणितज्ञ और इलेक्ट्रिकल इंजीनियर, सूचना सिद्धांत के जनक",
+      "story_en": "He studied electrical engineering and mathematics and completed his master's at MIT, then published his landmark 1948 paper that created information theory. His ideas on bits, signals and codes underpin all modern communication, from phones to the internet.",
+      "story_hi": "उन्होंने इलेक्ट्रिकल इंजीनियरिंग और गणित पढ़ा, MIT से मास्टर्स किया और फिर 1948 में अपना ऐतिहासिक शोधपत्र प्रकाशित किया जिसने सूचना सिद्धांत की नींव रखी। बिट, सिग्नल और कोड पर उनके विचार फ़ोन से इंटरनेट तक हर आधुनिक संचार की बुनियाद हैं।"
+    },
+    "med.mbbs": {
+      "person": "Dr. Devi Shetty",
+      "title_en": "Cardiac surgeon and founder of Narayana Health",
+      "title_hi": "हृदय शल्य चिकित्सक और Narayana Health के संस्थापक",
+      "story_en": "He trained as a cardiac surgeon in India and the United Kingdom and returned to India to make heart surgery affordable for ordinary people. He founded Narayana Health in Bengaluru, a hospital group known for high-quality treatment at low cost.",
+      "story_hi": "उन्होंने भारत और यूनाइटेड किंगडम में हृदय शल्य चिकित्सक का प्रशिक्षण लिया और आम लोगों के लिए हृदय शल्य चिकित्सा सस्ती बनाने के उद्देश्य से भारत लौटे। उन्होंने बेंगलुरु में Narayana Health की स्थापना की, जो कम लागत में उच्च गुणवत्ता वाले इलाज के लिए जाना जाने वाला अस्पताल समूह है।"
+    },
+    "med.nursing": {
+      "person": "Florence Nightingale",
+      "title_en": "Founder of modern nursing",
+      "title_hi": "आधुनिक नर्सिंग की संस्थापक",
+      "story_en": "She trained in nursing in Germany and led a team of nurses caring for wounded soldiers during the Crimean War, where she improved hospital cleanliness and record-keeping. In 1860 she founded a nursing school at St Thomas' Hospital in London, setting the model for professional nursing training.",
+      "story_hi": "उन्होंने जर्मनी में नर्सिंग का प्रशिक्षण लिया और क्रीमिया युद्ध के दौरान घायल सैनिकों की देखभाल करने वाली नर्सों की टीम का नेतृत्व किया, जहाँ उन्होंने अस्पताल की स्वच्छता और रिकॉर्ड रखने की व्यवस्था सुधारी। 1860 में उन्होंने लंदन के सेंट थॉमस अस्पताल में नर्सिंग स्कूल स्थापित किया, जो पेशेवर नर्सिंग प्रशिक्षण का आदर्श बना।"
+    },
+    "med.bpharm": {
+      "person": "Dr. K. Anji Reddy",
+      "title_en": "Founder of Dr. Reddy's Laboratories",
+      "title_hi": "Dr. Reddy's Laboratories के संस्थापक",
+      "story_en": "He studied chemistry and earned a PhD in chemical engineering before working in India's public-sector drug industry. In 1984 he founded Dr. Reddy's Laboratories in Hyderabad, which grew into a global pharmaceutical company making affordable medicines.",
+      "story_hi": "उन्होंने रसायन विज्ञान पढ़ा और केमिकल इंजीनियरिंग में PhD की, फिर भारत के सार्वजनिक क्षेत्र के दवा उद्योग में काम किया। 1984 में उन्होंने हैदराबाद में Dr. Reddy's Laboratories की स्थापना की, जो किफ़ायती दवाएँ बनाने वाली वैश्विक फ़ार्मास्युटिकल कंपनी बनी।"
+    },
+    "med.publichealth": {
+      "person": "Edward Jenner",
+      "title_en": "Physician who developed the first vaccine",
+      "title_hi": "चिकित्सक जिन्होंने पहला टीका विकसित किया",
+      "story_en": "An English country doctor trained in medicine, he observed that milkmaids who caught cowpox did not get smallpox. In 1796 he tested this idea and developed the world's first vaccine, laying the foundation of vaccination and public health.",
+      "story_hi": "चिकित्सा में प्रशिक्षित एक अंग्रेज़ ग्रामीण डॉक्टर ने देखा कि जिन दूध-दुहने वालियों को गाय-चेचक हुआ था, उन्हें चेचक नहीं होता था। 1796 में उन्होंने इस विचार का परीक्षण किया और दुनिया का पहला टीका विकसित किया, जिससे टीकाकरण और जन-स्वास्थ्य की नींव पड़ी।"
+    },
+    "med.hospitaladmin": {
+      "person": "Dr. Prathap C. Reddy",
+      "title_en": "Founder of Apollo Hospitals",
+      "title_hi": "Apollo Hospitals के संस्थापक",
+      "story_en": "He completed his MBBS in Chennai and trained in cardiology in the United Kingdom and the United States before returning to India. In 1983 he founded Apollo Hospitals in Chennai, which grew into one of Asia's largest private hospital groups.",
+      "story_hi": "उन्होंने चेन्नई से MBBS किया और भारत लौटने से पहले यूनाइटेड किंगडम व अमेरिका में हृदय रोग का प्रशिक्षण लिया। 1983 में उन्होंने चेन्नई में Apollo Hospitals की स्थापना की, जो एशिया के सबसे बड़े निजी अस्पताल समूहों में से एक बना।"
+    },
+    "com.ca": {
+      "person": "Rakesh Jhunjhunwala",
+      "title_en": "Chartered accountant and well-known investor",
+      "title_hi": "चार्टर्ड अकाउंटेंट और प्रसिद्ध निवेशक",
+      "story_en": "He qualified as a chartered accountant from the Institute of Chartered Accountants of India and began investing in the stock market alongside his accountancy training. He went on to become one of India's most widely followed investors.",
+      "story_hi": "उन्होंने भारतीय चार्टर्ड अकाउंटेंट संस्थान से चार्टर्ड अकाउंटेंट की योग्यता प्राप्त की और अपने लेखा प्रशिक्षण के साथ-साथ शेयर बाज़ार में निवेश शुरू किया। आगे चलकर वे भारत के सबसे अधिक चर्चित निवेशकों में से एक बने।"
+    },
+    "com.banking": {
+      "person": "Naina Lal Kidwai",
+      "title_en": "Banker and chartered accountant",
+      "title_hi": "बैंकर और चार्टर्ड अकाउंटेंट",
+      "story_en": "A chartered accountant, she became the first Indian woman to graduate from Harvard Business School. She rose through international banking to head HSBC's operations in India and became one of the country's best-known bankers.",
+      "story_hi": "एक चार्टर्ड अकाउंटेंट के रूप में वे हार्वर्ड बिज़नेस स्कूल से स्नातक करने वाली पहली भारतीय महिला बनीं। अंतरराष्ट्रीय बैंकिंग में आगे बढ़ते हुए वे भारत में HSBC के संचालन की प्रमुख बनीं और देश की सबसे जानी-मानी बैंकरों में शामिल हुईं।"
+    },
+    "com.bba_mba": {
+      "person": "Indra Nooyi",
+      "title_en": "Former Chairman and CEO of PepsiCo",
+      "title_hi": "PepsiCo की पूर्व अध्यक्ष और CEO",
+      "story_en": "She earned a management diploma from IIM Calcutta and a master's degree from Yale School of Management in the United States. She joined PepsiCo in 1994 and served as its CEO from 2006 to 2018, leading one of the world's largest food and beverage companies.",
+      "story_hi": "उन्होंने IIM कलकत्ता से प्रबंधन डिप्लोमा और अमेरिका के येल स्कूल ऑफ़ मैनेजमेंट से मास्टर्स डिग्री प्राप्त की। वे 1994 में PepsiCo से जुड़ीं और 2006 से 2018 तक इसकी CEO रहीं, जहाँ उन्होंने दुनिया की सबसे बड़ी खाद्य व पेय कंपनियों में से एक का नेतृत्व किया।"
+    },
+    "com.economics": {
+      "person": "Amartya Sen",
+      "title_en": "Economist and Nobel laureate",
+      "title_hi": "अर्थशास्त्री और नोबेल पुरस्कार विजेता",
+      "story_en": "He studied economics at Presidency College, Kolkata and at Cambridge, and taught at universities in India, Britain and the United States. His work on welfare economics, poverty and human development earned him the Nobel Prize in Economics in 1998.",
+      "story_hi": "उन्होंने कोलकाता के प्रेसीडेंसी कॉलेज और कैम्ब्रिज में अर्थशास्त्र पढ़ा और भारत, ब्रिटेन व अमेरिका के विश्वविद्यालयों में पढ़ाया। कल्याण अर्थशास्त्र, गरीबी और मानव विकास पर उनके काम के लिए उन्हें 1998 में अर्थशास्त्र का नोबेल पुरस्कार मिला।"
+    },
+    "com.entrepreneurship": {
+      "person": "Dhirubhai Ambani",
+      "title_en": "Founder of Reliance Industries",
+      "title_hi": "Reliance Industries के संस्थापक",
+      "story_en": "He worked at a petrol filling station in Aden, Yemen, before returning to India to start a small trading business in Mumbai. That business grew into Reliance Industries, one of India's largest companies, built step by step from textiles into petrochemicals and beyond.",
+      "story_hi": "भारत लौटकर मुंबई में छोटा व्यापार शुरू करने से पहले वे अदन, यमन में एक पेट्रोल भरने वाले स्टेशन पर काम करते थे। वही व्यापार आगे बढ़कर Reliance Industries बना, जो कपड़ा उद्योग से पेट्रोकेमिकल और आगे तक कदम-दर-कदम बढ़कर भारत की सबसे बड़ी कंपनियों में से एक बनी।"
+    },
+    "com.investment": {
+      "person": "Warren Buffett",
+      "title_en": "Investor and head of Berkshire Hathaway",
+      "title_hi": "निवेशक और Berkshire Hathaway के प्रमुख",
+      "story_en": "He bought his first shares at the age of 11 and studied business at Columbia University under value investor Benjamin Graham. He went on to lead Berkshire Hathaway for decades and is regarded as one of the most successful investors in history.",
+      "story_hi": "उन्होंने 11 साल की उम्र में अपने पहले शेयर खरीदे और कोलंबिया विश्वविद्यालय में मूल्य निवेशक बेंजामिन ग्राहम के अधीन व्यवसाय पढ़ा। आगे चलकर उन्होंने दशकों तक Berkshire Hathaway का नेतृत्व किया और वे इतिहास के सबसे सफल निवेशकों में माने जाते हैं।"
+    },
+    "com.marketing": {
+      "person": "Philip Kotler",
+      "title_en": "Marketing professor known as the father of modern marketing",
+      "title_hi": "विपणन प्रोफ़ेसर, आधुनिक विपणन के जनक के रूप में प्रसिद्ध",
+      "story_en": "He earned a PhD in economics from MIT and became a professor at Northwestern University's Kellogg School of Management. His textbook 'Marketing Management' has trained generations of students and made him known worldwide as the father of modern marketing.",
+      "story_hi": "उन्होंने MIT से अर्थशास्त्र में PhD की और नॉर्थवेस्टर्न विश्वविद्यालय के केलॉग स्कूल ऑफ़ मैनेजमेंट में प्रोफ़ेसर बने। उनकी पाठ्यपुस्तक 'Marketing Management' ने पीढ़ियों के छात्रों को प्रशिक्षित किया और उन्हें दुनिया भर में आधुनिक विपणन के जनक के रूप में प्रसिद्ध बनाया।"
+    },
+    "com.fintech": {
+      "person": "Vijay Shekhar Sharma",
+      "title_en": "Founder of Paytm",
+      "title_hi": "Paytm के संस्थापक",
+      "story_en": "He studied computer engineering in Delhi and started his first company while still a student. In 2010 he launched Paytm under his company One97, growing it from mobile recharges into one of India's best-known digital payment platforms.",
+      "story_hi": "उन्होंने दिल्ली में कंप्यूटर इंजीनियरिंग पढ़ी और छात्र रहते हुए ही अपनी पहली कंपनी शुरू की। 2010 में उन्होंने अपनी कंपनी One97 के तहत Paytm शुरू किया और उसे मोबाइल रिचार्ज से बढ़ाकर भारत के सबसे जाने-माने डिजिटल भुगतान प्लेटफ़ॉर्मों में से एक बनाया।"
+    },
+    "com.ecommerce": {
+      "person": "Jeff Bezos",
+      "title_en": "Founder of Amazon",
+      "title_hi": "Amazon के संस्थापक",
+      "story_en": "He graduated from Princeton University, where he studied computer science and electrical engineering, and then worked on Wall Street. In 1994 he left his job to start Amazon from a garage as an online bookstore, which grew into a global e-commerce company.",
+      "story_hi": "उन्होंने प्रिंसटन विश्वविद्यालय से स्नातक किया, जहाँ उन्होंने कंप्यूटर साइंस और इलेक्ट्रिकल इंजीनियरिंग पढ़ी, और फिर वॉल स्ट्रीट में काम किया। 1994 में उन्होंने नौकरी छोड़कर एक गैरेज से ऑनलाइन किताबों की दुकान के रूप में Amazon शुरू किया, जो वैश्विक ई-कॉमर्स कंपनी बनी।"
+    },
+    "sci.physics": {
+      "person": "C. V. Raman",
+      "title_en": "Physicist and Nobel laureate",
+      "title_hi": "भौतिक विज्ञानी और नोबेल पुरस्कार विजेता",
+      "story_en": "He completed his master's in physics in Madras and pursued research while working in government service, later becoming a professor in Calcutta. In 1928 he discovered the Raman Effect in light scattering, for which he won the Nobel Prize in Physics in 1930.",
+      "story_hi": "उन्होंने मद्रास में भौतिकी में मास्टर्स किया और सरकारी सेवा में काम करते हुए शोध जारी रखा, बाद में वे कलकत्ता में प्रोफ़ेसर बने। 1928 में उन्होंने प्रकाश प्रकीर्णन में रमन प्रभाव की खोज की, जिसके लिए उन्हें 1930 में भौतिकी का नोबेल पुरस्कार मिला।"
+    },
+    "sci.chemistry": {
+      "person": "Marie Curie",
+      "title_en": "Physicist and chemist, two-time Nobel laureate",
+      "title_hi": "भौतिक विज्ञानी और रसायनज्ञ, दो बार की नोबेल विजेता",
+      "story_en": "Born in Poland, she moved to Paris to study physics and chemistry at the Sorbonne because women could not attend university in her homeland. She discovered the elements polonium and radium and became the only person to win Nobel Prizes in two different sciences, physics and chemistry.",
+      "story_hi": "पोलैंड में जन्मी वे पेरिस चली गईं ताकि सोरबोन में भौतिकी और रसायन पढ़ सकें, क्योंकि उनके देश में महिलाएँ विश्वविद्यालय नहीं जा सकती थीं। उन्होंने पोलोनियम और रेडियम तत्वों की खोज की और दो अलग-अलग विज्ञानों — भौतिकी और रसायन — में नोबेल पुरस्कार पाने वाली एकमात्र व्यक्ति बनीं।"
+    },
+    "sci.maths": {
+      "person": "Srinivasa Ramanujan",
+      "title_en": "Self-taught mathematician",
+      "title_hi": "स्वयं-शिक्षित गणितज्ञ",
+      "story_en": "Working as a clerk in Madras with little formal training, he filled notebooks with original mathematical results and wrote to Cambridge professor G. H. Hardy. Hardy invited him to Cambridge, and Ramanujan was elected a Fellow of the Royal Society in 1918 for his work on numbers and infinite series.",
+      "story_hi": "मद्रास में क्लर्क के रूप में काम करते हुए, बहुत कम औपचारिक प्रशिक्षण के बावजूद, उन्होंने मूल गणितीय परिणामों से नोटबुक भर दीं और कैम्ब्रिज के प्रोफ़ेसर जी. एच. हार्डी को पत्र लिखा। हार्डी ने उन्हें कैम्ब्रिज बुलाया और संख्याओं व अनंत श्रेणियों पर उनके काम के लिए रमनुजन 1918 में रॉयल सोसाइटी के फ़ेलो चुने गए।"
+    },
+    "sci.statistics": {
+      "person": "P. C. Mahalanobis",
+      "title_en": "Statistician and founder of the Indian Statistical Institute",
+      "title_hi": "सांख्यिकीविद् और भारतीय सांख्यिकी संस्थान के संस्थापक",
+      "story_en": "He studied physics at Cambridge and returned to India fascinated by statistics, founding the Indian Statistical Institute in Kolkata in 1931. He created large-scale sample surveys that shaped India's economic planning and gave statistics a central place in the new nation.",
+      "story_hi": "उन्होंने कैम्ब्रिज में भौतिकी पढ़ी और सांख्यिकी से प्रभावित होकर भारत लौटे; 1931 में उन्होंने कोलकाता में भारतीय सांख्यिकी संस्थान की स्थापना की। उन्होंने बड़े पैमाने के नमूना सर्वेक्षण शुरू किए, जिन्होंने भारत की आर्थिक योजना को दिशा दी और नए राष्ट्र में सांख्यिकी को केंद्रीय स्थान दिलाया।"
+    },
+    "sci.botany": {
+      "person": "Jagadish Chandra Bose",
+      "title_en": "Physicist and plant scientist",
+      "title_hi": "भौतिक विज्ञानी और पादप वैज्ञानिक",
+      "story_en": "A professor at Presidency College, Kolkata, he pioneered research in radio waves and then turned to plant physiology. He invented the crescograph to measure tiny growth movements in plants and showed that plants respond to stimuli, work honoured worldwide.",
+      "story_hi": "कोलकाता के प्रेसीडेंसी कॉलेज में प्रोफ़ेसर रहते हुए उन्होंने रेडियो तरंगों पर अग्रणी शोध किया और फिर पादप शरीर-क्रिया विज्ञान की ओर मुड़े। उन्होंने पौधों की सूक्ष्म वृद्धि गतिविधियों को मापने के लिए क्रेस्कोग्राफ़ का आविष्कार किया और दिखाया कि पौधे उत्तेजनाओं पर प्रतिक्रिया देते हैं — इस काम को दुनिया भर में सम्मान मिला।"
+    },
+    "sci.zoology": {
+      "person": "Salim Ali",
+      "title_en": "Ornithologist known as the Birdman of India",
+      "title_hi": "पक्षी विज्ञानी, 'बर्डमैन ऑफ़ इंडिया' के नाम से प्रसिद्ध",
+      "story_en": "He developed his love of birds as a boy and built his career at the Bombay Natural History Society without a formal zoology degree at first. He conducted bird surveys across India and wrote landmark books on Indian birds, earning the Padma Vibhushan.",
+      "story_hi": "पक्षियों के प्रति उनका प्रेम बचपन में विकसित हुआ और उन्होंने शुरू में औपचारिक प्राणी विज्ञान डिग्री के बिना बॉम्बे नेचुरल हिस्ट्री सोसाइटी में अपना करियर बनाया। उन्होंने पूरे भारत में पक्षी सर्वेक्षण किए और भारतीय पक्षियों पर ऐतिहासिक पुस्तकें लिखीं, जिसके लिए उन्हें पद्म विभूषण मिला।"
+    },
+    "sci.microbio": {
+      "person": "Louis Pasteur",
+      "title_en": "Chemist and microbiologist",
+      "title_hi": "रसायनज्ञ और सूक्ष्म जीव विज्ञानी",
+      "story_en": "He studied chemistry in Paris and became a professor, proving that microbes cause fermentation and disease. He developed pasteurization to make milk and wine safe, and created vaccines against anthrax and rabies, founding the science of microbiology.",
+      "story_hi": "उन्होंने पेरिस में रसायन पढ़ा और प्रोफ़ेसर बने; उन्होंने सिद्ध किया कि सूक्ष्म जीव ही किण्वन और रोग का कारण होते हैं। उन्होंने दूध और शराब को सुरक्षित बनाने के लिए पाश्चुरीकरण विकसित किया और एंथ्रेक्स व रेबीज़ के टीके बनाए, जिससे सूक्ष्म जीव विज्ञान की नींव पड़ी।"
+    },
+    "sci.biotech": {
+      "person": "Kiran Mazumdar-Shaw",
+      "title_en": "Founder of Biocon",
+      "title_hi": "Biocon की संस्थापक",
+      "story_en": "She studied zoology in Bengaluru and trained in brewing science in Australia before returning to India. In 1978 she founded Biocon in Bengaluru, which grew from making enzymes into one of India's leading biotechnology companies.",
+      "story_hi": "उन्होंने बेंगलुरु में प्राणी विज्ञान पढ़ा और भारत लौटने से पहले ऑस्ट्रेलिया में ब्रूइंग विज्ञान का प्रशिक्षण लिया। 1978 में उन्होंने बेंगलुरु में Biocon की स्थापना की, जो एंज़ाइम बनाने से शुरू होकर भारत की अग्रणी जैव प्रौद्योगिकी कंपनियों में से एक बनी।"
+    },
+    "sci.biochem": {
+      "person": "Frederick Sanger",
+      "title_en": "Biochemist who won the Nobel Prize in Chemistry twice",
+      "title_hi": "जैव रसायनज्ञ जिन्होंने रसायन का नोबेल पुरस्कार दो बार जीता",
+      "story_en": "He studied natural sciences and biochemistry at Cambridge and spent his career at its research laboratories. He worked out the structure of insulin and later a method for sequencing DNA, winning the Nobel Prize in Chemistry in both 1958 and 1980.",
+      "story_hi": "उन्होंने कैम्ब्रिज में प्राकृतिक विज्ञान और जैव रसायन पढ़ा और अपना करियर वहीं की शोध प्रयोगशालाओं में बिताया। उन्होंने इंसुलिन की संरचना खोजी और बाद में DNA अनुक्रमण की विधि विकसित की, जिसके लिए उन्हें 1958 और 1980 दोनों में रसायन का नोबेल पुरस्कार मिला।"
+    },
+    "sci.astro": {
+      "person": "Stephen Hawking",
+      "title_en": "Theoretical physicist and cosmologist",
+      "title_hi": "सैद्धांतिक भौतिक विज्ञानी और ब्रह्मांड विज्ञानी",
+      "story_en": "He studied physics at Oxford and did his PhD at Cambridge, where he was diagnosed with motor neurone disease as a young student. His research predicted that black holes emit what is now called Hawking radiation, and his book 'A Brief History of Time' brought cosmology to millions of readers.",
+      "story_hi": "उन्होंने ऑक्सफ़ोर्ड में भौतिकी पढ़ी और कैम्ब्रिज में PhD की, जहाँ युवा छात्र के रूप में ही उनमें मोटर न्यूरॉन रोग का पता चला। उनके शोध ने भविष्यवाणी की कि ब्लैक होल से वह विकिरण निकलता है जिसे अब हॉकिंग विकिरण कहा जाता है, और उनकी पुस्तक 'A Brief History of Time' ने ब्रह्मांड विज्ञान को लाखों पाठकों तक पहुँचाया।"
+    },
+    "sci.cs": {
+      "person": "Alan Turing",
+      "title_en": "Mathematician regarded as the father of computer science",
+      "title_hi": "गणितज्ञ, कंप्यूटर विज्ञान के जनक माने जाते हैं",
+      "story_en": "He studied mathematics at Cambridge and described the 'Turing machine', a theoretical model that defines what a computer can compute. During the Second World War he led codebreaking work at Bletchley Park against the German Enigma codes.",
+      "story_hi": "उन्होंने कैम्ब्रिज में गणित पढ़ा और 'ट्यूरिंग मशीन' का वर्णन किया — एक सैद्धांतिक मॉडल जो परिभाषित करता है कि कंप्यूटर क्या गणना कर सकता है। द्वितीय विश्व युद्ध के दौरान उन्होंने जर्मन एनिग्मा कोड के विरुद्ध ब्लेचली पार्क में कोड तोड़ने के काम का नेतृत्व किया।"
+    },
+    "sci.env": {
+      "person": "Rachel Carson",
+      "title_en": "Marine biologist and author of 'Silent Spring'",
+      "title_hi": "समुद्री जीव विज्ञानी और 'Silent Spring' की लेखिका",
+      "story_en": "She studied zoology and worked as an aquatic biologist for the US Fish and Wildlife Service while writing popular books about the sea. Her 1962 book 'Silent Spring' documented the harm of pesticide DDT and helped launch the modern environmental movement.",
+      "story_hi": "उन्होंने प्राणी विज्ञान पढ़ा और अमेरिकी मछली व वन्यजीव सेवा में जलीय जीव विज्ञानी के रूप में काम करते हुए समुद्र पर लोकप्रिय पुस्तकें लिखीं। उनकी 1962 की पुस्तक 'Silent Spring' ने कीटनाशक DDT के नुकसान को दर्ज किया और आधुनिक पर्यावरण आंदोलन को शुरू करने में मदद की।"
+    },
+    "sci.wildlife": {
+      "person": "Jane Goodall",
+      "title_en": "Primatologist and conservationist",
+      "title_hi": "प्राइमेटोलॉजिस्ट और संरक्षणवादी",
+      "story_en": "In 1960 she travelled from England to Gombe in Tanzania to observe wild chimpanzees, later completing a PhD at Cambridge. Her long research showed chimpanzees make and use tools, and she went on to found the Jane Goodall Institute for wildlife conservation.",
+      "story_hi": "1960 में वे इंग्लैंड से तंज़ानिया के गोम्बे गईं ताकि जंगली चिंपैंज़ियों का अवलोकन कर सकें; बाद में उन्होंने कैम्ब्रिज से PhD पूरी की। उनके लंबे शोध ने दिखाया कि चिंपैंज़ी औज़ार बनाते और उपयोग करते हैं, और आगे चलकर उन्होंने वन्यजीव संरक्षण के लिए जेन गुडॉल संस्थान की स्थापना की।"
+    },
+    "art.history": {
+      "person": "Romila Thapar",
+      "title_en": "Historian of ancient India",
+      "title_hi": "प्राचीन भारत की इतिहासकार",
+      "story_en": "She earned her doctorate in history from SOAS, University of London, and became a professor at Jawaharlal Nehru University in Delhi. Her books on ancient India, including her well-known history of early India, reshaped how the period is studied and taught.",
+      "story_hi": "उन्होंने लंदन विश्वविद्यालय के SOAS से इतिहास में डॉक्टरेट प्राप्त की और दिल्ली के जवाहरलाल नेहरू विश्वविद्यालय में प्रोफ़ेसर बनीं। प्राचीन भारत पर उनकी पुस्तकों, जिनमें प्रारंभिक भारत का उनका प्रसिद्ध इतिहास भी शामिल है, ने उस काल के अध्ययन और अध्यापन का तरीका बदल दिया।"
+    },
+    "art.english": {
+      "person": "William Shakespeare",
+      "title_en": "Playwright and poet",
+      "title_hi": "नाटककार और कवि",
+      "story_en": "Born in Stratford-upon-Avon, he moved to London and built his career as an actor and playwright with a leading theatre company. His plays and poems, from 'Hamlet' to 'Macbeth', made him the most widely studied writer in English literature.",
+      "story_hi": "स्ट्रैटफ़ोर्ड-अपॉन-एवन में जन्मे वे लंदन गए और एक अग्रणी थिएटर कंपनी के साथ अभिनेता व नाटककार के रूप में अपना करियर बनाया। 'Hamlet' से 'Macbeth' तक उनके नाटकों और कविताओं ने उन्हें अंग्रेज़ी साहित्य में सबसे अधिक पढ़ा जाने वाला लेखक बनाया।"
+    },
+    "art.languages": {
+      "person": "Munshi Premchand",
+      "title_en": "Hindi and Urdu novelist and story writer",
+      "title_hi": "हिंदी और उर्दू उपन्यासकार व कहानीकार",
+      "story_en": "Dhanpat Rai, who wrote as Premchand, worked as a school teacher and school inspector in Uttar Pradesh while writing in Urdu and then Hindi. He gave up his government job in 1921 and wrote landmark works such as the novel 'Godan' and hundreds of short stories about village life.",
+      "story_hi": "धनपत राय, जो प्रेमचंद के नाम से लिखते थे, उत्तर प्रदेश में स्कूल शिक्षक और स्कूल निरीक्षक के रूप में काम करते हुए पहले उर्दू और फिर हिंदी में लिखते थे। उन्होंने 1921 में सरकारी नौकरी छोड़ दी और 'गोदान' जैसा ऐतिहासिक उपन्यास तथा गाँव के जीवन पर सैकड़ों कहानियाँ लिखीं।"
+    },
+    "art.psychology": {
+      "person": "Sigmund Freud",
+      "title_en": "Neurologist and founder of psychoanalysis",
+      "title_hi": "तंत्रिका विज्ञानी और मनोविश्लेषण के संस्थापक",
+      "story_en": "He studied medicine at the University of Vienna and worked as a neurologist before developing his own method of treating patients through talk and interpretation. His books, including 'The Interpretation of Dreams', founded psychoanalysis and changed how the mind is discussed.",
+      "story_hi": "उन्होंने वियना विश्वविद्यालय में चिकित्सा पढ़ी और अपना तरीका विकसित करने से पहले तंत्रिका विज्ञानी के रूप में काम किया, जिसमें बातचीत और व्याख्या से मरीज़ों का इलाज होता था। 'The Interpretation of Dreams' सहित उनकी पुस्तकों ने मनोविश्लेषण की स्थापना की और मन पर चर्चा का तरीका बदल दिया।"
+    },
+    "art.philosophy": {
+      "person": "Swami Vivekananda",
+      "title_en": "Philosopher and monk",
+      "title_hi": "दार्शनिक और संन्यासी",
+      "story_en": "Born Narendranath Datta, he graduated from a college in Calcutta and became a disciple of the saint Ramakrishna. His speech at the Parliament of the World's Religions in Chicago in 1893 made Indian philosophy known worldwide, and he founded the Ramakrishna Mission in 1897.",
+      "story_hi": "नरेंद्रनाथ दत्त के रूप में जन्मे उन्होंने कलकत्ता के एक कॉलेज से स्नातक किया और संत रामकृष्ण के शिष्य बने। 1893 में शिकागो में विश्व धर्म संसद में उनके भाषण ने भारतीय दर्शन को दुनिया भर में पहचान दिलाई और उन्होंने 1897 में रामकृष्ण मिशन की स्थापना की।"
+    },
+    "art.sociology": {
+      "person": "Émile Durkheim",
+      "title_en": "Sociologist, a founding figure of the discipline",
+      "title_hi": "समाजशास्त्री, इस विषय के संस्थापक व्यक्तित्वों में से एक",
+      "story_en": "He studied at the École Normale Supérieure in Paris and became one of France's first professors of sociology, at Bordeaux and later Paris. His studies of social rules and his famous work 'Suicide' showed how society itself shapes individual behaviour.",
+      "story_hi": "उन्होंने पेरिस के एकोल नॉर्माल सुपीरियर में पढ़ा और बोर्डो तथा बाद में पेरिस में फ़्रांस के पहले समाजशास्त्र प्रोफ़ेसरों में से एक बने। सामाजिक नियमों पर उनके अध्ययन और उनकी प्रसिद्ध कृति 'Suicide' ने दिखाया कि समाज स्वयं व्यक्ति के व्यवहार को कैसे आकार देता है।"
+    },
+    "art.socialwork": {
+      "person": "Mother Teresa",
+      "title_en": "Founder of the Missionaries of Charity",
+      "title_hi": "Missionaries of Charity की संस्थापक",
+      "story_en": "Born in Skopje, she came to India as a young nun and taught at a school in Kolkata before feeling called to serve the poorest. In 1950 she founded the Missionaries of Charity in Kolkata, and her lifelong service earned her the Nobel Peace Prize in 1979.",
+      "story_hi": "स्कोप्जे में जन्मी वे युवा नन के रूप में भारत आईं और गरीबों की सेवा का आह्वान महसूस करने से पहले कोलकाता के एक स्कूल में पढ़ाती थीं। 1950 में उन्होंने कोलकाता में Missionaries of Charity की स्थापना की और उनकी आजीवन सेवा के लिए उन्हें 1979 में नोबेल शांति पुरस्कार मिला।"
+    },
+    "law.ballb": {
+      "person": "Dr. B. R. Ambedkar",
+      "title_en": "Lawyer, economist and chief architect of India's Constitution",
+      "title_hi": "वकील, अर्थशास्त्री और भारत के संविधान के मुख्य निर्माता",
+      "story_en": "He studied at Columbia University in New York and qualified in law at Gray's Inn, London, while also earning a doctorate in economics. He chaired the drafting committee of India's Constitution and became the country's first Law Minister.",
+      "story_hi": "उन्होंने न्यूयॉर्क के कोलंबिया विश्वविद्यालय में पढ़ा और लंदन के ग्रेज़ इन से कानून की योग्यता प्राप्त की, साथ ही अर्थशास्त्र में डॉक्टरेट भी की। वे भारत के संविधान की प्रारूप समिति के अध्यक्ष रहे और देश के पहले कानून मंत्री बने।"
+    },
+    "des.fashion": {
+      "person": "Sabyasachi Mukherjee",
+      "title_en": "Fashion designer and founder of the Sabyasachi label",
+      "title_hi": "फ़ैशन डिज़ाइनर और Sabyasachi लेबल के संस्थापक",
+      "story_en": "He graduated from the National Institute of Fashion Technology (NIFT), Kolkata, in 1999 and started his own label the same year. His bridal and heritage designs made Sabyasachi one of India's best-known fashion brands.",
+      "story_hi": "उन्होंने 1999 में राष्ट्रीय फ़ैशन प्रौद्योगिकी संस्थान (NIFT), कोलकाता से स्नातक किया और उसी वर्ष अपना लेबल शुरू किया। उनके दुल्हन व विरासत डिज़ाइनों ने Sabyasachi को भारत के सबसे जाने-माने फ़ैशन ब्रांडों में से एक बनाया।"
+    },
+    "des.communication": {
+      "person": "Milton Glaser",
+      "title_en": "Graphic designer who created the 'I ♥ NY' logo",
+      "title_hi": "ग्राफ़िक डिज़ाइनर जिन्होंने 'I ♥ NY' लोगो बनाया",
+      "story_en": "He studied at the Cooper Union art school in New York and co-founded a design studio that reshaped American magazine and poster design. In 1977 he designed the 'I ♥ NY' logo, which became one of the most recognised graphic designs in the world.",
+      "story_hi": "उन्होंने न्यूयॉर्क के कूपर यूनियन कला स्कूल में पढ़ा और एक डिज़ाइन स्टूडियो की सह-स्थापना की जिसने अमेरिकी पत्रिका व पोस्टर डिज़ाइन को नया रूप दिया। 1977 में उन्होंने 'I ♥ NY' लोगो डिज़ाइन किया, जो दुनिया के सबसे पहचाने जाने वाले ग्राफ़िक डिज़ाइनों में से एक बना।"
+    },
+    "des.ux": {
+      "person": "Don Norman",
+      "title_en": "Cognitive scientist and author of 'The Design of Everyday Things'",
+      "title_hi": "संज्ञानात्मक वैज्ञानिक और 'The Design of Everyday Things' के लेखक",
+      "story_en": "Trained in electrical engineering and psychology, he worked as a professor and later at Apple, where the term 'user experience' was popularised through his role. His book 'The Design of Everyday Things' taught designers everywhere to build products around how people actually think and act.",
+      "story_hi": "इलेक्ट्रिकल इंजीनियरिंग और मनोविज्ञान में प्रशिक्षित वे प्रोफ़ेसर के रूप में काम करने के बाद Apple से जुड़े, जहाँ उनकी भूमिका के माध्यम से 'user experience' शब्द लोकप्रिय हुआ। उनकी पुस्तक 'The Design of Everyday Things' ने हर जगह के डिज़ाइनरों को सिखाया कि उत्पाद लोगों की असली सोच और व्यवहार के अनुसार बनाए जाएँ।"
+    },
+    "media.animation": {
+      "person": "Walt Disney",
+      "title_en": "Animator and founder of the Disney studio",
+      "title_hi": "एनिमेटर और Disney स्टूडियो के संस्थापक",
+      "story_en": "He learned animation while working in Kansas City and moved to California, where he and his brother Roy founded their studio in 1923. He created Mickey Mouse and produced 'Snow White and the Seven Dwarfs', the first full-length animated feature film, in 1937.",
+      "story_hi": "उन्होंने कैनसस सिटी में काम करते हुए एनिमेशन सीखा और कैलिफ़ोर्निया चले गए, जहाँ उन्होंने अपने भाई रॉय के साथ 1923 में अपना स्टूडियो स्थापित किया। उन्होंने मिकी माउस बनाया और 1937 में पहली पूर्ण-लंबाई वाली एनिमेटेड फ़ीचर फ़िल्म 'Snow White and the Seven Dwarfs' बनाई।"
+    },
+    "media.film": {
+      "person": "Satyajit Ray",
+      "title_en": "Film director of 'Pather Panchali'",
+      "title_hi": "'पाथेर पांचाली' के फ़िल्म निर्देशक",
+      "story_en": "He studied economics in Kolkata and art at Visva-Bharati, then worked in advertising as an illustrator before turning to cinema. His first film 'Pather Panchali' (1955) won international acclaim, and he received an honorary Academy Award for his lifetime work.",
+      "story_hi": "उन्होंने कोलकाता में अर्थशास्त्र और विश्वभारती में कला पढ़ी, फिर सिनेमा की ओर मुड़ने से पहले विज्ञापन क्षेत्र में चित्रकार के रूप में काम किया। उनकी पहली फ़िल्म 'पाथेर पांचाली' (1955) को अंतरराष्ट्रीय सराहना मिली और उन्हें अपने आजीवन काम के लिए मानद अकादमी पुरस्कार मिला।"
+    },
+    "media.journalism": {
+      "person": "P. Sainath",
+      "title_en": "Journalist known for reporting on rural India",
+      "title_hi": "ग्रामीण भारत पर रिपोर्टिंग के लिए प्रसिद्ध पत्रकार",
+      "story_en": "He built his career in Indian newspapers and became known for travelling through the poorest districts to report on farmers and rural life. His book 'Everybody Loves a Good Drought' is a landmark of Indian journalism, and he later founded the People's Archive of Rural India (PARI).",
+      "story_hi": "उन्होंने भारतीय अख़बारों में अपना करियर बनाया और किसानों व ग्रामीण जीवन पर रिपोर्ट करने के लिए सबसे गरीब ज़िलों की यात्रा करने के लिए प्रसिद्ध हुए। उनकी पुस्तक 'Everybody Loves a Good Drought' भारतीय पत्रकारिता की ऐतिहासिक कृति है और बाद में उन्होंने People's Archive of Rural India (PARI) की स्थापना की।"
+    },
+    "media.gaming": {
+      "person": "Shigeru Miyamoto",
+      "title_en": "Game designer, creator of Mario and Zelda",
+      "title_hi": "गेम डिज़ाइनर, Mario और Zelda के निर्माता",
+      "story_en": "He studied industrial design in Japan and joined Nintendo in 1977 as an artist, though the company then made toys and playing cards. He went on to create Donkey Kong, Super Mario and The Legend of Zelda, some of the most successful game series ever made.",
+      "story_hi": "उन्होंने जापान में औद्योगिक डिज़ाइन पढ़ा और 1977 में एक कलाकार के रूप में Nintendo से जुड़े, जब कंपनी खिलौने और ताश बनाती थी। आगे चलकर उन्होंने Donkey Kong, Super Mario और The Legend of Zelda बनाए, जो अब तक की सबसे सफल गेम शृंखलाओं में से हैं।"
+    },
+    "crea.architecture": {
+      "person": "Zaha Hadid",
+      "title_en": "Architect, first woman to win the Pritzker Prize",
+      "title_hi": "वास्तुकार, प्रित्ज़कर पुरस्कार पाने वाली पहली महिला",
+      "story_en": "She studied mathematics in Beirut before training in architecture at the Architectural Association in London, where she later founded her own practice. Known for flowing, futuristic buildings, she became in 2004 the first woman to receive the Pritzker Architecture Prize.",
+      "story_hi": "उन्होंने लंदन के आर्किटेक्चरल एसोसिएशन में वास्तुकला का प्रशिक्षण लेने से पहले बेरूत में गणित पढ़ा, जहाँ बाद में उन्होंने अपनी खुद की प्रैक्टिस स्थापित की। बहती हुई, भविष्यवादी इमारतों के लिए प्रसिद्ध वे 2004 में प्रित्ज़कर वास्तुकला पुरस्कार पाने वाली पहली महिला बनीं।"
+    },
+    "crea.hotel": {
+      "person": "M. S. Oberoi",
+      "title_en": "Founder of the Oberoi hotel group",
+      "title_hi": "Oberoi होटल समूह के संस्थापक",
+      "story_en": "Rai Bahadur Mohan Singh Oberoi began his career as a front-desk clerk at a hotel in Shimla and saved and learned until he could lease a hotel of his own. He went on to build the Oberoi Group, one of India's most respected hotel companies.",
+      "story_hi": "राय बहादुर मोहन सिंह ओबेरॉय ने शिमला के एक होटल में फ्रंट-डेस्क क्लर्क के रूप में अपना करियर शुरू किया और बचत व सीख जारी रखी, जब तक वे अपना होटल पट्टे पर नहीं ले सके। आगे चलकर उन्होंने Oberoi Group बनाया, जो भारत की सबसे सम्मानित होटल कंपनियों में से एक है।"
+    },
+    "crea.culinary": {
+      "person": "Sanjeev Kapoor",
+      "title_en": "Chef and television presenter",
+      "title_hi": "शेफ़ और टेलीविज़न प्रस्तोता",
+      "story_en": "He trained in hotel management at the Institute of Hotel Management, Pusa, New Delhi, and worked as a chef in hotels in India and abroad. His long-running television show 'Khana Khazana' made him one of India's most familiar chefs and a leading food entrepreneur.",
+      "story_hi": "उन्होंने नई दिल्ली के इंस्टीट्यूट ऑफ़ होटल मैनेजमेंट, पूसा में होटल प्रबंधन का प्रशिक्षण लिया और भारत व विदेश के होटलों में शेफ़ के रूप में काम किया। उनके लंबे समय तक चले टेलीविज़न शो 'Khana Khazana' ने उन्हें भारत के सबसे पहचाने जाने वाले शेफ़ों और अग्रणी खाद्य उद्यमियों में से एक बनाया।"
+    },
+    "crea.finearts": {
+      "person": "M. F. Husain",
+      "title_en": "Modern Indian painter",
+      "title_hi": "आधुनिक भारतीय चित्रकार",
+      "story_en": "Maqbool Fida Husain was largely self-taught and earned his living in Mumbai painting large cinema hoardings before joining the Progressive Artists' Group. He became India's most celebrated modern painter, receiving the Padma Shri, Padma Bhushan and Padma Vibhushan.",
+      "story_hi": "मक़बूल फ़िदा हुसैन मुख्यतः स्वयं-शिक्षित थे और प्रोग्रेसिव आर्टिस्ट्स ग्रुप से जुड़ने से पहले मुंबई में बड़े सिनेमा होर्डिंग बनाकर जीविका चलाते थे। वे भारत के सबसे प्रसिद्ध आधुनिक चित्रकार बने और उन्हें पद्म श्री, पद्म भूषण व पद्म विभूषण मिले।"
+    },
+    "crea.performing": {
+      "person": "Lata Mangeshkar",
+      "title_en": "Legendary playback singer",
+      "title_hi": "प्रसिद्ध पार्श्व गायिका",
+      "story_en": "She grew up in a musical family — her father Dinanath Mangeshkar was a singer and theatre actor — and began singing for films as a teenager after his death to support her family. She became India's most beloved playback singer and received the Bharat Ratna in 2001.",
+      "story_hi": "वे एक संगीतमय परिवार में पली-बढ़ीं — उनके पिता दीनानाथ मंगेशकर गायक और रंगमंच अभिनेता थे — और पिता के निधन के बाद परिवार का सहारा बनने के लिए किशोरावस्था में फ़िल्मों के लिए गाना शुरू किया। वे भारत की सबसे प्रिय पार्श्व गायिका बनीं और उन्हें 2001 में भारत रत्न मिला।"
+    },
+    "gov.upsc": {
+      "person": "Tina Dabi",
+      "title_en": "IAS officer who topped the UPSC Civil Services Examination",
+      "title_hi": "IAS अधिकारी जिन्होंने UPSC सिविल सेवा परीक्षा में पहला स्थान पाया",
+      "story_en": "She studied political science at Lady Shri Ram College, University of Delhi, and prepared for the civil services examination after graduation. She secured the first rank in the UPSC Civil Services Examination of 2015 in her first attempt and joined the Indian Administrative Service.",
+      "story_hi": "उन्होंने दिल्ली विश्वविद्यालय के लेडी श्रीराम कॉलेज में राजनीति विज्ञान पढ़ा और स्नातक के बाद सिविल सेवा परीक्षा की तैयारी की। उन्होंने अपने पहले प्रयास में 2015 की UPSC सिविल सेवा परीक्षा में पहला स्थान प्राप्त किया और भारतीय प्रशासनिक सेवा से जुड़ीं।"
+    },
+    "gov.police": {
+      "person": "Kiran Bedi",
+      "title_en": "India's first woman IPS officer",
+      "title_hi": "भारत की पहली महिला IPS अधिकारी",
+      "story_en": "She earned a doctorate in law and, while a keen tennis player, chose the Indian Police Service through the civil services examination. In 1972 she became the first woman to join the IPS, later serving in senior police and prison-reform roles.",
+      "story_hi": "उन्होंने कानून में डॉक्टरेट प्राप्त की और एक उत्साही टेनिस खिलाड़ी होते हुए सिविल सेवा परीक्षा के माध्यम से भारतीय पुलिस सेवा चुनी। 1972 में वे IPS से जुड़ने वाली पहली महिला बनीं और बाद में वरिष्ठ पुलिस व जेल-सुधार भूमिकाओं में सेवा दीं।"
+    },
+    "gov.nda": {
+      "person": "Field Marshal Sam Manekshaw",
+      "title_en": "Chief of Army Staff during the 1971 war",
+      "title_hi": "1971 के युद्ध के दौरान सेना प्रमुख",
+      "story_en": "He joined the first batch of the Indian Military Academy, Dehradun — the officer-training route of his time, before the NDA existed — and was commissioned into the British Indian Army. As Chief of Army Staff he led the Indian Army in the 1971 war and became India's first Field Marshal.",
+      "story_hi": "वे देहरादून की भारतीय सैन्य अकादमी के पहले बैच में शामिल हुए — जो उनके समय का अधिकारी-प्रशिक्षण रास्ता था, जब NDA मौजूद नहीं था — और ब्रिटिश भारतीय सेना में कमीशन पाए। सेना प्रमुख के रूप में उन्होंने 1971 के युद्ध में भारतीय सेना का नेतृत्व किया और भारत के पहले फ़ील्ड मार्शल बने।"
+    },
+    "gov.bankpo": {
+      "person": "Arundhati Bhattacharya",
+      "title_en": "First woman Chairperson of State Bank of India",
+      "title_hi": "भारतीय स्टेट बैंक की पहली महिला अध्यक्ष",
+      "story_en": "She joined the State Bank of India as a probationary officer in 1977 after clearing its entry examination, the same route today's Bank PO aspirants take. Rising through branch and international postings, she became in 2013 the first woman Chairperson of SBI.",
+      "story_hi": "उन्होंने 1977 में प्रवेश परीक्षा पास करके प्रोबेशनरी अधिकारी के रूप में भारतीय स्टेट बैंक से जुड़कर शुरुआत की — वही रास्ता जो आज के बैंक PO अभ्यर्थी अपनाते हैं। शाखा और अंतरराष्ट्रीय पदों से आगे बढ़ते हुए वे 2013 में SBI की पहली महिला अध्यक्ष बनीं।"
+    },
+    "gov.railway": {
+      "person": "E. Sreedharan",
+      "title_en": "Railway engineer known as India's 'Metro Man'",
+      "title_hi": "रेलवे इंजीनियर, भारत के 'मेट्रो मैन' के रूप में प्रसिद्ध",
+      "story_en": "He studied civil engineering and joined the Indian Railway Service of Engineers, where he earned fame for restoring a cyclone-damaged bridge in record time. He later led the Konkan Railway project and, as managing director of Delhi Metro, delivered the capital's metro network largely on schedule.",
+      "story_hi": "उन्होंने सिविल इंजीनियरिंग पढ़ी और भारतीय रेलवे इंजीनियर्स सेवा से जुड़े, जहाँ उन्होंने चक्रवात से क्षतिग्रस्त एक पुल को रिकॉर्ड समय में बहाल करके प्रसिद्धि पाई। बाद में उन्होंने कोंकण रेलवे परियोजना का नेतृत्व किया और दिल्ली मेट्रो के प्रबंध निदेशक के रूप में राजधानी का मेट्रो नेटवर्क लगभग समय पर पूरा किया।"
+    },
+    "gov.drdoisro": {
+      "person": "Vikram Sarabhai",
+      "title_en": "Physicist and founder of India's space programme",
+      "title_hi": "भौतिक विज्ञानी और भारत के अंतरिक्ष कार्यक्रम के संस्थापक",
+      "story_en": "He studied physics at Cambridge, completing his PhD on cosmic rays, and returned to India to found the Physical Research Laboratory in Ahmedabad. He set up the organisation that became ISRO and is remembered as the father of the Indian space programme.",
+      "story_hi": "उन्होंने कैम्ब्रिज में भौतिकी पढ़ी, ब्रह्मांडीय किरणों पर PhD पूरी की और भारत लौटकर अहमदाबाद में भौतिक अनुसंधान प्रयोगशाला की स्थापना की। उन्होंने उस संगठन की स्थापना की जो आगे चलकर ISRO बना और वे भारतीय अंतरिक्ष कार्यक्रम के जनक के रूप में याद किए जाते हैं।"
+    },
+    "agri.bscag": {
+      "person": "M. S. Swaminathan",
+      "title_en": "Agricultural scientist of India's Green Revolution",
+      "title_hi": "भारत की हरित क्रांति के कृषि वैज्ञानिक",
+      "story_en": "He studied agriculture in India and earned his PhD in genetics from Cambridge. Working with high-yielding wheat varieties, he helped India move from food shortage to self-sufficiency in grain during the Green Revolution of the 1960s.",
+      "story_hi": "उन्होंने भारत में कृषि पढ़ी और कैम्ब्रिज से आनुवंशिकी में PhD प्राप्त की। अधिक उपज वाली गेहूँ की किस्मों पर काम करते हुए उन्होंने 1960 के दशक की हरित क्रांति के दौरान भारत को खाद्यान्न की कमी से आत्मनिर्भरता की ओर ले जाने में मदद की।"
+    },
+    "agri.dairy": {
+      "person": "Verghese Kurien",
+      "title_en": "Founder of the Amul cooperative model",
+      "title_hi": "Amul सहकारी मॉडल के संस्थापक",
+      "story_en": "He trained as a mechanical engineer and was posted by the government to a small dairy in Anand, Gujarat, where he chose to stay and work with local farmers. He built the Amul cooperative model and led Operation Flood, which made India one of the world's largest milk producers.",
+      "story_hi": "उन्होंने मैकेनिकल इंजीनियर का प्रशिक्षण लिया था और सरकार ने उन्हें गुजरात के आणंद की एक छोटी डेयरी में भेजा, जहाँ उन्होंने रुककर स्थानीय किसानों के साथ काम करना चुना। उन्होंने Amul सहकारी मॉडल बनाया और श्वेत क्रांति (Operation Flood) का नेतृत्व किया, जिससे भारत दुनिया के सबसे बड़े दुग्ध उत्पादकों में से एक बना।"
+    },
+    "edu.bed": {
+      "person": "Dr. Sarvepalli Radhakrishnan",
+      "title_en": "Philosopher, teacher and former President of India",
+      "title_hi": "दार्शनिक, शिक्षक और भारत के पूर्व राष्ट्रपति",
+      "story_en": "He taught philosophy at universities in Mysore and Calcutta and later at Oxford, becoming one of India's most respected teachers. He went on to serve as Vice-President and then President of India, and his birthday, 5 September, is celebrated as Teachers' Day.",
+      "story_hi": "उन्होंने मैसूर और कलकत्ता के विश्वविद्यालयों तथा बाद में ऑक्सफ़ोर्ड में दर्शन पढ़ाया और भारत के सबसे सम्मानित शिक्षकों में से एक बने। आगे चलकर वे भारत के उपराष्ट्रपति और फिर राष्ट्रपति रहे, और उनका जन्मदिन, 5 सितंबर, शिक्षक दिवस के रूप में मनाया जाता है।"
+    },
+    "edu.prosports": {
+      "person": "M. S. Dhoni",
+      "title_en": "Former captain of the Indian cricket team",
+      "title_hi": "भारतीय क्रिकेट टीम के पूर्व कप्तान",
+      "story_en": "Before cricket fame, he worked as a ticket collector with Indian Railways at Kharagpur while playing the game on the side. He rose to captain India to victory in the 2007 T20 World Cup and the 2011 Cricket World Cup.",
+      "story_hi": "क्रिकेट में प्रसिद्धि से पहले वे खेल के साथ-साथ खड़गपुर में भारतीय रेलवे में टिकट कलेक्टर के रूप में काम करते थे। आगे बढ़कर उन्होंने कप्तान के रूप में भारत को 2007 T20 विश्व कप और 2011 क्रिकेट विश्व कप में जीत दिलाई।"
+    },
+    "edu.coaching": {
+      "person": "Pullela Gopichand",
+      "title_en": "Badminton player and national coach",
+      "title_hi": "बैडमिंटन खिलाड़ी और राष्ट्रीय कोच",
+      "story_en": "He became a top badminton player and won the All England Open title in 2001, one of India's rare triumphs in the sport. After retiring he founded an academy in Hyderabad and, as chief national coach, trained Olympic medallists including P. V. Sindhu.",
+      "story_hi": "वे शीर्ष बैडमिंटन खिलाड़ी बने और 2001 में ऑल इंग्लैंड ओपन खिताब जीता, जो इस खेल में भारत की दुर्लभ जीतों में से एक थी। संन्यास के बाद उन्होंने हैदराबाद में एक अकादमी स्थापित की और मुख्य राष्ट्रीय कोच के रूप में पी. वी. सिंधु सहित ओलंपिक पदक विजेताओं को प्रशिक्षित किया।"
+    },
+    "av.pilot": {
+      "person": "J. R. D. Tata",
+      "title_en": "India's first licensed pilot and founder of Tata Airlines",
+      "title_hi": "भारत के पहले लाइसेंस प्राप्त पायलट और Tata Airlines के संस्थापक",
+      "story_en": "Jehangir Ratanji Dadabhoy Tata received the first pilot's licence issued in India in 1929. In 1932 he founded Tata Airlines and personally flew its first flight, carrying mail from Karachi to Mumbai — the beginning of commercial aviation in India.",
+      "story_hi": "जहांगीर रतनजी दादाभॉय टाटा को 1929 में भारत में जारी पहला पायलट लाइसेंस मिला। 1932 में उन्होंने Tata Airlines की स्थापना की और कराची से मुंबई तक डाक लेकर इसकी पहली उड़ान स्वयं भरी — यह भारत में वाणिज्यिक विमानन की शुरुआत थी।"
+    },
+    "av.cabin": {
+      "person": "Neerja Bhanot",
+      "title_en": "Flight attendant honoured with the Ashoka Chakra",
+      "title_hi": "फ़्लाइट अटेंडेंट, अशोक चक्र से सम्मानित",
+      "story_en": "She worked as a model before training as cabin crew and joining Pan Am, where she rose to senior flight purser. During the hijacking of Pan Am Flight 73 in Karachi in 1986 she helped passengers escape and was killed shielding children; she was posthumously awarded India's Ashoka Chakra.",
+      "story_hi": "उन्होंने मॉडल के रूप में काम करने के बाद केबिन क्रू का प्रशिक्षण लिया और Pan Am से जुड़ीं, जहाँ वे वरिष्ठ फ़्लाइट पर्सर बनीं। 1986 में कराची में Pan Am उड़ान 73 के अपहरण के दौरान उन्होंने यात्रियों को भागने में मदद की और बच्चों को बचाते हुए शहीद हुईं; उन्हें मरणोपरांत भारत का अशोक चक्र मिला।"
+    }
+  }
+}

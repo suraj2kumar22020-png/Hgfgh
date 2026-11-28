@@ -8,9 +8,10 @@
     android:padding="14dp">
 
     <TextView
+        android:id="@+id/widget_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="💧 आज का कदम"
+        android:text="💧 Today's Step"
         android:textColor="#0369A1"
         android:textSize="13sp"
         android:textStyle="bold" />
@@ -22,7 +23,7 @@
         android:layout_marginTop="4dp"
         android:ellipsize="end"
         android:maxLines="2"
-        android:text="Raasta kholo — aaj ka kadam dekho"
+        android:text="Open Raasta — see your next step"
         android:textColor="#0B3B54"
         android:textSize="16sp"
         android:textStyle="bold" />

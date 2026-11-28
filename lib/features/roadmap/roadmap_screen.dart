@@ -11,6 +11,7 @@ import '../../core/i18n/strings.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/node_icons.dart';
+import '../../core/widgets/extras_cards.dart';
 import '../../core/widgets/water_card.dart';
 
 /// Roadmap screen — **Flowing Light Path** layout (user ka chuna hua),
@@ -244,6 +245,10 @@ class RoadmapScreen extends ConsumerWidget {
                   // ---------- Career ki gehri jankari ----------
                   if (career != null)
                     _CareerDetails(career: career, pathId: path.id, en: en, s: s),
+                  const SizedBox(height: 14),
+                  SuccessStoryCard(field: field),
+                  const SizedBox(height: 14),
+                  ScholarshipsCard(field: field),
                   const SizedBox(height: 26),
                 ],
               );

@@ -21,7 +21,7 @@ class NotificationsService {
   static bool _ready = false;
 
   static const _channelId = 'raasta_daily';
-  static const _channelName = 'Raasta — रोज़ की याद';
+  static const _channelName = 'Raasta — Daily reminders';
 
   static const _idMorning = 101;
   static const _idEvening = 102;
@@ -57,7 +57,7 @@ class NotificationsService {
       android: AndroidNotificationDetails(
         _channelId,
         _channelName,
-        channelDescription: 'Padhai reminder, exam countdown aur hafte ka field',
+        channelDescription: 'Study reminders, exam countdown and Field of the Week',
         importance: Importance.defaultImportance,
         priority: Priority.defaultPriority,
         icon: '@mipmap/ic_launcher',

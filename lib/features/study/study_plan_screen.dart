@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/data/study_plan.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/extras_cards.dart';
 import '../../core/widgets/water_card.dart';
 
 /// Padhai Plan — ek field ka poora adhyayan vivaran:
@@ -165,6 +166,10 @@ class StudyPlanScreen extends ConsumerWidget {
                         ),
                       ),
                     ),
+                  // ---------- Scholarship ----------
+                  ScholarshipsCard(field: field),
+                  const SizedBox(height: 8),
+
                   // ---------- Yaad rakhne ka tareeka ----------
                   _SectionTitle(en ? 'How to remember' : 'याद रखने का तरीक़ा'),
                   WaterCard(

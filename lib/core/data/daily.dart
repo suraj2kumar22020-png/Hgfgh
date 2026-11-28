@@ -164,15 +164,15 @@ NotifText morningText({
     if (nextStep != null) parts.add("Today's step: $nextStep");
     if (goalName != null) parts.add('Goal: $goalName');
     if (isBoardStage) parts.add('Board exam prep counts every day.');
-    return NotifText('$emoji Aaj ka Kadam',
+    return NotifText("$emoji Today's Step",
         parts.isEmpty ? 'Open Raasta and take your next step.' : parts.join(' • '));
   }
   final parts = <String>[];
-  if (nextStep != null) parts.add('Aaj ka kadam: $nextStep');
-  if (goalName != null) parts.add('Goal: $goalName');
-  if (isBoardStage) parts.add('Board ki taiyaari me har din gin-ti hai.');
+  if (nextStep != null) parts.add('आज का कदम: $nextStep');
+  if (goalName != null) parts.add('लक्ष्य: $goalName');
+  if (isBoardStage) parts.add('बोर्ड की तैयारी में हर दिन गिनती है।');
   return NotifText('$emoji आज का कदम',
-      parts.isEmpty ? 'Raasta kholo aur apna agla kadam badhao.' : parts.join(' • '));
+      parts.isEmpty ? 'Raasta खोलो और अपना अगला कदम बढ़ाओ।' : parts.join(' • '));
 }
 
 /// Shaam — sirf tab jab aaj ka kaam adhura ho (schedule taraf se shart).

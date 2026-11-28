@@ -33,7 +33,7 @@ class DailyScreen extends ConsumerWidget {
     final tomorrowTasks = daily.tasksFor(tomorrow);
     final graph = ref.watch(graphProvider).value;
     final plans = ref.watch(plansProvider);
-    final kadam = graph != null ? aajKaKadam(graph, plans) : null;
+    final kadam = graph != null ? aajKaKadam(graph, plans, en: en) : null;
 
     // Field of the Week
     final catalog = ref.watch(catalogProvider).value;
@@ -46,7 +46,7 @@ class DailyScreen extends ConsumerWidget {
     }
 
     return WaterScaffold(
-      appBar: AppBar(title: Text(en ? 'Aaj — Today' : 'आज — Aaj')),
+      appBar: AppBar(title: Text(en ? 'Today' : 'आज')),
       body: ListView(
         padding: const EdgeInsets.only(top: 8, bottom: 28),
         children: [
@@ -105,6 +105,25 @@ class DailyScreen extends ConsumerWidget {
               ),
             ),
           ),
+          // ---------- Mahine ka Progress Card ----------
+          WaterCard(
+            onTap: () => context.push('/progress'),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  const Icon(Icons.emoji_events_rounded,
+                      color: AppColors.aquaDeep, size: 28),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(s.viewProgressCard,
+                        style: theme.textTheme.titleMedium),
+                  ),
+                  const Icon(AppIcons.forward, color: AppColors.aqua),
+                ],
+              ),
+            ),
+          ),
           // ---------- Aaj ka Kadam ----------
           if (kadam != null)
             WaterCard(
@@ -121,7 +140,7 @@ class DailyScreen extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(en ? 'Aaj ka Kadam' : 'आज का कदम',
+                          Text(en ? "Today's Step" : 'आज का कदम',
                               style: theme.textTheme.titleMedium),
                           Text(kadam, style: theme.textTheme.bodyMedium),
                         ],
@@ -565,7 +584,7 @@ class _NotifSection extends ConsumerWidget {
                 contentPadding: EdgeInsets.zero,
                 value: daily.morningOn,
                 onChanged: (v) => after(n.setNotifFlags(morning: v)),
-                title: Text(en ? 'Morning — Aaj ka Kadam' : 'सुबह — आज का कदम'),
+                title: Text(en ? "Morning — Today's Step" : 'सुबह — आज का कदम'),
                 subtitle: Text(_fmt(daily.morningH, daily.morningM)),
                 secondary: IconButton(
                   icon: const Icon(AppIcons.time, color: AppColors.aquaDeep),

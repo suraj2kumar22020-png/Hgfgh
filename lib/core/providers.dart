@@ -346,19 +346,26 @@ final treeNavProvider =
 });
 
 /// Aaj ka Kadam — plan se nikla agla chhota kaam (v4 F7).
-String? aajKaKadam(RoadmapGraph graph, PlansState plans) {
+/// Bhasha ka pakka niyam: en ho to sirf English, hi ho to sirf Hindi —
+/// isiliye [en] param anivaarya hai (pehle yah hamesha Hindi lautata tha,
+/// yahi English mode me 'आधार कार्ड तैयार करो' ghusne ki jad thi).
+String? aajKaKadam(RoadmapGraph graph, PlansState plans, {required bool en}) {
   final a = plans.planA;
   if (a != null) {
     for (final s in graph.stepsOf(a.courseId)) {
       if (!plans.doneSteps.contains(s.id)) {
-        return s.nameHi ?? s.nameEn ?? 'अगला कदम';
+        return en
+            ? (s.nameEn ?? s.nameHi ?? 'Next step')
+            : (s.nameHi ?? s.nameEn ?? 'अगला कदम');
       }
     }
-    return 'Plan A के सारे कदम पूरे — बधाई!';
+    return en
+        ? 'All Plan A steps are done — congratulations!'
+        : 'Plan A के सारे कदम पूरे — बधाई!';
   }
   for (final d in docDefs) {
     if (!plans.doneDocs.contains(d.id)) {
-      return '${d.labelHi} तैयार करो';
+      return en ? 'Get your ${d.labelEn} ready' : '${d.labelHi} तैयार करो';
     }
   }
   return null;

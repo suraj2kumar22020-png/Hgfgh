@@ -19,9 +19,12 @@ class HomeScreenWidgetProvider : HomeWidgetProvider() {
     ) {
         appWidgetIds.forEach { widgetId ->
             val views = RemoteViews(context.packageName, R.layout.home_widget_layout).apply {
+                val title = widgetData.getString("widget_title", null)
+                    ?: "💧 Today's Step"
                 val kadam = widgetData.getString("aaj_ka_kadam", null)
-                    ?: "Raasta kholo — aaj ka kadam dekho"
+                    ?: "Open Raasta — see your next step"
                 val countdown = widgetData.getString("exam_countdown", null) ?: ""
+                setTextViewText(R.id.widget_title, title)
                 setTextViewText(R.id.widget_kadam, kadam)
                 setTextViewText(R.id.widget_countdown, countdown)
                 val pendingIntent = HomeWidgetLaunchIntent.getActivity(

@@ -6,6 +6,8 @@ import 'core/providers.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/water_card.dart';
 import 'features/career/career_screen.dart';
+import 'features/compare/compare_screen.dart';
+import 'features/progress/progress_card_screen.dart';
 import 'features/daily/daily_screen.dart';
 import 'features/study/study_plan_screen.dart';
 import 'features/home/home_screen.dart';
@@ -122,6 +124,14 @@ final routerProvider = Provider<GoRouter>((ref) {
           careerId: state.pathParameters['id']!,
           fromCourseId: state.uri.queryParameters['from'],
         ),
+      ),
+      GoRoute(
+        path: '/compare',
+        builder: (context, state) => const CompareScreen(),
+      ),
+      GoRoute(
+        path: '/progress',
+        builder: (context, state) => const ProgressCardScreen(),
       ),
       GoRoute(
         path: '/trust',

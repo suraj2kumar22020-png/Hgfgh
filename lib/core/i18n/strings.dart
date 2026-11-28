@@ -82,7 +82,7 @@ class S {
   String get tabHome => en ? 'Home' : 'घर';
   String get tabPaths => en ? 'Paths' : 'रास्ते';
   String get tabMyPath => en ? 'My Path' : 'मेरा रास्ता';
-  String get tabAaj => en ? 'Aaj' : 'आज';
+  String get tabAaj => en ? 'Today' : 'आज';
   String get tabMe => en ? 'Me' : 'मैं';
 
   String get language => en ? 'Language' : 'भाषा';
@@ -100,4 +100,45 @@ class S {
       : 'अभी कोई गोल नहीं चुना। किसी field का roadmap खोलकर "यह मेरा गोल है" दबाओ।';
   String get browsePaths => en ? 'Browse all paths' : 'सारे रास्ते देखो';
   String get whereAreYou => en ? 'Where are you now?' : 'तुम अभी कहाँ हो?';
+
+  // ---------- 0.5.0: Compare / Scholarship / Kahani / Progress / Backup ----------
+  String get compareTitle => en ? 'Compare two fields' : 'दो fields की तुलना';
+  String get comparePickFirst => en ? 'Choose the first field' : 'पहला field चुनो';
+  String get comparePickSecond => en ? 'Choose the second field' : 'दूसरा field चुनो';
+  String get compareTapToPick => en ? 'Tap to choose' : 'चुनने के लिए छुओ';
+  String get cmpMainCourse => en ? 'Main course time' : 'मुख्य course का समय';
+  String get cmpTimeToJob => en ? 'Time to first job' : 'पहली नौकरी तक का समय';
+  String get cmpCost => en ? 'Cost level' : 'ख़र्च का स्तर';
+  String get cmpSteps => en ? 'Steps in roadmap' : 'Roadmap के कदम';
+  String get cmpDifficulty => en ? 'Difficulty (of 5)' : 'कठिनाई (5 में से)';
+  String get cmpJobs => en ? 'Job directions' : 'नौकरी की दिशाएँ';
+  String get costLow => en ? 'Low' : 'कम';
+  String get costMedium => en ? 'Medium' : 'मध्यम';
+  String get costHigh => en ? 'High' : 'अधिक';
+
+  String get scholarshipsTitle => en ? 'Scholarships for this path' : 'इस रास्ते की छात्रवृत्तियाँ';
+  String get scholarshipsSub => en
+      ? 'Real government schemes — check the latest details and dates on the official portal before applying.'
+      : 'असल सरकारी योजनाएँ — आवेदन से पहले official portal पर ताज़ा जानकारी और तारीख़ें ज़रूर देखो।';
+  String get generalScheme => en ? 'General' : 'आम';
+
+  String get successStoryTitle => en ? 'A real success story' : 'एक असली सफलता-कहानी';
+  String get successPathTitle => en ? 'The usual road to success here' : 'यहाँ सफलता का आम रास्ता';
+
+  String get progressCardTitle => en ? "This month's progress" : 'इस महीने की प्रगति';
+  String get progressStepsDone => en ? 'steps completed' : 'कदम पूरे किए';
+  String get progressStreak => en ? 'day study streak' : 'दिन की पढ़ाई-श्रृंखला';
+  String get progressGoal => en ? 'Goal progress' : 'Goal की प्रगति';
+  String get shareCard => en ? 'Share card' : 'Card share करो';
+  String get viewProgressCard => en ? "See this month's progress card" : 'इस महीने का progress card देखो';
+
+  String get backupTitle => en ? 'Backup — save / restore your data' : 'Backup — अपना data save / restore करो';
+  String get backupSub => en
+      ? 'Your goal, tasks, streak and settings — saved in one file, without internet. Keep the file safe; on a new phone, restore from it.'
+      : 'तुम्हारा goal, tasks, streak और settings — एक file में, बिना internet। File संभालकर रखो; नए phone पर इसी से restore होगा।';
+  String get backupExport => en ? 'Export backup file' : 'Backup file निकालो';
+  String get backupImport => en ? 'Restore from a backup file' : 'Backup file से restore करो';
+  String get backupDone => en ? 'Backup file shared — save it somewhere safe.' : 'Backup file share हो गई — उसे सुरक्षित जगह रखो।';
+  String get backupRestored => en ? 'Data restored. Restart the app once to see everything fresh.' : 'Data restore हो गया। सब ताज़ा देखने के लिए app एक बार बंद करके खोलो।';
+  String get backupFailed => en ? 'That file could not be read as a Raasta backup.' : 'वह file Raasta backup के रूप में पढ़ी नहीं जा सकी।';
 }
