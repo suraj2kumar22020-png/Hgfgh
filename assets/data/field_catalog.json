@@ -1,0 +1,2298 @@
+{
+ "catalog": "Raasta — 250 Field Master Catalog",
+ "version": "2026-11-28-v2",
+ "categories": [
+  {
+   "name_en": "Engineering & Technology",
+   "name_hi": "इंजीनियरिंग व प्रौद्योगिकी"
+  },
+  {
+   "name_en": "Medical & Health",
+   "name_hi": "चिकित्सा व स्वास्थ्य"
+  },
+  {
+   "name_en": "Commerce & Finance",
+   "name_hi": "वाणिज्य व वित्त"
+  },
+  {
+   "name_en": "Science & Research",
+   "name_hi": "विज्ञान व शोध"
+  },
+  {
+   "name_en": "Arts, Humanities & Social Sciences",
+   "name_hi": "कला, मानविकी व सामाजिक विज्ञान"
+  },
+  {
+   "name_en": "Law, Design, Media & Creative",
+   "name_hi": "कानून, डिज़ाइन, मीडिया व रचनात्मक"
+  },
+  {
+   "name_en": "Defence, Government & Public Services",
+   "name_hi": "रक्षा, सरकारी व लोक सेवाएँ"
+  },
+  {
+   "name_en": "ITI, Vocational & Skill Trades",
+   "name_hi": "ITI, व्यावसायिक व कौशल ट्रेड"
+  },
+  {
+   "name_en": "Agriculture & Allied",
+   "name_hi": "कृषि व संबद्ध क्षेत्र"
+  },
+  {
+   "name_en": "Education, Sports & Others",
+   "name_hi": "शिक्षा, खेल व अन्य"
+  }
+ ],
+ "fields": [
+  {
+   "id": "eng.btech",
+   "name_hi": "B.Tech — इंजीनियरिंग (सामान्य प्रवेश)",
+   "name_en": "B.Tech — Engineering (General Entry)",
+   "category": "Engineering & Technology",
+   "one_line_hi": "JEE व राज्य CET से प्रवेश वाला 4 साल का मुख्य इंजीनियरिंग रास्ता",
+   "one_line_en": "The main 4-year engineering degree, with entry through JEE and state CET exams",
+   "path_id": "path.btech"
+  },
+  {
+   "id": "eng.cse",
+   "name_hi": "कंप्यूटर साइंस इंजीनियरिंग",
+   "name_en": "Computer Science Engineering (CSE)",
+   "category": "Engineering & Technology",
+   "one_line_hi": "सॉफ़्टवेयर, ऐप और सिस्टम बनाने वाली सबसे बड़ी इंजीनियरिंग शाखा",
+   "one_line_en": "The biggest engineering branch — building software, apps and computer systems",
+   "path_id": null
+  },
+  {
+   "id": "eng.it",
+   "name_hi": "सूचना प्रौद्योगिकी",
+   "name_en": "Information Technology (IT)",
+   "category": "Engineering & Technology",
+   "one_line_hi": "नेटवर्क, सर्वर और IT सिस्टम संभालने की इंजीनियरिंग",
+   "one_line_en": "Engineering for managing networks, servers and IT systems",
+   "path_id": null
+  },
+  {
+   "id": "eng.aiml",
+   "name_hi": "AI व मशीन लर्निंग",
+   "name_en": "Artificial Intelligence & Machine Learning",
+   "category": "Engineering & Technology",
+   "one_line_hi": "डेटा से सीखने वाले स्मार्ट सिस्टम बनाने का नया क्षेत्र",
+   "one_line_en": "A new field for building smart systems that learn from data",
+   "path_id": null
+  },
+  {
+   "id": "eng.ds",
+   "name_hi": "डेटा साइंस इंजीनियरिंग",
+   "name_en": "Data Science & Analytics Engineering",
+   "category": "Engineering & Technology",
+   "one_line_hi": "बड़े डेटा से नतीजे निकालने की इंजीनियरिंग",
+   "one_line_en": "Engineering that finds useful answers from large amounts of data",
+   "path_id": null
+  },
+  {
+   "id": "eng.ece",
+   "name_hi": "इलेक्ट्रॉनिक्स व संचार इंजीनियरिंग",
+   "name_en": "Electronics & Communication Engineering (ECE)",
+   "category": "Engineering & Technology",
+   "one_line_hi": "चिप, मोबाइल नेटवर्क और इलेक्ट्रॉनिक यंत्रों की शाखा",
+   "one_line_en": "The branch of chips, mobile networks and electronic devices",
+   "path_id": null
+  },
+  {
+   "id": "eng.ee",
+   "name_hi": "इलेक्ट्रिकल इंजीनियरिंग",
+   "name_en": "Electrical Engineering (EE)",
+   "category": "Engineering & Technology",
+   "one_line_hi": "बिजली उत्पादन, वितरण और पावर सिस्टम की शाखा",
+   "one_line_en": "The branch of power generation, distribution and power systems",
+   "path_id": null
+  },
+  {
+   "id": "eng.me",
+   "name_hi": "मैकेनिकल इंजीनियरिंग",
+   "name_en": "Mechanical Engineering (ME)",
+   "category": "Engineering & Technology",
+   "one_line_hi": "मशीन, इंजन और निर्माण-यंत्रों की सबसे पुरानी शाखा",
+   "one_line_en": "The oldest branch — machines, engines and manufacturing equipment",
+   "path_id": null
+  },
+  {
+   "id": "eng.civil",
+   "name_hi": "सिविल इंजीनियरिंग",
+   "name_en": "Civil Engineering",
+   "category": "Engineering & Technology",
+   "one_line_hi": "सड़क, पुल, इमारत और बाँध बनाने की शाखा",
+   "one_line_en": "The branch that builds roads, bridges, buildings and dams",
+   "path_id": null
+  },
+  {
+   "id": "eng.chem",
+   "name_hi": "केमिकल इंजीनियरिंग",
+   "name_en": "Chemical Engineering",
+   "category": "Engineering & Technology",
+   "one_line_hi": "दवा, उर्वरक व पेट्रोलियम उद्योगों की प्रक्रिया-इंजीनियरिंग",
+   "one_line_en": "Process engineering for medicine, fertilizer and petroleum industries",
+   "path_id": null
+  },
+  {
+   "id": "eng.aero",
+   "name_hi": "एयरोस्पेस इंजीनियरिंग",
+   "name_en": "Aerospace / Aeronautical Engineering",
+   "category": "Engineering & Technology",
+   "one_line_hi": "विमान, रॉकेट और अंतरिक्ष यानों की इंजीनियरिंग",
+   "one_line_en": "Engineering of aircraft, rockets and spacecraft",
+   "path_id": null
+  },
+  {
+   "id": "eng.biotech",
+   "name_hi": "बायोटेक्नोलॉजी इंजीनियरिंग",
+   "name_en": "Biotechnology Engineering",
+   "category": "Engineering & Technology",
+   "one_line_hi": "जीव-विज्ञान और तकनीक को जोड़ने वाली शाखा",
+   "one_line_en": "The branch that connects biology with technology",
+   "path_id": null
+  },
+  {
+   "id": "eng.robotics",
+   "name_hi": "रोबोटिक्स व ऑटोमेशन",
+   "name_en": "Robotics & Automation Engineering",
+   "category": "Engineering & Technology",
+   "one_line_hi": "कारख़ानों और सेवाओं के लिए रोबोट बनाने का क्षेत्र",
+   "one_line_en": "Building robots for factories and services",
+   "path_id": null
+  },
+  {
+   "id": "eng.mecha",
+   "name_hi": "मेकाट्रॉनिक्स इंजीनियरिंग",
+   "name_en": "Mechatronics Engineering",
+   "category": "Engineering & Technology",
+   "one_line_hi": "मैकेनिकल, इलेक्ट्रॉनिक्स और कंप्यूटर का मिला-जुला रूप",
+   "one_line_en": "A mix of mechanical, electronics and computer engineering",
+   "path_id": null
+  },
+  {
+   "id": "eng.vlsi",
+   "name_hi": "सेमीकंडक्टर व VLSI डिज़ाइन",
+   "name_en": "Semiconductor & VLSI Design",
+   "category": "Engineering & Technology",
+   "one_line_hi": "कंप्यूटर चिप डिज़ाइन करने का तेज़ी से बढ़ता क्षेत्र",
+   "one_line_en": "A fast-growing field of designing computer chips",
+   "path_id": null
+  },
+  {
+   "id": "eng.auto",
+   "name_hi": "ऑटोमोबाइल इंजीनियरिंग",
+   "name_en": "Automobile Engineering",
+   "category": "Engineering & Technology",
+   "one_line_hi": "गाड़ियों के डिज़ाइन और निर्माण की शाखा",
+   "one_line_en": "The branch of designing and building vehicles",
+   "path_id": null
+  },
+  {
+   "id": "eng.ev",
+   "name_hi": "इलेक्ट्रिक व्हीकल टेक्नोलॉजी",
+   "name_en": "Electric Vehicle Technology",
+   "category": "Engineering & Technology",
+   "one_line_hi": "EV, बैटरी और चार्जिंग तकनीक का नया क्षेत्र",
+   "one_line_en": "The new field of EVs, batteries and charging technology",
+   "path_id": null
+  },
+  {
+   "id": "eng.petroleum",
+   "name_hi": "पेट्रोलियम इंजीनियरिंग",
+   "name_en": "Petroleum Engineering",
+   "category": "Engineering & Technology",
+   "one_line_hi": "तेल-गैस खोज और उत्पादन की विशेष शाखा",
+   "one_line_en": "The specialist branch for finding and producing oil and gas",
+   "path_id": null
+  },
+  {
+   "id": "eng.mining",
+   "name_hi": "खनन इंजीनियरिंग",
+   "name_en": "Mining Engineering",
+   "category": "Engineering & Technology",
+   "one_line_hi": "खदानों से खनिज निकालने की इंजीनियरिंग",
+   "one_line_en": "Engineering for taking minerals out of mines",
+   "path_id": null
+  },
+  {
+   "id": "eng.metallurgy",
+   "name_hi": "धातुकर्म व पदार्थ इंजीनियरिंग",
+   "name_en": "Metallurgical & Materials Engineering",
+   "category": "Engineering & Technology",
+   "one_line_hi": "धातु और नई सामग्रियों का विज्ञान-इंजीनियरिंग",
+   "one_line_en": "The science and engineering of metals and new materials",
+   "path_id": null
+  },
+  {
+   "id": "eng.marine",
+   "name_hi": "मरीन इंजीनियरिंग",
+   "name_en": "Marine Engineering",
+   "category": "Engineering & Technology",
+   "one_line_hi": "जहाज़ों की मशीनरी चलाने-संभालने की शाखा",
+   "one_line_en": "The branch that runs and maintains machinery on ships",
+   "path_id": null
+  },
+  {
+   "id": "eng.textile",
+   "name_hi": "टेक्सटाइल इंजीनियरिंग",
+   "name_en": "Textile Engineering",
+   "category": "Engineering & Technology",
+   "one_line_hi": "कपड़ा उद्योग की मशीन व प्रक्रिया तकनीक",
+   "one_line_en": "Machine and process technology for the cloth industry",
+   "path_id": null
+  },
+  {
+   "id": "eng.food",
+   "name_hi": "फ़ूड टेक्नोलॉजी इंजीनियरिंग",
+   "name_en": "Food Technology Engineering",
+   "category": "Engineering & Technology",
+   "one_line_hi": "खाद्य प्रसंस्करण और सुरक्षा की इंजीनियरिंग",
+   "one_line_en": "Engineering for food processing and food safety",
+   "path_id": null
+  },
+  {
+   "id": "eng.env",
+   "name_hi": "पर्यावरण इंजीनियरिंग",
+   "name_en": "Environmental Engineering",
+   "category": "Engineering & Technology",
+   "one_line_hi": "पानी, हवा और कचरा प्रबंधन की इंजीनियरिंग",
+   "one_line_en": "Engineering for water, air and waste management",
+   "path_id": null
+  },
+  {
+   "id": "eng.industrial",
+   "name_hi": "औद्योगिक व उत्पादन इंजीनियरिंग",
+   "name_en": "Industrial & Production Engineering",
+   "category": "Engineering & Technology",
+   "one_line_hi": "कारख़ानों की उत्पादन-प्रणाली सुधारने की शाखा",
+   "one_line_en": "The branch that improves production systems in factories",
+   "path_id": null
+  },
+  {
+   "id": "eng.instrumentation",
+   "name_hi": "इंस्ट्रुमेंटेशन व कंट्रोल इंजीनियरिंग",
+   "name_en": "Instrumentation & Control Engineering",
+   "category": "Engineering & Technology",
+   "one_line_hi": "माप-यंत्रों और स्वचालित नियंत्रण की शाखा",
+   "one_line_en": "The branch of measuring instruments and automatic control",
+   "path_id": null
+  },
+  {
+   "id": "eng.cyber",
+   "name_hi": "साइबर सुरक्षा इंजीनियरिंग",
+   "name_en": "Cyber Security Engineering",
+   "category": "Engineering & Technology",
+   "one_line_hi": "सिस्टम और डेटा को हैकिंग से बचाने का क्षेत्र",
+   "one_line_en": "Protecting systems and data from hacking",
+   "path_id": null
+  },
+  {
+   "id": "eng.renewable",
+   "name_hi": "नवीकरणीय ऊर्जा इंजीनियरिंग",
+   "name_en": "Renewable Energy Engineering",
+   "category": "Engineering & Technology",
+   "one_line_hi": "सौर, पवन और हरित ऊर्जा की इंजीनियरिंग",
+   "one_line_en": "Engineering of solar, wind and green energy",
+   "path_id": null
+  },
+  {
+   "id": "eng.bca",
+   "name_hi": "BCA — कंप्यूटर एप्लीकेशन",
+   "name_en": "BCA (Computer Applications)",
+   "category": "Engineering & Technology",
+   "one_line_hi": "बिना इंजीनियरिंग के कंप्यूटर/सॉफ़्टवेयर क्षेत्र में जाने का डिग्री रास्ता",
+   "one_line_en": "A degree route into computers and software without doing engineering",
+   "path_id": "path.bca"
+  },
+  {
+   "id": "eng.polytechnic",
+   "name_hi": "पॉलिटेक्निक डिप्लोमा",
+   "name_en": "Polytechnic Diploma (Engineering)",
+   "category": "Engineering & Technology",
+   "one_line_hi": "10th के बाद 3 साल का डिप्लोमा — जूनियर इंजीनियर का रास्ता",
+   "one_line_en": "A 3-year diploma after Class 10 — the route to becoming a junior engineer",
+   "path_id": null
+  },
+  {
+   "id": "med.mbbs",
+   "name_hi": "MBBS — डॉक्टर",
+   "name_en": "MBBS (Doctor)",
+   "category": "Medical & Health",
+   "one_line_hi": "NEET से प्रवेश — डॉक्टर बनने का मुख्य रास्ता",
+   "one_line_en": "Entry through NEET — the main route to becoming a doctor",
+   "path_id": "path.mbbs"
+  },
+  {
+   "id": "med.bds",
+   "name_hi": "BDS — दंत चिकित्सक",
+   "name_en": "BDS (Dental Surgery)",
+   "category": "Medical & Health",
+   "one_line_hi": "दाँतों के डॉक्टर बनने का रास्ता",
+   "one_line_en": "The route to becoming a dentist",
+   "path_id": "path.bds"
+  },
+  {
+   "id": "med.bams",
+   "name_hi": "BAMS — आयुर्वेद चिकित्सक",
+   "name_en": "BAMS (Ayurvedic Medicine)",
+   "category": "Medical & Health",
+   "one_line_hi": "आयुर्वेदिक चिकित्सा की डिग्री",
+   "one_line_en": "A degree in Ayurvedic medicine",
+   "path_id": null
+  },
+  {
+   "id": "med.bhms",
+   "name_hi": "BHMS — होम्योपैथ चिकित्सक",
+   "name_en": "BHMS (Homeopathic Medicine)",
+   "category": "Medical & Health",
+   "one_line_hi": "होम्योपैथिक चिकित्सा की डिग्री",
+   "one_line_en": "A degree in homeopathic medicine",
+   "path_id": null
+  },
+  {
+   "id": "med.bums",
+   "name_hi": "BUMS — यूनानी चिकित्सक",
+   "name_en": "BUMS (Unani Medicine)",
+   "category": "Medical & Health",
+   "one_line_hi": "यूनानी चिकित्सा पद्धति की डिग्री",
+   "one_line_en": "A degree in the Unani system of medicine",
+   "path_id": null
+  },
+  {
+   "id": "med.bvsc",
+   "name_hi": "BVSc — पशु चिकित्सक",
+   "name_en": "BVSc & AH (Veterinary Science)",
+   "category": "Medical & Health",
+   "one_line_hi": "पशुओं के डॉक्टर बनने का रास्ता",
+   "one_line_en": "The route to becoming a veterinary doctor for animals",
+   "path_id": null
+  },
+  {
+   "id": "med.nursing",
+   "name_hi": "B.Sc नर्सिंग",
+   "name_en": "B.Sc Nursing",
+   "category": "Medical & Health",
+   "one_line_hi": "नर्स बनने की 4 साल की डिग्री",
+   "one_line_en": "A 4-year degree to become a nurse",
+   "path_id": "path.nursing"
+  },
+  {
+   "id": "med.gnm",
+   "name_hi": "GNM / ANM नर्सिंग",
+   "name_en": "GNM & ANM Nursing",
+   "category": "Medical & Health",
+   "one_line_hi": "अस्पतालों में नर्सिंग सेवा के डिप्लोमा रास्ते",
+   "one_line_en": "Diploma routes for nursing service in hospitals",
+   "path_id": null
+  },
+  {
+   "id": "med.bpharm",
+   "name_hi": "B.Pharm — फ़ार्मेसी",
+   "name_en": "B.Pharmacy",
+   "category": "Medical & Health",
+   "one_line_hi": "दवा-विज्ञान की डिग्री — फ़ार्मासिस्ट का रास्ता",
+   "one_line_en": "A degree in medicine science — the route to becoming a pharmacist",
+   "path_id": "path.bpharm"
+  },
+  {
+   "id": "med.dpharm",
+   "name_hi": "D.Pharm — फ़ार्मेसी डिप्लोमा",
+   "name_en": "D.Pharmacy",
+   "category": "Medical & Health",
+   "one_line_hi": "2 साल का फ़ार्मेसी डिप्लोमा — मेडिकल स्टोर लाइसेंस का रास्ता",
+   "one_line_en": "A 2-year pharmacy diploma — the route to a medical store licence",
+   "path_id": null
+  },
+  {
+   "id": "med.physio",
+   "name_hi": "BPT — फ़िज़ियोथेरेपी",
+   "name_en": "BPT (Physiotherapy)",
+   "category": "Medical & Health",
+   "one_line_hi": "व्यायाम व थेरेपी से इलाज करने का क्षेत्र",
+   "one_line_en": "Treating patients with exercise and therapy",
+   "path_id": null
+  },
+  {
+   "id": "med.bot",
+   "name_hi": "BOT — ऑक्यूपेशनल थेरेपी",
+   "name_en": "BOT (Occupational Therapy)",
+   "category": "Medical & Health",
+   "one_line_hi": "रोज़मर्रा के कामों की क्षमता लौटाने वाली थेरेपी",
+   "one_line_en": "Therapy that helps people regain the ability to do daily tasks",
+   "path_id": null
+  },
+  {
+   "id": "med.optometry",
+   "name_hi": "ऑप्टोमेट्री",
+   "name_en": "Optometry (B.Optom)",
+   "category": "Medical & Health",
+   "one_line_hi": "आँखों की जाँच और दृष्टि-विशेषज्ञ का रास्ता",
+   "one_line_en": "The route to becoming an eye-testing and vision specialist",
+   "path_id": null
+  },
+  {
+   "id": "med.dmlt",
+   "name_hi": "DMLT — लैब टेक्नीशियन",
+   "name_en": "DMLT (Medical Lab Technology)",
+   "category": "Medical & Health",
+   "one_line_hi": "जाँच प्रयोगशाला (पैथोलॉजी) का डिप्लोमा",
+   "one_line_en": "A diploma for working in a pathology test laboratory",
+   "path_id": null
+  },
+  {
+   "id": "med.bmlt",
+   "name_hi": "B.Sc MLT — मेडिकल लैब टेक्नोलॉजी",
+   "name_en": "B.Sc Medical Lab Technology",
+   "category": "Medical & Health",
+   "one_line_hi": "पैथोलॉजी लैब की स्नातक डिग्री",
+   "one_line_en": "A bachelor's degree for pathology lab work",
+   "path_id": null
+  },
+  {
+   "id": "med.radiology",
+   "name_hi": "रेडियोलॉजी व इमेजिंग टेक्नोलॉजी",
+   "name_en": "Radiology & Imaging Technology",
+   "category": "Medical & Health",
+   "one_line_hi": "X-Ray, CT, MRI जैसी जाँच-मशीनों का क्षेत्र",
+   "one_line_en": "Working with test machines like X-Ray, CT and MRI",
+   "path_id": null
+  },
+  {
+   "id": "med.dialysis",
+   "name_hi": "डायलिसिस टेक्नोलॉजी",
+   "name_en": "Dialysis Technology",
+   "category": "Medical & Health",
+   "one_line_hi": "किडनी डायलिसिस केंद्रों का तकनीकी क्षेत्र",
+   "one_line_en": "Technical work at kidney dialysis centres",
+   "path_id": null
+  },
+  {
+   "id": "med.ottech",
+   "name_hi": "ऑपरेशन थिएटर टेक्नोलॉजी",
+   "name_en": "Operation Theatre Technology",
+   "category": "Medical & Health",
+   "one_line_hi": "ऑपरेशन थिएटर की तकनीकी सहायता का काम",
+   "one_line_en": "Technical support work inside an operation theatre",
+   "path_id": null
+  },
+  {
+   "id": "med.cardiac",
+   "name_hi": "कार्डियक केयर टेक्नोलॉजी",
+   "name_en": "Cardiac Care Technology",
+   "category": "Medical & Health",
+   "one_line_hi": "दिल की जाँच (ECG/Echo) का तकनीकी क्षेत्र",
+   "one_line_en": "Technical work for heart tests like ECG and Echo",
+   "path_id": null
+  },
+  {
+   "id": "med.respiratory",
+   "name_hi": "रेस्पिरेटरी थेरेपी",
+   "name_en": "Respiratory Therapy",
+   "category": "Medical & Health",
+   "one_line_hi": "साँस व वेंटिलेटर देखभाल का क्षेत्र",
+   "one_line_en": "Care for breathing problems and ventilator patients",
+   "path_id": null
+  },
+  {
+   "id": "med.emergency",
+   "name_hi": "इमरजेंसी व ट्रॉमा केयर",
+   "name_en": "Emergency & Trauma Care Technology",
+   "category": "Medical & Health",
+   "one_line_hi": "आपातकालीन चिकित्सा सहायता का क्षेत्र",
+   "one_line_en": "Emergency medical help and trauma care",
+   "path_id": null
+  },
+  {
+   "id": "med.dentaltech",
+   "name_hi": "डेंटल टेक्नोलॉजी व हाइजीन",
+   "name_en": "Dental Technology & Hygiene",
+   "category": "Medical & Health",
+   "one_line_hi": "नकली दाँत बनाने व दंत-सहायता का काम",
+   "one_line_en": "Making artificial teeth and assisting in dental work",
+   "path_id": null
+  },
+  {
+   "id": "med.prosthetics",
+   "name_hi": "प्रोस्थेटिक्स व ऑर्थोटिक्स",
+   "name_en": "Prosthetics & Orthotics",
+   "category": "Medical & Health",
+   "one_line_hi": "कृत्रिम अंग बनाने-फिट करने का क्षेत्र",
+   "one_line_en": "Making and fitting artificial limbs",
+   "path_id": null
+  },
+  {
+   "id": "med.baslp",
+   "name_hi": "स्पीच व श्रवण विज्ञान",
+   "name_en": "BASLP (Audiology & Speech-Language Pathology)",
+   "category": "Medical & Health",
+   "one_line_hi": "बोलने-सुनने की समस्याओं के इलाज का क्षेत्र",
+   "one_line_en": "Treating problems of speech and hearing",
+   "path_id": null
+  },
+  {
+   "id": "med.perfusion",
+   "name_hi": "परफ़्यूज़न टेक्नोलॉजी",
+   "name_en": "Perfusion Technology",
+   "category": "Medical & Health",
+   "one_line_hi": "हृदय-शल्य चिकित्सा में हार्ट-लंग मशीन का क्षेत्र",
+   "one_line_en": "Operating the heart-lung machine during heart surgery",
+   "path_id": null
+  },
+  {
+   "id": "med.anaesthesia",
+   "name_hi": "एनेस्थीसिया टेक्नोलॉजी",
+   "name_en": "Anaesthesia Technology",
+   "category": "Medical & Health",
+   "one_line_hi": "बेहोशी-विशेषज्ञ की तकनीकी सहायता का काम",
+   "one_line_en": "Technical support for the anaesthesia specialist",
+   "path_id": null
+  },
+  {
+   "id": "med.neurotech",
+   "name_hi": "न्यूरो टेक्नोलॉजी",
+   "name_en": "Neuro Technology",
+   "category": "Medical & Health",
+   "one_line_hi": "दिमाग़-तंत्रिका जाँचों (EEG आदि) का क्षेत्र",
+   "one_line_en": "Brain and nerve tests like EEG",
+   "path_id": null
+  },
+  {
+   "id": "med.radiotherapy",
+   "name_hi": "रेडियोथेरेपी टेक्नोलॉजी",
+   "name_en": "Radiotherapy Technology",
+   "category": "Medical & Health",
+   "one_line_hi": "कैंसर के विकिरण-इलाज की तकनीक",
+   "one_line_en": "Technology for radiation treatment of cancer",
+   "path_id": null
+  },
+  {
+   "id": "med.bnys",
+   "name_hi": "BNYS — योग व प्राकृतिक चिकित्सा",
+   "name_en": "BNYS (Yoga & Naturopathy)",
+   "category": "Medical & Health",
+   "one_line_hi": "योग व प्राकृतिक चिकित्सा की डिग्री",
+   "one_line_en": "A degree in yoga and naturopathy",
+   "path_id": null
+  },
+  {
+   "id": "med.healthinspector",
+   "name_hi": "स्वास्थ्य निरीक्षक",
+   "name_en": "Health / Sanitary Inspector",
+   "category": "Medical & Health",
+   "one_line_hi": "सार्वजनिक स्वास्थ्य निरीक्षण का डिप्लोमा रास्ता",
+   "one_line_en": "A diploma route for public health inspection work",
+   "path_id": null
+  },
+  {
+   "id": "med.publichealth",
+   "name_hi": "जन-स्वास्थ्य",
+   "name_en": "Public Health (BPH / MPH)",
+   "category": "Medical & Health",
+   "one_line_hi": "समुदाय व नीति स्तर पर स्वास्थ्य का क्षेत्र",
+   "one_line_en": "Health work at community and policy level",
+   "path_id": null
+  },
+  {
+   "id": "med.hospitaladmin",
+   "name_hi": "अस्पताल प्रबंधन",
+   "name_en": "Hospital Administration & Management",
+   "category": "Medical & Health",
+   "one_line_hi": "अस्पतालों के संचालन-प्रबंधन का क्षेत्र",
+   "one_line_en": "Running and managing hospitals",
+   "path_id": null
+  },
+  {
+   "id": "med.clinicalresearch",
+   "name_hi": "क्लिनिकल रिसर्च",
+   "name_en": "Clinical Research",
+   "category": "Medical & Health",
+   "one_line_hi": "दवा-परीक्षण व चिकित्सा शोध का क्षेत्र",
+   "one_line_en": "Medicine trials and medical research",
+   "path_id": null
+  },
+  {
+   "id": "med.paramedical",
+   "name_hi": "पैरामेडिकल डिप्लोमा (सामान्य)",
+   "name_en": "Paramedical Diploma (General)",
+   "category": "Medical & Health",
+   "one_line_hi": "10th/12th के बाद छोटे पैरामेडिकल डिप्लोमों का समूह-रास्ता",
+   "one_line_en": "A group of short paramedical diplomas after Class 10 or 12",
+   "path_id": null
+  },
+  {
+   "id": "com.ca",
+   "name_hi": "CA — चार्टर्ड अकाउंटेंट",
+   "name_en": "Chartered Accountancy (CA)",
+   "category": "Commerce & Finance",
+   "one_line_hi": "कंपनियों के हिसाब, टैक्स और ऑडिट के सबसे बड़े विशेषज्ञ",
+   "one_line_en": "The top experts in company accounts, tax and audit",
+   "path_id": "path.ca"
+  },
+  {
+   "id": "com.cs",
+   "name_hi": "CS — कंपनी सेक्रेटरी",
+   "name_en": "Company Secretary (CS)",
+   "category": "Commerce & Finance",
+   "one_line_hi": "कंपनी कानून व प्रशासन के विशेषज्ञ",
+   "one_line_en": "Experts in company law and company administration",
+   "path_id": "path.cs"
+  },
+  {
+   "id": "com.cma",
+   "name_hi": "CMA — लागत व प्रबंधन लेखाकार",
+   "name_en": "CMA (Cost & Management Accounting)",
+   "category": "Commerce & Finance",
+   "one_line_hi": "लागत व प्रबंधन लेखा के विशेषज्ञ",
+   "one_line_en": "Experts in cost and management accounting",
+   "path_id": "path.cma"
+  },
+  {
+   "id": "com.bcom_govt",
+   "name_hi": "B.Com → बैंक/सरकारी नौकरी",
+   "name_en": "B.Com to Banking & Government Jobs",
+   "category": "Commerce & Finance",
+   "one_line_hi": "B.Com के बाद बैंक व सरकारी परीक्षाओं का रास्ता",
+   "one_line_en": "After B.Com, the route to bank and government exam jobs",
+   "path_id": null
+  },
+  {
+   "id": "com.bba_mba",
+   "name_hi": "BBA → MBA (प्रबंधन)",
+   "name_en": "BBA to MBA (Management)",
+   "category": "Commerce & Finance",
+   "one_line_hi": "प्रबंधन पढ़कर मैनेजर बनने का रास्ता",
+   "one_line_en": "Study management and become a manager",
+   "path_id": null
+  },
+  {
+   "id": "com.banking",
+   "name_hi": "बैंकिंग व बीमा (विशेष डिग्री)",
+   "name_en": "Banking & Insurance (BFSI Degrees)",
+   "category": "Commerce & Finance",
+   "one_line_hi": "बैंक-बीमा क्षेत्र के लिए बनी विशेष डिग्री",
+   "one_line_en": "Special degrees made for the bank and insurance sector",
+   "path_id": null
+  },
+  {
+   "id": "com.actuarial",
+   "name_hi": "एक्चुरियल साइंस",
+   "name_en": "Actuarial Science",
+   "category": "Commerce & Finance",
+   "one_line_hi": "बीमा व जोखिम के गणित का विशेष क्षेत्र",
+   "one_line_en": "The specialist maths of insurance and risk",
+   "path_id": null
+  },
+  {
+   "id": "com.fintech",
+   "name_hi": "फ़िनटेक व डिजिटल पेमेंट",
+   "name_en": "FinTech & Digital Payments",
+   "category": "Commerce & Finance",
+   "one_line_hi": "UPI, पेमेंट ऐप व डिजिटल वित्त की दुनिया",
+   "one_line_en": "The world of UPI, payment apps and digital finance",
+   "path_id": null
+  },
+  {
+   "id": "com.gst",
+   "name_hi": "GST व टैक्स प्रैक्टिशनर",
+   "name_en": "GST & Tax Practitioner",
+   "category": "Commerce & Finance",
+   "one_line_hi": "GST रिटर्न व टैक्स सलाह का व्यावहारिक काम",
+   "one_line_en": "Practical work of GST returns and tax advice",
+   "path_id": null
+  },
+  {
+   "id": "com.accounting_tech",
+   "name_hi": "अकाउंटिंग टेक्नीशियन (Tally)",
+   "name_en": "Accounting Technician (Tally / GST)",
+   "category": "Commerce & Finance",
+   "one_line_hi": "Tally व हिसाब-किताब का छोटा नौकरी-रास्ता",
+   "one_line_en": "A short job route in Tally and day-to-day accounting",
+   "path_id": null
+  },
+  {
+   "id": "com.bizanalytics",
+   "name_hi": "बिज़नेस एनालिटिक्स",
+   "name_en": "Business Analytics",
+   "category": "Commerce & Finance",
+   "one_line_hi": "व्यापारिक डेटा से फ़ैसले लेने का क्षेत्र",
+   "one_line_en": "Using business data to take better decisions",
+   "path_id": null
+  },
+  {
+   "id": "com.logistics",
+   "name_hi": "लॉजिस्टिक्स व सप्लाई चेन",
+   "name_en": "Logistics & Supply Chain Management",
+   "category": "Commerce & Finance",
+   "one_line_hi": "सामान की आवाजाही व गोदाम-प्रबंधन का क्षेत्र",
+   "one_line_en": "Moving goods and managing warehouses",
+   "path_id": null
+  },
+  {
+   "id": "com.ecommerce",
+   "name_hi": "ई-कॉमर्स व डिजिटल बिज़नेस",
+   "name_en": "E-Commerce & Digital Business",
+   "category": "Commerce & Finance",
+   "one_line_hi": "ऑनलाइन व्यापार चलाने का क्षेत्र",
+   "one_line_en": "Running an online business",
+   "path_id": null
+  },
+  {
+   "id": "com.marketing",
+   "name_hi": "मार्केटिंग मैनेजमेंट",
+   "name_en": "Marketing Management",
+   "category": "Commerce & Finance",
+   "one_line_hi": "उत्पाद बेचने की रणनीति का प्रबंधन-क्षेत्र",
+   "one_line_en": "Managing the strategy to sell products",
+   "path_id": null
+  },
+  {
+   "id": "com.hr",
+   "name_hi": "मानव संसाधन प्रबंधन (HR)",
+   "name_en": "Human Resource Management",
+   "category": "Commerce & Finance",
+   "one_line_hi": "भर्ती व कर्मचारी-प्रबंधन का क्षेत्र",
+   "one_line_en": "Hiring people and managing employees",
+   "path_id": null
+  },
+  {
+   "id": "com.ib",
+   "name_hi": "अंतरराष्ट्रीय व्यापार",
+   "name_en": "International Business",
+   "category": "Commerce & Finance",
+   "one_line_hi": "निर्यात-आयात व वैश्विक व्यापार का क्षेत्र",
+   "one_line_en": "Export, import and global trade",
+   "path_id": null
+  },
+  {
+   "id": "com.entrepreneurship",
+   "name_hi": "उद्यमिता व स्टार्टअप",
+   "name_en": "Entrepreneurship & Startups",
+   "category": "Commerce & Finance",
+   "one_line_hi": "अपना व्यवसाय शुरू करने की पढ़ाई का रास्ता",
+   "one_line_en": "Study the route to starting your own business",
+   "path_id": null
+  },
+  {
+   "id": "com.retail",
+   "name_hi": "रिटेल मैनेजमेंट",
+   "name_en": "Retail Management",
+   "category": "Commerce & Finance",
+   "one_line_hi": "दुकान-शृंखला व मॉल प्रबंधन का क्षेत्र",
+   "one_line_en": "Managing store chains and malls",
+   "path_id": null
+  },
+  {
+   "id": "com.insurance_advisor",
+   "name_hi": "बीमा सलाहकार",
+   "name_en": "Insurance Advisor / Agent",
+   "category": "Commerce & Finance",
+   "one_line_hi": "बीमा कंपनियों के सलाहकार बनने का रास्ता",
+   "one_line_en": "The route to becoming an advisor for insurance companies",
+   "path_id": null
+  },
+  {
+   "id": "com.investment",
+   "name_hi": "निवेश सलाहकार (NISM)",
+   "name_en": "Investment Advisory (NISM)",
+   "category": "Commerce & Finance",
+   "one_line_hi": "म्यूचुअल फ़ंड व निवेश सलाह का प्रमाणित क्षेत्र",
+   "one_line_en": "Certified work in mutual funds and investment advice",
+   "path_id": null
+  },
+  {
+   "id": "com.forensic_acc",
+   "name_hi": "फ़ोरेंसिक अकाउंटिंग",
+   "name_en": "Forensic Accounting & Audit",
+   "category": "Commerce & Finance",
+   "one_line_hi": "वित्तीय धोखाधड़ी की जाँच का क्षेत्र",
+   "one_line_en": "Investigating financial fraud",
+   "path_id": null
+  },
+  {
+   "id": "com.economics",
+   "name_hi": "अर्थशास्त्र (ऑनर्स)",
+   "name_en": "Economics (Honours)",
+   "category": "Commerce & Finance",
+   "one_line_hi": "अर्थव्यवस्था के अध्ययन से नीति, शोध व बैंकिंग के रास्ते",
+   "one_line_en": "Study the economy to open routes in policy, research and banking",
+   "path_id": null
+  },
+  {
+   "id": "sci.iiser",
+   "name_hi": "BS-MS शोध (IISER/NISER)",
+   "name_en": "Integrated BS-MS Research (IISER / NISER)",
+   "category": "Science & Research",
+   "one_line_hi": "विज्ञान-शोध के लिए 5 साल का एकीकृत कार्यक्रम",
+   "one_line_en": "A 5-year integrated programme for science research",
+   "path_id": "path.iiser"
+  },
+  {
+   "id": "sci.physics",
+   "name_hi": "भौतिकी (B.Sc)",
+   "name_en": "Physics (B.Sc)",
+   "category": "Science & Research",
+   "one_line_hi": "भौतिक विज्ञान की पढ़ाई — शोध व तकनीक की नींव",
+   "one_line_en": "Study physics — the base for research and technology",
+   "path_id": "path.physics"
+  },
+  {
+   "id": "sci.chemistry",
+   "name_hi": "रसायन विज्ञान (B.Sc)",
+   "name_en": "Chemistry (B.Sc)",
+   "category": "Science & Research",
+   "one_line_hi": "रसायनों का अध्ययन — दवा व उद्योग की नींव",
+   "one_line_en": "Study chemicals — the base for medicine and industry",
+   "path_id": null
+  },
+  {
+   "id": "sci.maths",
+   "name_hi": "गणित (B.Sc)",
+   "name_en": "Mathematics (B.Sc)",
+   "category": "Science & Research",
+   "one_line_hi": "गणित की डिग्री — डेटा, शोध व परीक्षाओं की मज़बूत नींव",
+   "one_line_en": "A maths degree — a strong base for data, research and exams",
+   "path_id": null
+  },
+  {
+   "id": "sci.statistics",
+   "name_hi": "सांख्यिकी (B.Stat)",
+   "name_en": "Statistics (B.Stat / B.Sc)",
+   "category": "Science & Research",
+   "one_line_hi": "डेटा व संभावना का गणित — ISI का प्रसिद्ध रास्ता",
+   "one_line_en": "The maths of data and probability — the famous ISI route",
+   "path_id": null
+  },
+  {
+   "id": "sci.botany",
+   "name_hi": "वनस्पति विज्ञान",
+   "name_en": "Botany",
+   "category": "Science & Research",
+   "one_line_hi": "पौधों के अध्ययन का क्षेत्र",
+   "one_line_en": "The study of plants",
+   "path_id": null
+  },
+  {
+   "id": "sci.zoology",
+   "name_hi": "प्राणी विज्ञान",
+   "name_en": "Zoology",
+   "category": "Science & Research",
+   "one_line_hi": "जीव-जंतुओं के अध्ययन का क्षेत्र",
+   "one_line_en": "The study of animals",
+   "path_id": null
+  },
+  {
+   "id": "sci.microbio",
+   "name_hi": "सूक्ष्म जीव विज्ञान",
+   "name_en": "Microbiology",
+   "category": "Science & Research",
+   "one_line_hi": "जीवाणु-विषाणु अध्ययन — लैब व दवा उद्योग का रास्ता",
+   "one_line_en": "Study bacteria and viruses — a route to labs and the medicine industry",
+   "path_id": null
+  },
+  {
+   "id": "sci.biotech",
+   "name_hi": "जैव प्रौद्योगिकी (B.Sc)",
+   "name_en": "Biotechnology (B.Sc)",
+   "category": "Science & Research",
+   "one_line_hi": "जीन व कोशिका तकनीक का विज्ञान",
+   "one_line_en": "The science of gene and cell technology",
+   "path_id": null
+  },
+  {
+   "id": "sci.biochem",
+   "name_hi": "जैव रसायन",
+   "name_en": "Biochemistry",
+   "category": "Science & Research",
+   "one_line_hi": "जीवों के अंदर की रसायन-प्रक्रियाओं का अध्ययन",
+   "one_line_en": "Study the chemical processes inside living beings",
+   "path_id": null
+  },
+  {
+   "id": "sci.bioinformatics",
+   "name_hi": "बायोइन्फ़ॉर्मेटिक्स",
+   "name_en": "Bioinformatics",
+   "category": "Science & Research",
+   "one_line_hi": "जीव-डेटा का कंप्यूटर-विश्लेषण करने का क्षेत्र",
+   "one_line_en": "Using computers to analyse biological data",
+   "path_id": null
+  },
+  {
+   "id": "sci.forensic",
+   "name_hi": "फ़ोरेंसिक साइंस",
+   "name_en": "Forensic Science",
+   "category": "Science & Research",
+   "one_line_hi": "अपराध-जाँच में विज्ञान का प्रयोग",
+   "one_line_en": "Using science to investigate crimes",
+   "path_id": null
+  },
+  {
+   "id": "sci.env",
+   "name_hi": "पर्यावरण विज्ञान",
+   "name_en": "Environmental Science",
+   "category": "Science & Research",
+   "one_line_hi": "पर्यावरण संरक्षण व अध्ययन का क्षेत्र",
+   "one_line_en": "Protecting and studying the environment",
+   "path_id": null
+  },
+  {
+   "id": "sci.geology",
+   "name_hi": "भूविज्ञान",
+   "name_en": "Geology & Earth Sciences",
+   "category": "Science & Research",
+   "one_line_hi": "पृथ्वी, खनिज व तेल-संसाधनों का अध्ययन",
+   "one_line_en": "Study the Earth, minerals and oil resources",
+   "path_id": null
+  },
+  {
+   "id": "sci.gis",
+   "name_hi": "GIS व रिमोट सेंसिंग",
+   "name_en": "GIS & Remote Sensing",
+   "category": "Science & Research",
+   "one_line_hi": "उपग्रह-नक्शों व स्थानिक डेटा का क्षेत्र",
+   "one_line_en": "Satellite maps and location-based data",
+   "path_id": null
+  },
+  {
+   "id": "sci.astro",
+   "name_hi": "खगोल व अंतरिक्ष विज्ञान",
+   "name_en": "Astronomy, Astrophysics & Space Science",
+   "category": "Science & Research",
+   "one_line_hi": "तारों व अंतरिक्ष के शोध का क्षेत्र",
+   "one_line_en": "Research on stars and space",
+   "path_id": null
+  },
+  {
+   "id": "sci.quantum",
+   "name_hi": "क्वांटम टेक्नोलॉजी",
+   "name_en": "Quantum Computing & Technology",
+   "category": "Science & Research",
+   "one_line_hi": "क्वांटम कंप्यूटर की उभरती तकनीक",
+   "one_line_en": "The emerging technology of quantum computers",
+   "path_id": null
+  },
+  {
+   "id": "sci.ocean",
+   "name_hi": "समुद्र विज्ञान",
+   "name_en": "Oceanography & Marine Science",
+   "category": "Science & Research",
+   "one_line_hi": "समुद्र व समुद्री जीवों का अध्ययन",
+   "one_line_en": "Study the ocean and marine life",
+   "path_id": null
+  },
+  {
+   "id": "sci.cs",
+   "name_hi": "कंप्यूटर साइंस (B.Sc)",
+   "name_en": "Computer Science (B.Sc)",
+   "category": "Science & Research",
+   "one_line_hi": "कंप्यूटर विज्ञान की स्नातक डिग्री",
+   "one_line_en": "A bachelor's degree in computer science",
+   "path_id": null
+  },
+  {
+   "id": "sci.electronics",
+   "name_hi": "इलेक्ट्रॉनिक्स (B.Sc)",
+   "name_en": "Electronics (B.Sc)",
+   "category": "Science & Research",
+   "one_line_hi": "इलेक्ट्रॉनिक यंत्रों के विज्ञान की डिग्री",
+   "one_line_en": "A degree in the science of electronic devices",
+   "path_id": null
+  },
+  {
+   "id": "sci.nutrition",
+   "name_hi": "पोषण व खाद्य विज्ञान",
+   "name_en": "Nutrition & Food Science",
+   "category": "Science & Research",
+   "one_line_hi": "आहार व खाद्य-गुणवत्ता का विज्ञान",
+   "one_line_en": "The science of diet and food quality",
+   "path_id": null
+  },
+  {
+   "id": "sci.wildlife",
+   "name_hi": "वन्यजीव विज्ञान व संरक्षण",
+   "name_en": "Wildlife Science & Conservation",
+   "category": "Science & Research",
+   "one_line_hi": "वन्यजीव संरक्षण के शोध का क्षेत्र",
+   "one_line_en": "Research for wildlife conservation",
+   "path_id": null
+  },
+  {
+   "id": "art.history",
+   "name_hi": "इतिहास",
+   "name_en": "History",
+   "category": "Arts, Humanities & Social Sciences",
+   "one_line_hi": "अतीत के अध्ययन से शिक्षण, शोध व सिविल सेवा की नींव",
+   "one_line_en": "Study the past — a base for teaching, research and civil services",
+   "path_id": null
+  },
+  {
+   "id": "art.polsci",
+   "name_hi": "राजनीति विज्ञान",
+   "name_en": "Political Science",
+   "category": "Arts, Humanities & Social Sciences",
+   "one_line_hi": "शासन व राजनीति के अध्ययन का क्षेत्र",
+   "one_line_en": "The study of government and politics",
+   "path_id": "path.polsci"
+  },
+  {
+   "id": "art.sociology",
+   "name_hi": "समाजशास्त्र",
+   "name_en": "Sociology",
+   "category": "Arts, Humanities & Social Sciences",
+   "one_line_hi": "समाज की संरचना व बदलाव का अध्ययन",
+   "one_line_en": "Study how society is built and how it changes",
+   "path_id": null
+  },
+  {
+   "id": "art.psychology",
+   "name_hi": "मनोविज्ञान",
+   "name_en": "Psychology",
+   "category": "Arts, Humanities & Social Sciences",
+   "one_line_hi": "मन व व्यवहार को समझने का विज्ञान",
+   "one_line_en": "The science of understanding the mind and behaviour",
+   "path_id": "path.psychology"
+  },
+  {
+   "id": "art.philosophy",
+   "name_hi": "दर्शनशास्त्र",
+   "name_en": "Philosophy",
+   "category": "Arts, Humanities & Social Sciences",
+   "one_line_hi": "विचार व तर्क के गहरे अध्ययन का क्षेत्र",
+   "one_line_en": "Deep study of ideas and reasoning",
+   "path_id": null
+  },
+  {
+   "id": "art.english",
+   "name_hi": "अंग्रेज़ी साहित्य",
+   "name_en": "English Literature",
+   "category": "Arts, Humanities & Social Sciences",
+   "one_line_hi": "अंग्रेज़ी भाषा-साहित्य से शिक्षण, लेखन व मीडिया के रास्ते",
+   "one_line_en": "English language and literature — routes to teaching, writing and media",
+   "path_id": null
+  },
+  {
+   "id": "art.languages",
+   "name_hi": "भाषा व साहित्य (हिंदी/संस्कृत/क्षेत्रीय)",
+   "name_en": "Languages & Literature",
+   "category": "Arts, Humanities & Social Sciences",
+   "one_line_hi": "अपनी भाषा के साहित्य से शिक्षण व लेखन के रास्ते",
+   "one_line_en": "Literature in your own language — routes to teaching and writing",
+   "path_id": null
+  },
+  {
+   "id": "art.geography",
+   "name_hi": "भूगोल",
+   "name_en": "Geography",
+   "category": "Arts, Humanities & Social Sciences",
+   "one_line_hi": "पृथ्वी व मानव-बसावट के अध्ययन का क्षेत्र",
+   "one_line_en": "Study the Earth and where people live",
+   "path_id": null
+  },
+  {
+   "id": "art.pubadmin",
+   "name_hi": "लोक प्रशासन",
+   "name_en": "Public Administration",
+   "category": "Arts, Humanities & Social Sciences",
+   "one_line_hi": "सरकारी प्रशासन के अध्ययन — सिविल सेवा की मज़बूत नींव",
+   "one_line_en": "Study government administration — a strong base for civil services",
+   "path_id": null
+  },
+  {
+   "id": "art.socialwork",
+   "name_hi": "समाज कार्य (BSW/MSW)",
+   "name_en": "Social Work (BSW / MSW)",
+   "category": "Arts, Humanities & Social Sciences",
+   "one_line_hi": "समुदाय व कल्याण संस्थाओं में सेवा का व्यावसायिक क्षेत्र",
+   "one_line_en": "Professional service work in communities and welfare organisations",
+   "path_id": null
+  },
+  {
+   "id": "art.linguistics",
+   "name_hi": "भाषाविज्ञान व विदेशी भाषाएँ",
+   "name_en": "Linguistics & Foreign Languages",
+   "category": "Arts, Humanities & Social Sciences",
+   "one_line_hi": "भाषाओं के विज्ञान व विदेशी भाषा दक्षता का क्षेत्र",
+   "one_line_en": "The science of languages and skill in foreign languages",
+   "path_id": null
+  },
+  {
+   "id": "art.anthropology",
+   "name_hi": "मानवशास्त्र",
+   "name_en": "Anthropology",
+   "category": "Arts, Humanities & Social Sciences",
+   "one_line_hi": "मानव समाजों व संस्कृतियों का अध्ययन",
+   "one_line_en": "Study human societies and cultures",
+   "path_id": null
+  },
+  {
+   "id": "art.archaeology",
+   "name_hi": "पुरातत्व व संग्रहालय विज्ञान",
+   "name_en": "Archaeology & Museology",
+   "category": "Arts, Humanities & Social Sciences",
+   "one_line_hi": "प्राचीन धरोहर की खोज व संरक्षण का क्षेत्र",
+   "one_line_en": "Finding and protecting ancient heritage",
+   "path_id": null
+  },
+  {
+   "id": "art.library",
+   "name_hi": "पुस्तकालय व सूचना विज्ञान",
+   "name_en": "Library & Information Science",
+   "category": "Arts, Humanities & Social Sciences",
+   "one_line_hi": "पुस्तकालय व ज्ञान-प्रबंधन का व्यावसायिक क्षेत्र",
+   "one_line_en": "Professional work in libraries and knowledge management",
+   "path_id": null
+  },
+  {
+   "id": "art.defence",
+   "name_hi": "रक्षा व सामरिक अध्ययन",
+   "name_en": "Defence & Strategic Studies",
+   "category": "Arts, Humanities & Social Sciences",
+   "one_line_hi": "रक्षा नीति व सामरिक विषयों का अध्ययन",
+   "one_line_en": "Study defence policy and strategic subjects",
+   "path_id": null
+  },
+  {
+   "id": "art.ir",
+   "name_hi": "अंतरराष्ट्रीय संबंध",
+   "name_en": "International Relations",
+   "category": "Arts, Humanities & Social Sciences",
+   "one_line_hi": "विश्व राजनीति व कूटनीति के अध्ययन का क्षेत्र",
+   "one_line_en": "Study world politics and diplomacy",
+   "path_id": null
+  },
+  {
+   "id": "art.rural",
+   "name_hi": "ग्रामीण विकास",
+   "name_en": "Rural Development",
+   "category": "Arts, Humanities & Social Sciences",
+   "one_line_hi": "गाँवों के विकास कार्यक्रमों का व्यावसायिक क्षेत्र",
+   "one_line_en": "Professional work in village development programmes",
+   "path_id": null
+  },
+  {
+   "id": "art.counselling",
+   "name_hi": "परामर्श मनोविज्ञान",
+   "name_en": "Counselling Psychology",
+   "category": "Arts, Humanities & Social Sciences",
+   "one_line_hi": "मानसिक स्वास्थ्य परामर्श का व्यावसायिक क्षेत्र",
+   "one_line_en": "Professional work in mental health counselling",
+   "path_id": null
+  },
+  {
+   "id": "art.homescience",
+   "name_hi": "गृह विज्ञान",
+   "name_en": "Home Science",
+   "category": "Arts, Humanities & Social Sciences",
+   "one_line_hi": "पोषण, वस्त्र व परिवार-विज्ञान का क्षेत्र",
+   "one_line_en": "Nutrition, clothing and family science",
+   "path_id": null
+  },
+  {
+   "id": "art.yoga",
+   "name_hi": "योग विज्ञान",
+   "name_en": "Yoga Science",
+   "category": "Arts, Humanities & Social Sciences",
+   "one_line_hi": "योग के वैज्ञानिक अध्ययन व प्रशिक्षण का क्षेत्र",
+   "one_line_en": "Scientific study and training in yoga",
+   "path_id": null
+  },
+  {
+   "id": "art.devstudies",
+   "name_hi": "विकास अध्ययन",
+   "name_en": "Development Studies",
+   "category": "Arts, Humanities & Social Sciences",
+   "one_line_hi": "विकास नीति व सामाजिक बदलाव के अध्ययन का क्षेत्र",
+   "one_line_en": "Study development policy and social change",
+   "path_id": null
+  },
+  {
+   "id": "art.criminology",
+   "name_hi": "अपराधशास्त्र",
+   "name_en": "Criminology",
+   "category": "Arts, Humanities & Social Sciences",
+   "one_line_hi": "अपराध व न्याय व्यवस्था के अध्ययन का क्षेत्र",
+   "one_line_en": "Study crime and the justice system",
+   "path_id": null
+  },
+  {
+   "id": "law.ballb",
+   "name_hi": "कानून — BA LLB",
+   "name_en": "Law (BA LLB)",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "12th के बाद 5 साल की एकीकृत कानून डिग्री — वकील का मुख्य रास्ता",
+   "one_line_en": "A 5-year integrated law degree after Class 12 — the main route to becoming a lawyer",
+   "path_id": "path.ballb"
+  },
+  {
+   "id": "law.llb",
+   "name_hi": "LLB (स्नातक के बाद)",
+   "name_en": "LLB (After Graduation)",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "किसी भी स्नातक डिग्री के बाद 3 साल की कानून पढ़ाई",
+   "one_line_en": "A 3-year law degree after any bachelor's degree",
+   "path_id": null
+  },
+  {
+   "id": "law.judiciary",
+   "name_hi": "न्यायिक सेवा (PCS-J)",
+   "name_en": "Judiciary Services (PCS-J)",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "परीक्षा पास कर जज बनने का रास्ता",
+   "one_line_en": "Pass the exam and become a judge",
+   "path_id": null
+  },
+  {
+   "id": "law.corporate",
+   "name_hi": "कॉर्पोरेट कानून",
+   "name_en": "Corporate Law",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "कंपनियों के लिए कानून सलाह का विशेष क्षेत्र",
+   "one_line_en": "Specialist legal advice work for companies",
+   "path_id": null
+  },
+  {
+   "id": "des.bdes",
+   "name_hi": "B.Des — डिज़ाइन",
+   "name_en": "Design (B.Des)",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "UCEED/NID/NIFT से प्रवेश वाली डिज़ाइन डिग्री",
+   "one_line_en": "A design degree with entry through UCEED, NID and NIFT",
+   "path_id": "path.bdes"
+  },
+  {
+   "id": "des.fashion",
+   "name_hi": "फ़ैशन डिज़ाइन",
+   "name_en": "Fashion Design",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "परिधान व फ़ैशन उद्योग का रचनात्मक क्षेत्र",
+   "one_line_en": "The creative field of clothing and the fashion industry",
+   "path_id": null
+  },
+  {
+   "id": "des.communication",
+   "name_hi": "कम्युनिकेशन डिज़ाइन",
+   "name_en": "Communication / Graphic Design",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "ब्रांड, पोस्टर व डिजिटल ग्राफ़िक्स का क्षेत्र",
+   "one_line_en": "Brand, poster and digital graphics design",
+   "path_id": null
+  },
+  {
+   "id": "des.product",
+   "name_hi": "प्रोडक्ट डिज़ाइन",
+   "name_en": "Product Design",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "रोज़मर्रा की वस्तुओं के डिज़ाइन का क्षेत्र",
+   "one_line_en": "Designing everyday objects",
+   "path_id": null
+  },
+  {
+   "id": "des.interior",
+   "name_hi": "इंटीरियर डिज़ाइन",
+   "name_en": "Interior Design",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "घर-दफ़्तर की अंदरूनी सज्जा का क्षेत्र",
+   "one_line_en": "Designing the interiors of homes and offices",
+   "path_id": null
+  },
+  {
+   "id": "des.ux",
+   "name_hi": "UX/UI डिज़ाइन",
+   "name_en": "UX / UI Design",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "ऐप व वेबसाइट के अनुभव डिज़ाइन का तेज़ी से बढ़ता क्षेत्र",
+   "one_line_en": "A fast-growing field — designing the experience of apps and websites",
+   "path_id": null
+  },
+  {
+   "id": "des.textile",
+   "name_hi": "टेक्सटाइल डिज़ाइन",
+   "name_en": "Textile Design",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "कपड़ों के पैटर्न व बुनाई डिज़ाइन का क्षेत्र",
+   "one_line_en": "Designing cloth patterns and weaving",
+   "path_id": null
+  },
+  {
+   "id": "des.jewellery",
+   "name_hi": "आभूषण डिज़ाइन",
+   "name_en": "Jewellery Design",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "गहनों के डिज़ाइन व निर्माण का क्षेत्र",
+   "one_line_en": "Designing and making jewellery",
+   "path_id": null
+  },
+  {
+   "id": "media.animation",
+   "name_hi": "एनीमेशन व VFX",
+   "name_en": "Animation & VFX",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "फ़िल्म-गेम के लिए एनीमेशन व दृश्य-प्रभाव का क्षेत्र",
+   "one_line_en": "Animation and visual effects for films and games",
+   "path_id": null
+  },
+  {
+   "id": "media.film",
+   "name_hi": "फ़िल्म व टीवी निर्माण",
+   "name_en": "Film & Television Production",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "फ़िल्म निर्देशन, कैमरा व संपादन का क्षेत्र",
+   "one_line_en": "Film direction, camera work and editing",
+   "path_id": null
+  },
+  {
+   "id": "media.journalism",
+   "name_hi": "पत्रकारिता व जनसंचार",
+   "name_en": "Journalism & Mass Communication",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "समाचार, टीवी व डिजिटल मीडिया का क्षेत्र",
+   "one_line_en": "News, TV and digital media",
+   "path_id": "path.journalism"
+  },
+  {
+   "id": "media.advertising",
+   "name_hi": "विज्ञापन व जनसंपर्क",
+   "name_en": "Advertising & Public Relations",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "ब्रांड प्रचार व छवि-प्रबंधन का क्षेत्र",
+   "one_line_en": "Brand promotion and image management",
+   "path_id": null
+  },
+  {
+   "id": "media.photography",
+   "name_hi": "फ़ोटोग्राफ़ी",
+   "name_en": "Photography",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "व्यावसायिक फ़ोटोग्राफ़ी का रचनात्मक क्षेत्र",
+   "one_line_en": "The creative field of professional photography",
+   "path_id": null
+  },
+  {
+   "id": "media.gaming",
+   "name_hi": "गेम डिज़ाइन व विकास",
+   "name_en": "Game Design & Development",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "वीडियो गेम बनाने का नया रचनात्मक-तकनीकी क्षेत्र",
+   "one_line_en": "A new creative and technical field — making video games",
+   "path_id": null
+  },
+  {
+   "id": "crea.architecture",
+   "name_hi": "वास्तुकला (B.Arch)",
+   "name_en": "Architecture (B.Arch)",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "इमारतों के डिज़ाइन की 5 साल की डिग्री",
+   "one_line_en": "A 5-year degree in designing buildings",
+   "path_id": null
+  },
+  {
+   "id": "crea.hotel",
+   "name_hi": "होटल प्रबंधन (BHM)",
+   "name_en": "Hotel Management (BHM)",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "होटल व आतिथ्य उद्योग का प्रबंधन रास्ता",
+   "one_line_en": "The management route for hotels and the hospitality industry",
+   "path_id": null
+  },
+  {
+   "id": "crea.culinary",
+   "name_hi": "पाक कला",
+   "name_en": "Culinary Arts",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "शेफ़ बनने की व्यावसायिक पढ़ाई",
+   "one_line_en": "Professional training to become a chef",
+   "path_id": null
+  },
+  {
+   "id": "crea.finearts",
+   "name_hi": "ललित कला (BFA)",
+   "name_en": "Fine Arts (BFA)",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "चित्रकला व मूर्तिकला का डिग्री क्षेत्र",
+   "one_line_en": "A degree field in painting and sculpture",
+   "path_id": null
+  },
+  {
+   "id": "crea.performing",
+   "name_hi": "प्रदर्शन कला (संगीत/नृत्य/रंगमंच)",
+   "name_en": "Performing Arts (Music / Dance / Theatre)",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "मंच कलाओं का व्यावसायिक क्षेत्र",
+   "one_line_en": "The professional field of stage arts",
+   "path_id": null
+  },
+  {
+   "id": "crea.event",
+   "name_hi": "इवेंट मैनेजमेंट",
+   "name_en": "Event Management",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "कार्यक्रम व आयोजनों के प्रबंधन का क्षेत्र",
+   "one_line_en": "Managing programmes and events",
+   "path_id": null
+  },
+  {
+   "id": "crea.beauty",
+   "name_hi": "सौंदर्य व वेलनेस",
+   "name_en": "Beauty & Wellness / Cosmetology",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "सैलून व सौंदर्य उद्योग का कौशल क्षेत्र",
+   "one_line_en": "Skill work in salons and the beauty industry",
+   "path_id": null
+  },
+  {
+   "id": "crea.tourism",
+   "name_hi": "यात्रा व पर्यटन प्रबंधन",
+   "name_en": "Travel & Tourism Management",
+   "category": "Law, Design, Media & Creative",
+   "one_line_hi": "पर्यटन उद्योग के प्रबंधन का क्षेत्र",
+   "one_line_en": "Managing work in the tourism industry",
+   "path_id": null
+  },
+  {
+   "id": "gov.nda",
+   "name_hi": "NDA — रक्षा अधिकारी",
+   "name_en": "NDA (Defence Officer)",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "12th के बाद UPSC-NDA से सेना अधिकारी बनने का रास्ता",
+   "one_line_en": "After Class 12, become an army officer through UPSC-NDA",
+   "path_id": "path.nda"
+  },
+  {
+   "id": "gov.cds",
+   "name_hi": "CDS / AFCAT — अधिकारी प्रवेश",
+   "name_en": "CDS & AFCAT (Officer Entry)",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "स्नातक के बाद सेना अधिकारी बनने की परीक्षाएँ",
+   "one_line_en": "Exams to become an army officer after graduation",
+   "path_id": null
+  },
+  {
+   "id": "gov.agniveer",
+   "name_hi": "अग्निवीर (सेना भर्ती)",
+   "name_en": "Agniveer (Armed Forces Recruitment)",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "10th/12th के बाद सेना, नौसेना व वायुसेना में भर्ती का नया रास्ता",
+   "one_line_en": "The new route to join the Army, Navy and Air Force after Class 10 or 12",
+   "path_id": null
+  },
+  {
+   "id": "gov.sscgd",
+   "name_hi": "SSC GD कांस्टेबल",
+   "name_en": "SSC GD Constable",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "10th के बाद अर्धसैनिक बलों में कांस्टेबल भर्ती",
+   "one_line_en": "Constable recruitment in paramilitary forces after Class 10",
+   "path_id": "path.sscgd"
+  },
+  {
+   "id": "gov.ssccgl",
+   "name_hi": "SSC CGL",
+   "name_en": "SSC CGL (Graduate Level)",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "केंद्र सरकार के अधिकारी-पदों की बड़ी परीक्षा",
+   "one_line_en": "A major exam for officer-level posts in the central government",
+   "path_id": null
+  },
+  {
+   "id": "gov.sscchsl",
+   "name_hi": "SSC CHSL / MTS",
+   "name_en": "SSC CHSL & MTS",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "12th/10th स्तर की केंद्र सरकार नौकरियों की परीक्षाएँ",
+   "one_line_en": "Exams for central government jobs at Class 12 and 10 level",
+   "path_id": null
+  },
+  {
+   "id": "gov.bankpo",
+   "name_hi": "बैंक PO",
+   "name_en": "Bank PO (IBPS / SBI)",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "बैंकों में अधिकारी बनने की परीक्षा",
+   "one_line_en": "The exam to become an officer in a bank",
+   "path_id": null
+  },
+  {
+   "id": "gov.bankclerk",
+   "name_hi": "बैंक क्लर्क",
+   "name_en": "Bank Clerk (IBPS / SBI)",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "बैंकों में क्लर्क पद की परीक्षा",
+   "one_line_en": "The exam for clerk posts in banks",
+   "path_id": null
+  },
+  {
+   "id": "gov.railway",
+   "name_hi": "रेलवे भर्ती (NTPC/ALP/Group D)",
+   "name_en": "Railway Recruitment (NTPC / ALP / Group D)",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "रेलवे की बड़ी भर्तियाँ — 10th/12th/ITI वालों के लिए",
+   "one_line_en": "Large railway recruitments — for Class 10, 12 and ITI students",
+   "path_id": null
+  },
+  {
+   "id": "gov.upsc",
+   "name_hi": "UPSC — सिविल सेवा (IAS/IPS)",
+   "name_en": "UPSC Civil Services (IAS / IPS / IFS)",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "देश की सबसे बड़ी प्रशासनिक परीक्षा",
+   "one_line_en": "The country's biggest administrative service exam",
+   "path_id": "path.upsc"
+  },
+  {
+   "id": "gov.statepcs",
+   "name_hi": "राज्य PCS",
+   "name_en": "State PCS (State Civil Services)",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "राज्य प्रशासनिक सेवा की परीक्षा (जैसे BPSC, UPPSC)",
+   "one_line_en": "State administrative service exams like BPSC and UPPSC",
+   "path_id": null
+  },
+  {
+   "id": "gov.police",
+   "name_hi": "राज्य पुलिस (कांस्टेबल/SI)",
+   "name_en": "State Police (Constable / SI)",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "राज्य पुलिस में कांस्टेबल व दरोगा भर्ती",
+   "one_line_en": "Constable and sub-inspector recruitment in state police",
+   "path_id": null
+  },
+  {
+   "id": "gov.capf",
+   "name_hi": "CAPF / अर्धसैनिक बल",
+   "name_en": "CAPF & Paramilitary Forces",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "BSF, CRPF, CISF आदि बलों में भर्ती व अधिकारी परीक्षा",
+   "one_line_en": "Recruitment and officer exams for forces like BSF, CRPF and CISF",
+   "path_id": null
+  },
+  {
+   "id": "gov.psu",
+   "name_hi": "PSU नौकरियाँ (GATE आदि)",
+   "name_en": "PSU Jobs (via GATE & Own Exams)",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "सरकारी कंपनियों (ONGC, NTPC आदि) में इंजीनियर-भर्ती",
+   "one_line_en": "Engineer recruitment in government companies like ONGC and NTPC",
+   "path_id": null
+  },
+  {
+   "id": "gov.postal",
+   "name_hi": "डाक विभाग (GDS आदि)",
+   "name_en": "India Post (GDS / Postman)",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "10th के बाद डाक विभाग की भर्तियाँ",
+   "one_line_en": "Postal department recruitments after Class 10",
+   "path_id": null
+  },
+  {
+   "id": "gov.forest",
+   "name_hi": "वन विभाग (गार्ड/रेंजर)",
+   "name_en": "Forest Services (Guard / Ranger)",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "वन रक्षक व वन क्षेत्र अधिकारी की भर्तियाँ",
+   "one_line_en": "Recruitment for forest guard and forest range officer",
+   "path_id": null
+  },
+  {
+   "id": "gov.revenue",
+   "name_hi": "राजस्व सेवा (पटवारी आदि)",
+   "name_en": "Revenue Services (Patwari / Lekhpal)",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "राज्य राजस्व विभाग की ज़मीनी भर्तियाँ",
+   "one_line_en": "Ground-level recruitments in the state revenue department",
+   "path_id": null
+  },
+  {
+   "id": "gov.municipal",
+   "name_hi": "नगर निकाय व पंचायत नौकरियाँ",
+   "name_en": "Municipal & Panchayat Jobs",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "नगर निगम, पंचायत सचिव आदि स्थानीय भर्तियाँ",
+   "one_line_en": "Local recruitments like municipal bodies and panchayat secretary",
+   "path_id": null
+  },
+  {
+   "id": "gov.defencecivil",
+   "name_hi": "रक्षा नागरिक पद (MES आदि)",
+   "name_en": "Defence Civilian Jobs (MES etc.)",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "सेना के नागरिक विभागों में तकनीकी-प्रशासनिक भर्तियाँ",
+   "one_line_en": "Technical and administrative recruitments in the civilian departments of the forces",
+   "path_id": null
+  },
+  {
+   "id": "gov.coastguard",
+   "name_hi": "भारतीय तटरक्षक",
+   "name_en": "Indian Coast Guard",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "समुद्री सुरक्षा बल में नाविक व अधिकारी भर्ती",
+   "one_line_en": "Sailor and officer recruitment in the maritime security force",
+   "path_id": null
+  },
+  {
+   "id": "gov.ib",
+   "name_hi": "खुफ़िया ब्यूरो (IB)",
+   "name_en": "Intelligence Bureau (IB)",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "IB में अधिकारी (ACIO) व सहायक भर्तियाँ",
+   "one_line_en": "Officer (ACIO) and assistant recruitments in IB",
+   "path_id": null
+  },
+  {
+   "id": "gov.rbisebi",
+   "name_hi": "RBI / SEBI / NABARD अधिकारी",
+   "name_en": "RBI, SEBI & NABARD Officer Exams",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "वित्तीय नियामकों में अधिकारी बनने की परीक्षाएँ",
+   "one_line_en": "Exams to become an officer in financial regulators",
+   "path_id": null
+  },
+  {
+   "id": "gov.epfolic",
+   "name_hi": "EPFO / LIC / बीमा अधिकारी परीक्षा",
+   "name_en": "EPFO, LIC & Insurance Officer Exams",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "EPFO व बीमा कंपनियों में अधिकारी भर्तियाँ",
+   "one_line_en": "Officer recruitments in EPFO and insurance companies",
+   "path_id": null
+  },
+  {
+   "id": "gov.anganwadi",
+   "name_hi": "आँगनवाड़ी व ICDS",
+   "name_en": "Anganwadi & ICDS (Supervisor / Worker)",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "महिला व बाल विकास विभाग की भर्तियाँ",
+   "one_line_en": "Recruitments in the Women and Child Development Department",
+   "path_id": null
+  },
+  {
+   "id": "gov.steno",
+   "name_hi": "SSC स्टेनोग्राफ़र",
+   "name_en": "SSC Stenographer",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "सरकारी दफ़्तरों में आशुलिपिक की परीक्षा-भर्ती",
+   "one_line_en": "Exam-based recruitment for stenographers in government offices",
+   "path_id": null
+  },
+  {
+   "id": "gov.drdoisro",
+   "name_hi": "DRDO / ISRO तकनीकी पद",
+   "name_en": "DRDO & ISRO Technician / Scientist",
+   "category": "Defence, Government & Public Services",
+   "one_line_hi": "रक्षा व अंतरिक्ष संस्थानों में तकनीशियन-वैज्ञानिक भर्तियाँ",
+   "one_line_en": "Technician and scientist recruitments in defence and space institutes",
+   "path_id": null
+  },
+  {
+   "id": "iti.electrician",
+   "name_hi": "ITI — इलेक्ट्रीशियन",
+   "name_en": "ITI Electrician Trade",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "बिजली वायरिंग व मरम्मत का सबसे लोकप्रिय ITI ट्रेड",
+   "one_line_en": "The most popular ITI trade — electrical wiring and repair",
+   "path_id": "path.iti_electrician"
+  },
+  {
+   "id": "iti.fitter",
+   "name_hi": "ITI — फ़िटर",
+   "name_en": "ITI Fitter Trade",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "मशीनों के पुर्ज़े जोड़ने-फिट करने का ट्रेड",
+   "one_line_en": "The trade of joining and fitting machine parts",
+   "path_id": "path.fitter"
+  },
+  {
+   "id": "iti.welder",
+   "name_hi": "ITI — वेल्डर",
+   "name_en": "ITI Welder Trade",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "धातु जोड़ने (वेल्डिंग) का ट्रेड",
+   "one_line_en": "The trade of joining metals by welding",
+   "path_id": "path.welder"
+  },
+  {
+   "id": "iti.machinist",
+   "name_hi": "ITI — मशीनिस्ट",
+   "name_en": "ITI Machinist Trade",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "खराद व मिलिंग मशीनों पर पुर्ज़े बनाने का ट्रेड",
+   "one_line_en": "Making parts on lathe and milling machines",
+   "path_id": null
+  },
+  {
+   "id": "iti.turner",
+   "name_hi": "ITI — टर्नर",
+   "name_en": "ITI Turner Trade",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "लेथ मशीन पर गोल पुर्ज़े बनाने का ट्रेड",
+   "one_line_en": "Making round parts on a lathe machine",
+   "path_id": null
+  },
+  {
+   "id": "iti.copa",
+   "name_hi": "ITI — COPA (कंप्यूटर ऑपरेटर)",
+   "name_en": "ITI COPA (Computer Operator & Programming Assistant)",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "कंप्यूटर संचालन व बुनियादी प्रोग्रामिंग का ट्रेड",
+   "one_line_en": "The trade of computer operation and basic programming",
+   "path_id": null
+  },
+  {
+   "id": "iti.plumber",
+   "name_hi": "ITI — प्लंबर",
+   "name_en": "ITI Plumber Trade",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "पानी की पाइप-फिटिंग व मरम्मत का ट्रेड",
+   "one_line_en": "Water pipe fitting and repair work",
+   "path_id": null
+  },
+  {
+   "id": "iti.carpenter",
+   "name_hi": "ITI — बढ़ई (कारपेंटर)",
+   "name_en": "ITI Carpenter Trade",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "लकड़ी के काम का ट्रेड",
+   "one_line_en": "Woodwork trade",
+   "path_id": null
+  },
+  {
+   "id": "iti.motor",
+   "name_hi": "ITI — मोटर मैकेनिक",
+   "name_en": "ITI Mechanic Motor Vehicle",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "गाड़ियों की मरम्मत का ट्रेड",
+   "one_line_en": "Vehicle repair trade",
+   "path_id": null
+  },
+  {
+   "id": "iti.diesel",
+   "name_hi": "ITI — डीज़ल मैकेनिक",
+   "name_en": "ITI Mechanic Diesel",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "डीज़ल इंजनों की मरम्मत का ट्रेड",
+   "one_line_en": "Diesel engine repair trade",
+   "path_id": null
+  },
+  {
+   "id": "iti.rac",
+   "name_hi": "ITI — रेफ़्रिजरेशन व AC मैकेनिक",
+   "name_en": "ITI Refrigeration & Air Conditioning Mechanic",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "AC-फ़्रिज मरम्मत का ट्रेड",
+   "one_line_en": "AC and fridge repair trade",
+   "path_id": null
+  },
+  {
+   "id": "iti.electronics",
+   "name_hi": "ITI — इलेक्ट्रॉनिक्स मैकेनिक",
+   "name_en": "ITI Electronics Mechanic",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "इलेक्ट्रॉनिक यंत्रों की मरम्मत का ट्रेड",
+   "one_line_en": "Repair of electronic devices",
+   "path_id": null
+  },
+  {
+   "id": "iti.wireman",
+   "name_hi": "ITI — वायरमैन",
+   "name_en": "ITI Wireman Trade",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "घरेलू वायरिंग का ट्रेड (कई राज्यों में 8th से भी)",
+   "one_line_en": "House wiring trade — in many states open from Class 8 also",
+   "path_id": null
+  },
+  {
+   "id": "iti.draughtsman",
+   "name_hi": "ITI — ड्राफ़्ट्समैन (सिविल/मैकेनिकल)",
+   "name_en": "ITI Draughtsman (Civil / Mechanical)",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "तकनीकी नक्शे बनाने का ट्रेड",
+   "one_line_en": "Making technical drawings and maps",
+   "path_id": null
+  },
+  {
+   "id": "iti.surveyor",
+   "name_hi": "ITI — सर्वेयर",
+   "name_en": "ITI Surveyor Trade",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "ज़मीन माप व सर्वेक्षण का ट्रेड",
+   "one_line_en": "Land measurement and survey work",
+   "path_id": null
+  },
+  {
+   "id": "iti.painter",
+   "name_hi": "ITI — पेंटर (जनरल)",
+   "name_en": "ITI Painter (General)",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "औद्योगिक व भवन पेंटिंग का ट्रेड",
+   "one_line_en": "Industrial and building painting trade",
+   "path_id": null
+  },
+  {
+   "id": "iti.mason",
+   "name_hi": "ITI — राजमिस्त्री (मेसन)",
+   "name_en": "ITI Mason / Building Constructor",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "भवन निर्माण का ट्रेड",
+   "one_line_en": "Building construction trade",
+   "path_id": null
+  },
+  {
+   "id": "iti.sewing",
+   "name_hi": "ITI — सिलाई / फ़ैशन टेक्नोलॉजी",
+   "name_en": "ITI Sewing Technology / Dress Making",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "सिलाई-कढ़ाई व वस्त्र निर्माण का ट्रेड",
+   "one_line_en": "Stitching, embroidery and garment making trade",
+   "path_id": null
+  },
+  {
+   "id": "iti.beauty",
+   "name_hi": "ITI — कॉस्मेटोलॉजी",
+   "name_en": "ITI Cosmetology",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "सौंदर्य सेवाओं का ITI ट्रेड",
+   "one_line_en": "The ITI trade for beauty services",
+   "path_id": null
+  },
+  {
+   "id": "iti.steno",
+   "name_hi": "ITI — स्टेनोग्राफ़ी",
+   "name_en": "ITI Stenography & Secretarial Assistant",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "आशुलिपि व दफ़्तर सहायता का ट्रेड",
+   "one_line_en": "Shorthand and office assistance trade",
+   "path_id": null
+  },
+  {
+   "id": "iti.fire",
+   "name_hi": "ITI — अग्नि सुरक्षा",
+   "name_en": "ITI Fire Technology & Industrial Safety",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "अग्निशमन व औद्योगिक सुरक्षा का ट्रेड",
+   "one_line_en": "Fire safety and industrial safety trade",
+   "path_id": null
+  },
+  {
+   "id": "iti.cnc",
+   "name_hi": "ITI — CNC / टूल व डाई मेकर",
+   "name_en": "ITI CNC Machining / Tool & Die Maker",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "CNC मशीन व डाई-मोल्ड बनाने का आधुनिक ट्रेड",
+   "one_line_en": "The modern trade of CNC machines and die-mould making",
+   "path_id": null
+  },
+  {
+   "id": "iti.solar",
+   "name_hi": "ITI — सोलर टेक्नीशियन",
+   "name_en": "ITI Solar Technician (Electrical)",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "सोलर पैनल लगाने-संभालने का नया ट्रेड",
+   "one_line_en": "The new trade of installing and maintaining solar panels",
+   "path_id": null
+  },
+  {
+   "id": "iti.ev",
+   "name_hi": "EV सर्विस टेक्नीशियन",
+   "name_en": "Electric Vehicle Service Technician",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "इलेक्ट्रिक गाड़ियों की सर्विस का नया ट्रेड",
+   "one_line_en": "The new trade of servicing electric vehicles",
+   "path_id": null
+  },
+  {
+   "id": "iti.drone",
+   "name_hi": "ड्रोन टेक्नीशियन / पायलट",
+   "name_en": "Drone Technician & Pilot",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "ड्रोन उड़ाने-संभालने का नया कौशल क्षेत्र",
+   "one_line_en": "The new skill field of flying and maintaining drones",
+   "path_id": null
+  },
+  {
+   "id": "iti.cctv",
+   "name_hi": "CCTV व सुरक्षा प्रणाली टेक्नीशियन",
+   "name_en": "CCTV & Security Systems Technician",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "CCTV कैमरे व अलार्म लगाने का काम",
+   "one_line_en": "Installing CCTV cameras and alarms",
+   "path_id": null
+  },
+  {
+   "id": "iti.mobile",
+   "name_hi": "मोबाइल मरम्मत टेक्नीशियन",
+   "name_en": "Mobile Phone Repair Technician",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "मोबाइल मरम्मत का छोटा, तेज़ नौकरी-रास्ता",
+   "one_line_en": "Mobile repair — a short and quick job route",
+   "path_id": null
+  },
+  {
+   "id": "iti.hardware",
+   "name_hi": "कंप्यूटर हार्डवेयर व नेटवर्किंग",
+   "name_en": "Computer Hardware & Networking",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "कंप्यूटर मरम्मत व नेटवर्क लगाने का काम",
+   "one_line_en": "Computer repair and network installation work",
+   "path_id": null
+  },
+  {
+   "id": "iti.aiassistant",
+   "name_hi": "AI प्रोग्रामिंग असिस्टेंट",
+   "name_en": "AI Programming Assistant (ITI)",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "AI औज़ारों व बुनियादी कोडिंग का नया ITI ट्रेड",
+   "one_line_en": "A new ITI trade in AI tools and basic coding",
+   "path_id": null
+  },
+  {
+   "id": "iti.shortskill",
+   "name_hi": "छोटे Skill Course (PMKVY आदि)",
+   "name_en": "Short Skill Courses (PMKVY etc.)",
+   "category": "ITI, Vocational & Skill Trades",
+   "one_line_hi": "सरकारी योजनाओं के छोटे कौशल पाठ्यक्रमों का समूह-रास्ता",
+   "one_line_en": "A group route of short skill courses under government schemes",
+   "path_id": null
+  },
+  {
+   "id": "agri.bscag",
+   "name_hi": "B.Sc कृषि",
+   "name_en": "B.Sc Agriculture",
+   "category": "Agriculture & Allied",
+   "one_line_hi": "खेती के विज्ञान की मुख्य डिग्री — कृषि अधिकारी व शोध के रास्ते",
+   "one_line_en": "The main degree in farming science — routes to agriculture officer and research",
+   "path_id": "path.bscag"
+  },
+  {
+   "id": "agri.horticulture",
+   "name_hi": "बागवानी (Horticulture)",
+   "name_en": "Horticulture",
+   "category": "Agriculture & Allied",
+   "one_line_hi": "फल, सब्ज़ी व फूलों की खेती का विज्ञान",
+   "one_line_en": "The science of growing fruits, vegetables and flowers",
+   "path_id": null
+  },
+  {
+   "id": "agri.forestry",
+   "name_hi": "वानिकी (Forestry)",
+   "name_en": "Forestry (B.Sc)",
+   "category": "Agriculture & Allied",
+   "one_line_hi": "वनों के प्रबंधन व संरक्षण की डिग्री",
+   "one_line_en": "A degree in managing and protecting forests",
+   "path_id": null
+  },
+  {
+   "id": "agri.fisheries",
+   "name_hi": "मत्स्य विज्ञान (BFSc)",
+   "name_en": "Fisheries Science (BFSc)",
+   "category": "Agriculture & Allied",
+   "one_line_hi": "मछली पालन व जलीय संसाधनों का विज्ञान",
+   "one_line_en": "The science of fish farming and water resources",
+   "path_id": null
+  },
+  {
+   "id": "agri.dairy",
+   "name_hi": "डेयरी टेक्नोलॉजी",
+   "name_en": "Dairy Technology",
+   "category": "Agriculture & Allied",
+   "one_line_hi": "दूध उत्पादन व प्रसंस्करण की तकनीक",
+   "one_line_en": "Technology of milk production and processing",
+   "path_id": "path.dairy"
+  },
+  {
+   "id": "agri.agribusiness",
+   "name_hi": "कृषि-व्यवसाय प्रबंधन",
+   "name_en": "Agribusiness Management",
+   "category": "Agriculture & Allied",
+   "one_line_hi": "खेती से जुड़े व्यापार के प्रबंधन का क्षेत्र",
+   "one_line_en": "Managing business connected with farming",
+   "path_id": null
+  },
+  {
+   "id": "agri.agrieng",
+   "name_hi": "कृषि इंजीनियरिंग",
+   "name_en": "Agricultural Engineering",
+   "category": "Agriculture & Allied",
+   "one_line_hi": "खेती की मशीनों व सिंचाई की इंजीनियरिंग",
+   "one_line_en": "Engineering of farm machines and irrigation",
+   "path_id": null
+  },
+  {
+   "id": "agri.vetdiploma",
+   "name_hi": "पशुपालन डिप्लोमा (पशु चिकित्सा सहायक)",
+   "name_en": "Veterinary / Livestock Diploma",
+   "category": "Agriculture & Allied",
+   "one_line_hi": "पशु चिकित्सा सहायक व पशुपालन का डिप्लोमा रास्ता",
+   "one_line_en": "A diploma route for veterinary assistance and animal husbandry",
+   "path_id": null
+  },
+  {
+   "id": "agri.sericulture",
+   "name_hi": "रेशम उत्पादन (सेरीकल्चर)",
+   "name_en": "Sericulture",
+   "category": "Agriculture & Allied",
+   "one_line_hi": "रेशम कीट पालन का विशेष क्षेत्र",
+   "one_line_en": "The specialist field of silkworm rearing",
+   "path_id": null
+  },
+  {
+   "id": "agri.seed",
+   "name_hi": "बीज प्रौद्योगिकी",
+   "name_en": "Seed Technology",
+   "category": "Agriculture & Allied",
+   "one_line_hi": "उन्नत बीज उत्पादन व परीक्षण का क्षेत्र",
+   "one_line_en": "Improved seed production and testing",
+   "path_id": null
+  },
+  {
+   "id": "agri.floriculture",
+   "name_hi": "फूलों की खेती व लैंडस्केपिंग",
+   "name_en": "Floriculture & Landscaping",
+   "category": "Agriculture & Allied",
+   "one_line_hi": "फूल उत्पादन व बगीचा-सज्जा का क्षेत्र",
+   "one_line_en": "Flower production and garden decoration",
+   "path_id": null
+  },
+  {
+   "id": "agri.poultry",
+   "name_hi": "मुर्गी पालन व पशु-उद्यम",
+   "name_en": "Poultry & Livestock Farming",
+   "category": "Agriculture & Allied",
+   "one_line_hi": "मुर्गी पालन व डेयरी फ़ार्म उद्यम का व्यावहारिक रास्ता",
+   "one_line_en": "A practical route to poultry and dairy farm enterprise",
+   "path_id": null
+  },
+  {
+   "id": "agri.postharvest",
+   "name_hi": "कटाई-पश्चात प्रबंधन व खाद्य प्रसंस्करण",
+   "name_en": "Post-Harvest Management & Food Processing",
+   "category": "Agriculture & Allied",
+   "one_line_hi": "फ़सल भंडारण व प्रसंस्करण का क्षेत्र",
+   "one_line_en": "Crop storage and processing after harvest",
+   "path_id": null
+  },
+  {
+   "id": "agri.ruralmgmt",
+   "name_hi": "ग्रामीण प्रबंधन",
+   "name_en": "Rural Management",
+   "category": "Agriculture & Allied",
+   "one_line_hi": "ग्रामीण संस्थाओं व सहकारिता के प्रबंधन का क्षेत्र (जैसे IRMA)",
+   "one_line_en": "Managing rural institutions and cooperatives, like at IRMA",
+   "path_id": null
+  },
+  {
+   "id": "edu.bed",
+   "name_hi": "B.Ed — विद्यालय शिक्षक",
+   "name_en": "B.Ed (School Teacher)",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "स्नातक के बाद शिक्षक बनने की अनिवार्य डिग्री",
+   "one_line_en": "The compulsory degree to become a teacher after graduation",
+   "path_id": "path.bed"
+  },
+  {
+   "id": "edu.deled",
+   "name_hi": "D.El.Ed — प्राथमिक शिक्षक",
+   "name_en": "D.El.Ed (Primary Teacher)",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "12th के बाद प्राथमिक शिक्षक बनने का डिप्लोमा",
+   "one_line_en": "A diploma after Class 12 to become a primary school teacher",
+   "path_id": "path.deled"
+  },
+  {
+   "id": "edu.bped",
+   "name_hi": "B.P.Ed — शारीरिक शिक्षा",
+   "name_en": "B.P.Ed (Physical Education)",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "खेल-शिक्षक बनने की डिग्री",
+   "one_line_en": "A degree to become a sports teacher",
+   "path_id": null
+  },
+  {
+   "id": "edu.coaching",
+   "name_hi": "खेल प्रशिक्षक (कोच)",
+   "name_en": "Sports Coaching (NIS Diploma)",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "NIS से प्रमाणित खेल प्रशिक्षक बनने का रास्ता",
+   "one_line_en": "The route to becoming an NIS-certified sports coach",
+   "path_id": null
+  },
+  {
+   "id": "edu.sportsscience",
+   "name_hi": "खेल विज्ञान",
+   "name_en": "Sports Science",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "खिलाड़ी प्रदर्शन व फ़िटनेस का विज्ञान",
+   "one_line_en": "The science of player performance and fitness",
+   "path_id": null
+  },
+  {
+   "id": "edu.prosports",
+   "name_hi": "खेल — पेशेवर खिलाड़ी",
+   "name_en": "Professional Sports Career",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "खेल को ही पेशा बनाने का रास्ता",
+   "one_line_en": "The route to making sports itself your profession",
+   "path_id": null
+  },
+  {
+   "id": "edu.yoga",
+   "name_hi": "योग प्रशिक्षक",
+   "name_en": "Yoga Instructor / Teacher",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "योग सिखाने का प्रमाणित कौशल रास्ता",
+   "one_line_en": "A certified skill route to teach yoga",
+   "path_id": null
+  },
+  {
+   "id": "edu.specialed",
+   "name_hi": "विशेष शिक्षा (Special Education)",
+   "name_en": "Special Education (D.Ed / B.Ed Special)",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "दिव्यांग बच्चों के शिक्षण का विशेष क्षेत्र",
+   "one_line_en": "The specialist field of teaching children with disabilities",
+   "path_id": null
+  },
+  {
+   "id": "edu.counsellor",
+   "name_hi": "करियर परामर्शदाता",
+   "name_en": "Career Counsellor / School Counsellor",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "छात्रों को करियर मार्गदर्शन देने का क्षेत्र",
+   "one_line_en": "Giving career guidance to students",
+   "path_id": null
+  },
+  {
+   "id": "edu.online",
+   "name_hi": "ऑनलाइन शिक्षक / एडटेक",
+   "name_en": "Online Educator / EdTech Teaching",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "ऑनलाइन पढ़ाने व पाठ्य-सामग्री बनाने का नया क्षेत्र",
+   "one_line_en": "The new field of teaching online and creating study material",
+   "path_id": null
+  },
+  {
+   "id": "edu.montessori",
+   "name_hi": "मॉन्टेसरी / NTT (पूर्व-प्राथमिक शिक्षक)",
+   "name_en": "Montessori / Nursery Teacher Training",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "छोटे बच्चों की शिक्षिका बनने का प्रशिक्षण",
+   "one_line_en": "Training to become a teacher for young children",
+   "path_id": null
+  },
+  {
+   "id": "av.pilot",
+   "name_hi": "वाणिज्यिक पायलट (CPL)",
+   "name_en": "Commercial Pilot (CPL)",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "विमान उड़ाने का लाइसेंस-आधारित प्रतिष्ठित क्षेत्र",
+   "one_line_en": "A respected licence-based field — flying aircraft",
+   "path_id": "path.pilot"
+  },
+  {
+   "id": "av.cabin",
+   "name_hi": "केबिन क्रू / एयर होस्टेस",
+   "name_en": "Cabin Crew / Air Hostess",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "विमान यात्री-सेवा का क्षेत्र",
+   "one_line_en": "In-flight passenger service work",
+   "path_id": null
+  },
+  {
+   "id": "av.ame",
+   "name_hi": "विमान रखरखाव इंजीनियरिंग (AME)",
+   "name_en": "Aircraft Maintenance Engineering (AME)",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "विमानों की मरम्मत व जाँच का लाइसेंस क्षेत्र",
+   "one_line_en": "The licence field for aircraft repair and checking",
+   "path_id": null
+  },
+  {
+   "id": "av.aviationmgmt",
+   "name_hi": "विमानन प्रबंधन / ग्राउंड स्टाफ़",
+   "name_en": "Aviation Management & Ground Services",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "हवाई अड्डा संचालन व प्रबंधन का क्षेत्र",
+   "one_line_en": "Airport operations and management",
+   "path_id": null
+  },
+  {
+   "id": "av.merchantnavy",
+   "name_hi": "मर्चेंट नेवी",
+   "name_en": "Merchant Navy (DNS / B.Sc Nautical / GP Rating)",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "व्यापारी जहाज़ों पर नौकरी का समुद्री रास्ता",
+   "one_line_en": "A sea route — jobs on merchant ships",
+   "path_id": null
+  },
+  {
+   "id": "oth.fitness",
+   "name_hi": "फ़िटनेस ट्रेनर",
+   "name_en": "Fitness Trainer / Gym Instructor",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "जिम व व्यक्तिगत प्रशिक्षण का कौशल क्षेत्र",
+   "one_line_en": "Skill work in gyms and personal training",
+   "path_id": null
+  },
+  {
+   "id": "oth.digitalmarketing",
+   "name_hi": "डिजिटल मार्केटिंग",
+   "name_en": "Digital Marketing",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "सोशल मीडिया व ऑनलाइन प्रचार का नया क्षेत्र",
+   "one_line_en": "The new field of social media and online promotion",
+   "path_id": null
+  },
+  {
+   "id": "oth.content",
+   "name_hi": "डिजिटल कंटेंट निर्माण",
+   "name_en": "Digital Content Creation",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "वीडियो व ऑनलाइन सामग्री बनाने का नया पेशा",
+   "one_line_en": "A new profession — creating videos and online content",
+   "path_id": null
+  },
+  {
+   "id": "oth.bpo",
+   "name_hi": "BPO / ग्राहक सहायता",
+   "name_en": "BPO & Customer Support",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "कॉल सेंटर व ग्राहक-सेवा की नौकरियाँ",
+   "one_line_en": "Jobs in call centres and customer service",
+   "path_id": null
+  },
+  {
+   "id": "oth.sales",
+   "name_hi": "बिक्री व फ़ील्ड मार्केटिंग",
+   "name_en": "Sales & Field Marketing Careers",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "बिक्री प्रतिनिधि से प्रबंधक तक का व्यावहारिक रास्ता",
+   "one_line_en": "A practical route from sales representative to manager",
+   "path_id": null
+  },
+  {
+   "id": "oth.translator",
+   "name_hi": "अनुवादक / दुभाषिया",
+   "name_en": "Translator & Interpreter",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "भाषा-अनुवाद का व्यावसायिक क्षेत्र",
+   "one_line_en": "Professional work in language translation",
+   "path_id": null
+  },
+  {
+   "id": "oth.gemology",
+   "name_hi": "रत्न विज्ञान (जेमोलॉजी)",
+   "name_en": "Gemology",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "रत्नों की पहचान व मूल्यांकन का विशेष क्षेत्र",
+   "one_line_en": "The specialist field of identifying and valuing gems",
+   "path_id": null
+  },
+  {
+   "id": "oth.tourguide",
+   "name_hi": "टूर गाइड / ट्रेक लीडर",
+   "name_en": "Tour Guide & Trek Leadership",
+   "category": "Education, Sports & Others",
+   "one_line_hi": "पर्यटकों के मार्गदर्शन का क्षेत्र",
+   "one_line_en": "Guiding tourists",
+   "path_id": null
+  }
+ ]
+}

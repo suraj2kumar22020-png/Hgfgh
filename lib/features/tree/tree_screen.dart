@@ -3,11 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/data/node.dart';
+import '../../core/data/node_text.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/node_icons.dart';
 import '../../core/widgets/node_widgets.dart';
-import '../../core/widgets/obsidian_card.dart';
+import '../../core/widgets/water_card.dart';
 import 'sphere_view.dart';
 
 /// Raaste tab — stack ke sabse upar wala node dikhata hai.
@@ -26,16 +27,22 @@ class TreeScreen extends ConsumerWidget {
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) ref.read(treeNavProvider.notifier).pop();
       },
-      child: ObsidianScaffold(
-        appBar: AppBar(title: const Text('रास्ते')),
+      child: WaterScaffold(
+        appBar: AppBar(title: Text(ref.watch(stringsProvider).tabPaths)),
         body: graphAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (e, _) => Center(child: Text('जानकारी लोड नहीं हुई: $e')),
+          error: (e, _) => Center(
+                child: Text(ref.watch(stringsProvider).en
+                    ? 'Could not load: $e'
+                    : 'जानकारी लोड नहीं हुई: $e')),
           data: (graph) {
             final topId = stack.last;
             final node = graph.node(topId);
             if (node == null) {
-              return const Center(child: Text('रास्ता नहीं मिला'));
+              return Center(
+                child: Text(ref.watch(stringsProvider).en
+                    ? 'Path not found'
+                    : 'रास्ता नहीं मिला'));
             }
             return Column(
               children: [
@@ -63,6 +70,7 @@ class _Breadcrumb extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final en = ref.watch(stringsProvider).en;
     if (stack.length <= 1) return const SizedBox.shrink();
     return Container(
       width: double.infinity,
@@ -77,8 +85,8 @@ class _Breadcrumb extends ConsumerWidget {
               ActionChip(
                 label: Text(
                   i == 0
-                      ? 'शुरुआत'
-                      : (graph.node(stack[i])?.nameHi ?? stack[i]),
+                      ? (en ? 'Start' : 'शुरुआत')
+                      : nodeName(graph.node(stack[i]), en, fallback: stack[i]),
                   style: TextStyle(
                     fontWeight:
                         i == stack.length - 1 ? FontWeight.w700 : FontWeight.w400,
@@ -135,10 +143,13 @@ class _ChoiceViewState extends ConsumerState<_ChoiceView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(widget.node.nameHi ?? '',
+                Text(nodeName(widget.node, ref.watch(stringsProvider).en),
                     style: Theme.of(context).textTheme.headlineMedium),
-                if (widget.node.oneLineHi != null)
-                  Text(widget.node.oneLineHi!,
+                if (nodeOneLine(widget.node, ref.watch(stringsProvider).en) !=
+                    null)
+                  Text(
+                      nodeOneLine(widget.node,
+                          ref.watch(stringsProvider).en)!,
                       style: Theme.of(context).textTheme.bodyLarge),
               ],
             ),
@@ -158,16 +169,21 @@ class _ChoiceViewState extends ConsumerState<_ChoiceView> {
       const SizedBox(height: 12),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Text('अगर मन बदले तो?',
+        child: Text(
+            ref.watch(stringsProvider).en
+                ? 'Changed your mind?'
+                : 'अगर मन बदले तो?',
             style: Theme.of(context).textTheme.titleMedium),
       ),
       for (final alt in altDoors)
-        ObsidianCard(
+        WaterCard(
           child: ListTile(
             minTileHeight: 56,
             leading: NodeIconBadge(node: alt, size: 42),
-            title: Text(alt.nameHi ?? alt.nameEn ?? ''),
-            subtitle: alt.oneLineHi != null ? Text(alt.oneLineHi!) : null,
+            title: Text(nodeName(alt, ref.watch(stringsProvider).en)),
+            subtitle: nodeOneLine(alt, ref.watch(stringsProvider).en) != null
+                ? Text(nodeOneLine(alt, ref.watch(stringsProvider).en)!)
+                : null,
             trailing: const Icon(AppIcons.forward),
             onTap: () => ref.read(treeNavProvider.notifier).push(alt.id),
           ),
@@ -189,9 +205,12 @@ class _ChoiceViewState extends ConsumerState<_ChoiceView> {
           Expanded(
             child: SphereView(
               key: ValueKey(widget.node.id),
+              en: ref.watch(stringsProvider).en,
               headline: widget.node.id == 'root'
-                  ? 'अपना रास्ता चुनो'
-                  : (widget.node.nameHi ?? ''),
+                  ? (ref.watch(stringsProvider).en
+                      ? 'Choose your path'
+                      : 'अपना रास्ता चुनो')
+                  : nodeName(widget.node, ref.watch(stringsProvider).en),
               children: kids,
               onTapNode: _openNode,
             ),
@@ -286,7 +305,8 @@ class _NodeCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    return ObsidianCard(
+    final en = ref.watch(stringsProvider).en;
+    return WaterCard(
       margin: const EdgeInsets.all(2),
       onTap: () {
         if (node.type == NodeType.career) {
@@ -303,12 +323,12 @@ class _NodeCard extends ConsumerWidget {
               const SizedBox(height: 4),
               NodeIconBadge(node: node, size: 62),
               const SizedBox(height: 10),
-              Text(node.nameHi ?? node.nameEn ?? '',
+              Text(nodeName(node, en),
                   style: theme.textTheme.titleMedium,
                   textAlign: TextAlign.center,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis),
-              if (node.nameEn != null)
+              if (!en && node.nameEn != null)
                 Text(node.nameEn!,
                     style: theme.textTheme.bodySmall
                         ?.copyWith(color: AppColors.dim),
@@ -317,13 +337,13 @@ class _NodeCard extends ConsumerWidget {
                     overflow: TextOverflow.ellipsis),
               const Spacer(),
               if (node.isBuilding)
-                Text('रास्ता बन रहा है',
+                Text(en ? 'Path being built' : 'रास्ता बन रहा है',
                     style: TextStyle(
                         color: paletteOf(context).warningText,
                         fontWeight: FontWeight.w700,
                         fontSize: 13))
-              else if (node.duration != null)
-                Text(node.duration!,
+              else if (nodeDuration(node, en) != null)
+                Text(nodeDuration(node, en)!,
                     style: theme.textTheme.bodySmall
                         ?.copyWith(fontWeight: FontWeight.w700)),
             ],
@@ -349,6 +369,7 @@ class _PathView extends ConsumerWidget {
     final isPlanA = plans.planA?.courseId == node.id;
     final isPlanB = plans.planB?.courseId == node.id;
     final altDoors = graph.visibleAltDoorsOf(node.id);
+    final en = ref.watch(stringsProvider).en;
 
     return ListView(
       padding: const EdgeInsets.only(bottom: 32),
@@ -364,10 +385,11 @@ class _PathView extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(node.nameHi ?? '',
+                    Text(nodeName(node, en),
                         style: theme.textTheme.headlineMedium),
-                    if (node.oneLineHi != null)
-                      Text(node.oneLineHi!, style: theme.textTheme.bodyLarge),
+                    if (nodeOneLine(node, en) != null)
+                      Text(nodeOneLine(node, en)!,
+                          style: theme.textTheme.bodyLarge),
                   ],
                 ),
               ),
@@ -375,29 +397,30 @@ class _PathView extends ConsumerWidget {
           ),
         ),
         if (node.isBuilding)
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-            child: BuildingBanner(),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            child: BuildingBanner(en: en),
           ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-          child: NodeBadges(node: node),
+          child: NodeBadges(node: node, en: en),
         ),
-        if (node.descHi != null)
+        if (nodeDesc(node, en) != null)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
-            child: Text(node.descHi!, style: theme.textTheme.bodyLarge),
+            child: Text(nodeDesc(node, en)!, style: theme.textTheme.bodyLarge),
           ),
-        if (node.hostelNoteHi != null)
+        if (nodeHostelNote(node, en) != null)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 2, 16, 6),
-            child: Text('रहना: ${node.hostelNoteHi!}',
+            child: Text('${en ? 'Stay' : 'रहना'}: ${nodeHostelNote(node, en)!}',
                 style: theme.textTheme.bodyMedium),
           ),
         const Divider(height: 24),
         for (var i = 0; i < steps.length; i++)
           _StepTile(index: i + 1, step: steps[i]),
-        if (career != null) _CareerTile(career: career, courseId: node.id),
+        if (career != null)
+          _CareerTile(career: career, courseId: node.id, en: en),
         const SizedBox(height: 12),
         if (career != null)
           Padding(
@@ -406,32 +429,34 @@ class _PathView extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (isPlanA)
-                  const Chip(
-                      avatar: Icon(AppIcons.check, size: 18),
-                      label: Text('यह तुम्हारा Plan A है'))
+                  Chip(
+                      avatar: const Icon(AppIcons.check, size: 18),
+                      label:
+                          Text(en ? 'This is your Plan A' : 'यह तुम्हारा Plan A है'))
                 else
                   GradientButton(
-                    label: 'इसे Plan A बनाओ',
+                    label: en ? 'Make this Plan A' : 'इसे Plan A बनाओ',
                     onPressed: () => ref
                         .read(plansProvider.notifier)
                         .savePlan('A', career.id, node.id),
                   ),
                 const SizedBox(height: 8),
                 if (isPlanB)
-                  const Chip(
-                      avatar: Icon(AppIcons.check, size: 18),
-                      label: Text('यह तुम्हारा Plan B है'))
+                  Chip(
+                      avatar: const Icon(AppIcons.check, size: 18),
+                      label:
+                          Text(en ? 'This is your Plan B' : 'यह तुम्हारा Plan B है'))
                 else
                   OutlinedButton(
                     onPressed: () => ref
                         .read(plansProvider.notifier)
                         .savePlan('B', career.id, node.id),
-                    child: const Text('Plan B में रखो'),
+                    child: Text(en ? 'Keep as Plan B' : 'Plan B में रखो'),
                   ),
                 const SizedBox(height: 8),
                 OutlinedButton.icon(
                   icon: const Icon(AppIcons.family),
-                  label: const Text('घर वालों को समझाओ'),
+                  label: Text(en ? 'Explain to family' : 'घर वालों को समझाओ'),
                   onPressed: () => context
                       .push('/samjhao/${career.id}?from=${node.id}'),
                 ),
@@ -442,23 +467,27 @@ class _PathView extends ConsumerWidget {
           const SizedBox(height: 16),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Text('अगर मन बदले तो?',
+            child: Text(
+            ref.watch(stringsProvider).en
+                ? 'Changed your mind?'
+                : 'अगर मन बदले तो?',
                 style: theme.textTheme.titleMedium),
           ),
           for (final alt in altDoors)
-            ObsidianCard(
+            WaterCard(
               child: ListTile(
                 minTileHeight: 56,
                 leading: NodeIconBadge(node: alt, size: 42),
-                title: Text(alt.nameHi ?? ''),
-                subtitle: alt.oneLineHi != null ? Text(alt.oneLineHi!) : null,
+                title: Text(nodeName(alt, en)),
+                subtitle:
+                    nodeOneLine(alt, en) != null ? Text(nodeOneLine(alt, en)!) : null,
                 onTap: () =>
                     ref.read(treeNavProvider.notifier).push(alt.id),
               ),
             ),
         ],
         const SizedBox(height: 8),
-        SourceFooter(node: node),
+        SourceFooter(node: node, en: en),
       ],
     );
   }
@@ -472,8 +501,9 @@ class _StepTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    final en = ref.watch(stringsProvider).en;
     final done = ref.watch(plansProvider).doneSteps.contains(step.id);
-    return ObsidianCard(
+    return WaterCard(
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Row(
@@ -495,17 +525,19 @@ class _StepTile extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(step.nameHi ?? step.nameEn ?? '',
+                  Text(nodeName(step, en),
                       style: theme.textTheme.titleMedium),
-                  if (step.oneLineHi != null) Text(step.oneLineHi!),
-                  if (step.eligibilityNoteHi != null)
-                    Text('योग्यता: ${step.eligibilityNoteHi}',
+                  if (nodeOneLine(step, en) != null)
+                    Text(nodeOneLine(step, en)!),
+                  if (nodeEligibility(step, en) != null)
+                    Text('${en ? 'Eligibility' : 'योग्यता'}: ${nodeEligibility(step, en)}',
                         style: theme.textTheme.bodySmall),
-                  if (step.duration != null)
-                    Text('समय: ${step.duration}',
+                  if (nodeDuration(step, en) != null)
+                    Text('${en ? 'Time' : 'समय'}: ${nodeDuration(step, en)}',
                         style: theme.textTheme.bodySmall),
-                  if (step.examNoteHi != null)
-                    Text(step.examNoteHi!, style: theme.textTheme.bodySmall),
+                  if (nodeExamNote(step, en) != null)
+                    Text(nodeExamNote(step, en)!,
+                        style: theme.textTheme.bodySmall),
                   Align(
                     alignment: Alignment.centerLeft,
                     child: TextButton(
@@ -513,7 +545,9 @@ class _StepTile extends ConsumerWidget {
                           minimumSize: const Size(48, 48)),
                       onPressed: () =>
                           ref.read(plansProvider.notifier).toggleStep(step.id),
-                      child: Text(done ? 'हो गया ✓ (बदलो)' : 'हो गया — टिक करो'),
+                      child: Text(done
+                          ? (en ? 'Done ✓ (tap to undo)' : 'हो गया ✓ (बदलो)')
+                          : (en ? 'Mark done' : 'हो गया — टिक करो')),
                     ),
                   ),
                 ],
@@ -529,19 +563,22 @@ class _StepTile extends ConsumerWidget {
 class _CareerTile extends StatelessWidget {
   final RoadmapNode career;
   final String courseId;
-  const _CareerTile({required this.career, required this.courseId});
+  final bool en;
+  const _CareerTile(
+      {required this.career, required this.courseId, this.en = false});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return ObsidianCard(
+    return WaterCard(
       color: paletteOf(context).heroTint,
       child: ListTile(
         minTileHeight: 72,
         leading: NodeIconBadge(node: career, size: 48),
-        title: Text(career.nameHi ?? '',
+        title: Text(nodeName(career, en),
             style: theme.textTheme.titleMedium),
-        subtitle: Text(career.oneLineHi ?? 'पहली नौकरी / काम'),
+        subtitle: Text(nodeOneLine(career, en) ??
+            (en ? 'First job / work' : 'पहली नौकरी / काम')),
         trailing: const Icon(AppIcons.forward),
         onTap: () => context.push('/career/${career.id}?from=$courseId'),
       ),
@@ -558,6 +595,7 @@ class _DetailView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    final en = ref.watch(stringsProvider).en;
     return ListView(
       padding: const EdgeInsets.only(bottom: 24),
       children: [
@@ -572,9 +610,9 @@ class _DetailView extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(node.nameHi ?? node.nameEn ?? '',
+                    Text(nodeName(node, en),
                         style: theme.textTheme.headlineMedium),
-                    if (node.nameEn != null)
+                    if (!en && node.nameEn != null)
                       Text(node.nameEn!, style: theme.textTheme.bodyMedium),
                   ],
                 ),
@@ -583,32 +621,32 @@ class _DetailView extends ConsumerWidget {
           ),
         ),
         if (node.isBuilding)
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-            child: BuildingBanner(),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            child: BuildingBanner(en: en),
           ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-          child: NodeBadges(node: node),
+          child: NodeBadges(node: node, en: en),
         ),
-        if (node.descHi != null)
+        if (nodeDesc(node, en) != null)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-            child: Text(node.descHi!, style: theme.textTheme.bodyLarge),
+            child: Text(nodeDesc(node, en)!, style: theme.textTheme.bodyLarge),
           ),
-        if (node.eligibilityNoteHi != null)
+        if (nodeEligibility(node, en) != null)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-            child: Text('योग्यता: ${node.eligibilityNoteHi}',
+            child: Text('${en ? 'Eligibility' : 'योग्यता'}: ${nodeEligibility(node, en)}',
                 style: theme.textTheme.bodyLarge),
           ),
-        if (node.hostelNoteHi != null)
+        if (nodeHostelNote(node, en) != null)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-            child: Text('रहना: ${node.hostelNoteHi!}',
+            child: Text('${en ? 'Stay' : 'रहना'}: ${nodeHostelNote(node, en)!}',
                 style: theme.textTheme.bodyLarge),
           ),
-        SourceFooter(node: node),
+        SourceFooter(node: node, en: en),
       ],
     );
   }

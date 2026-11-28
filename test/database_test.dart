@@ -18,12 +18,16 @@ void main() {
 
   tearDown(() async => db.close());
 
-  test('seed import: DB se 55 nodes wapas milte hain', () async {
+  test('seed import: DB se 213 nodes wapas milte hain', () async {
     await db.importSeedIfNewer(seed);
     final nodes = await db.loadAllNodes();
-    expect(nodes.length, 55);
+    expect(nodes.length, 213);
     final ca = nodes.firstWhere((n) => n.id == 'path.ca');
     expect(ca.children, contains('career.ca'));
+    // English varnan DB round-trip me bhi bacha rahe (payload JSON)
+    final btech = nodes.firstWhere((n) => n.id == 'path.btech');
+    expect(btech.oneLineEn != null, isTrue);
+    expect(btech.eligibilityNoteEn != null, isTrue);
     expect(ca.duration, 'lagbhag 4.5-5 saal (12th ke baad)');
   });
 
@@ -31,7 +35,7 @@ void main() {
       () async {
     await db.importSeedIfNewer(seed);
     await db.importSeedIfNewer(seed);
-    expect((await db.loadAllNodes()).length, 55);
+    expect((await db.loadAllNodes()).length, 213);
   });
 
   test('do profiles ki progress bilkul alag rehti hai', () async {

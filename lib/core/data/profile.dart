@@ -29,21 +29,30 @@ class ChildProfile {
 class StageOption {
   final String id;
   final String labelHi;
-  const StageOption(this.id, this.labelHi);
+  final String labelEn;
+  const StageOption(this.id, this.labelHi, this.labelEn);
+  String label(bool en) => en ? labelEn : labelHi;
 }
 
 const stageOptions = <StageOption>[
-  StageOption('stage.9_10', '9th–10th में हूँ'),
-  StageOption('stage.10pass', '10th pass'),
-  StageOption('stage.11_12', '11–12 में हूँ'),
-  StageOption('stage.12pass', '12th pass'),
-  StageOption('stage.grad', 'Graduate'),
-  StageOption('stage.left', 'पढ़ाई छोड़ी / काम कर रहा हूँ'),
+  StageOption('stage.9_10', '9th–10th में हूँ', 'In Class 9–10'),
+  StageOption('stage.10pass', '10th pass', 'Class 10 passed'),
+  StageOption('stage.11_12', '11–12 में हूँ', 'In Class 11–12'),
+  StageOption('stage.12pass', '12th pass', 'Class 12 passed'),
+  StageOption('stage.grad', 'Graduate', 'Graduate'),
+  StageOption('stage.left', 'पढ़ाई छोड़ी / काम कर रहा हूँ', 'Left studies / working'),
 ];
 
 String? stageLabel(String? id) {
   for (final s in stageOptions) {
     if (s.id == id) return s.labelHi;
+  }
+  return null;
+}
+
+String? stageLabelFor(String? id, bool en) {
+  for (final s in stageOptions) {
+    if (s.id == id) return s.label(en);
   }
   return null;
 }
@@ -62,15 +71,17 @@ const profileColors = <int>[
 class DocDef {
   final String id;
   final String labelHi;
-  const DocDef(this.id, this.labelHi);
+  final String labelEn;
+  const DocDef(this.id, this.labelHi, this.labelEn);
+  String label(bool en) => en ? labelEn : labelHi;
 }
 
 const docDefs = <DocDef>[
-  DocDef('doc.aadhaar', 'आधार कार्ड'),
-  DocDef('doc.marksheet', 'Marksheet (पिछली class)'),
-  DocDef('doc.caste', 'जाति प्रमाण पत्र'),
-  DocDef('doc.income', 'आय प्रमाण पत्र'),
-  DocDef('doc.residence', 'निवास प्रमाण पत्र'),
-  DocDef('doc.bank', 'Bank खाता / पासबुक'),
-  DocDef('doc.photo', 'Passport size photo'),
+  DocDef('doc.aadhaar', 'आधार कार्ड', 'Aadhaar Card'),
+  DocDef('doc.marksheet', 'Marksheet (पिछली class)', 'Marksheet (last class)'),
+  DocDef('doc.caste', 'जाति प्रमाण पत्र', 'Caste Certificate'),
+  DocDef('doc.income', 'आय प्रमाण पत्र', 'Income Certificate'),
+  DocDef('doc.residence', 'निवास प्रमाण पत्र', 'Residence Certificate'),
+  DocDef('doc.bank', 'Bank खाता / पासबुक', 'Bank account / passbook'),
+  DocDef('doc.photo', 'Passport size photo', 'Passport size photo'),
 ];

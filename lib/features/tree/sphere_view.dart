@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../../core/data/node.dart';
+import '../../core/data/node_text.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/node_icons.dart';
 
@@ -51,12 +52,14 @@ class SphereView extends StatefulWidget {
   final String headline;
   final List<RoadmapNode> children;
   final ValueChanged<RoadmapNode> onTapNode;
+  final bool en;
 
   const SphereView({
     super.key,
     required this.headline,
     required this.children,
     required this.onTapNode,
+    this.en = false,
   });
 
   @override
@@ -289,6 +292,7 @@ class _SphereViewState extends State<SphereView>
           width: cw,
           height: ch,
           child: _SphereCard(
+            en: widget.en,
             node: node,
             wash: wash,
             onTap: tappable ? () => widget.onTapNode(node) : null,
@@ -305,8 +309,10 @@ class _SphereCard extends StatelessWidget {
   final RoadmapNode node;
   final double wash;
   final VoidCallback? onTap;
+  final bool en;
 
-  const _SphereCard({required this.node, required this.wash, this.onTap});
+  const _SphereCard(
+      {required this.node, required this.wash, this.onTap, this.en = false});
 
   @override
   Widget build(BuildContext context) {
@@ -344,7 +350,7 @@ class _SphereCard extends StatelessWidget {
                   NodeIconBadge(node: node, size: 42),
                   const SizedBox(height: 7),
                   Text(
-                    node.nameHi ?? node.nameEn ?? '',
+                    nodeName(node, en),
                     textAlign: TextAlign.center,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -356,8 +362,8 @@ class _SphereCard extends StatelessWidget {
                     ),
                   ),
                   if (node.isBuilding)
-                    const Text(
-                      'रास्ता बन रहा है',
+                    Text(
+                      en ? 'Path being built' : 'रास्ता बन रहा है',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 10,

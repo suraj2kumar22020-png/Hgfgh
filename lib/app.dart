@@ -13,17 +13,11 @@ class RaastaApp extends ConsumerWidget {
     // Pehle khulne par bundle data DB me daalo (background me).
     ref.watch(appReadyProvider);
     final router = ref.watch(routerProvider);
-    // Default Dark (Obsidian); user ki save ki hui pasand ho to wahi.
-    final mode = ref.watch(themeModeProvider);
     return MaterialApp.router(
       title: 'Raasta',
       debugShowCheckedModeBanner: false,
+      // Ek hi FINAL theme — Liquid Water Glass (halka aqua/safed).
       theme: buildRaastaTheme(dark: false),
-      darkTheme: buildRaastaTheme(dark: true),
-      themeMode: mode,
-      // Mode badalne par rang aaram se cross-fade hon.
-      themeAnimationDuration: const Duration(milliseconds: 350),
-      themeAnimationCurve: Curves.easeInOut,
       routerConfig: router,
     );
   }

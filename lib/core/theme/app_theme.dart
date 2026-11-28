@@ -1,48 +1,55 @@
 import 'package:flutter/material.dart';
 
-/// Raasta Design System — Obsidian roop (user ke bheje "Obsidian Home"
-/// reference se): gehra charcoal-kaala background, ubhre hue soft
-/// (neumorphic) cards, baingani (violet) glow accent, bade gol kinare.
-/// Do roop hain — Dark (default Obsidian) aur Light (usi design ka ujla
-/// roop); user Home header ke toggle se badalta hai, pasand save rehti hai.
+/// Raasta Design System — **Liquid Water Glass** (FINAL style lock,
+/// user ka order 2026-11-28): user ki bheji hui liquid-water search bar
+/// wali tasveer se — halka aqua-neela/safed theme, paani ki boondon aur
+/// behti lahar wala bhaav, glass pill aakar har cheez me (border, button,
+/// card, chip, toggle, search, bottom nav).
+/// Ek hi theme hai — koi dark mode nahi; [buildRaastaTheme] ka `dark`
+/// param sirf purane calls/tests ke liye rakha hai, dono haal me yahi
+/// water theme banta hai.
 /// Font: Noto Sans Devanagari (bundle) + Noto Sans fallback.
 /// Body 17sp, line-height ~1.65. Har button kam se kam 48x48dp.
-/// Icons: ek hi set — Material Icons (AppIcons ke dwara). Controls me emoji nahi.
 abstract final class AppColors {
-  // --- Obsidian palette (dark roop ke pakke rang) ---
-  static const bgTop = Color(0xFF1B1B26); // gradient upar
-  static const bgBottom = Color(0xFF14141C); // gradient neeche
-  static const surface = Color(0xFF24242F); // card surface
-  static const surfaceHigh = Color(0xFF2A2A38); // ubhra hua / muted bubble
-  static const heroTint = Color(0xFF2B2745); // violet-mila hero card
-  static const selectedTint = Color(0xFF322D4E); // chuna hua card
-  static const violet = Color(0xFF9D8CFF); // mukhya accent (dark par)
-  static const violetLight = Color(0xFFBCA9FF); // gradient halka sira
-  static const violetDeep = Color(0xFF7E6BFF); // gradient gehra sira / light par accent
-  static const onViolet = Color(0xFF251B4D); // violet par gehra text
-  static const ink = Color(0xFFF4F3FA); // mukhya text (dark)
-  static const dim = Color(0xFF9B99AD); // halka text (dark)
-  static const cardBorder = Color(0x0DFFFFFF); // rgba(255,255,255,0.05)
-  static const trackOff = Color(0xFF34343F); // toggle/slider band haal (dark)
+  // --- Liquid Water Glass palette (FINAL) ---
+  static const bgTop = Color(0xFFF2FAFE); // gradient upar — sabse halka aqua
+  static const bgBottom = Color(0xFFD8EFFA); // gradient neeche — gehra aqua
+  static const surface = Color(0xFFFFFFFF); // glass card
+  static const surfaceHigh = Color(0xFFE9F6FC); // ubhra hua / muted bubble
+  static const heroTint = Color(0xFFD6F0FD); // aqua-mila hero card
+  static const selectedTint = Color(0xFFC7E9FB); // chuna hua card
+  static const aqua = Color(0xFF0284C7); // mukhya accent
+  static const aquaLight = Color(0xFF38BDF8); // gradient halka sira
+  static const aquaDeep = Color(0xFF0369A1); // gradient gehra sira
+  static const onAqua = Color(0xFFFFFFFF); // aqua gradient par safed text
+  static const ink = Color(0xFF0B3B54); // mukhya text — gehra samundari neela
+  static const dim = Color(0xFF5E7E90); // halka text
+  static const cardBorder = Color(0xFFBEE3F4); // halki aqua kinari
+  static const trackOff = Color(0xFFD3EAF5); // toggle/slider band haal
 
-  // --- Semantic rang (dark background par padhne layak roop) ---
-  static const success = Color(0xFF4ADE80);
-  static const error = Color(0xFFF87171);
-  static const warningText = Color(0xFFFBBF24);
-  static const warningBg = Color(0xFF2E2410);
+  // --- Semantic rang ---
+  static const success = Color(0xFF15803D);
+  static const error = Color(0xFFDC2626);
+  static const warningText = Color(0xFF8A5A00);
+  static const warningBg = Color(0xFFFFF4D6);
 
-  // --- Purane pehchan rang — data ke roop me bane rahe ---
+  // --- Purane pehchan rang — data/test ke roop me bane rahe ---
   // (profile avatar ke rang profile.dart me hain; node pehchan ke kuch rang
   //  node_icons.dart me inhi ko istemal karte hain — field ki pehchan wahi hai.)
   static const teal = Color(0xFF0F766E);
   static const tealDark = Color(0xFF5EC9B8);
   static const haldi = Color(0xFFB45309);
+  // Purana violet — sirf kuch purane widgets ke compile ke liye bacha hai;
+  // naye UI me aqua hi chalega.
+  static const violet = Color(0xFF9D8CFF);
+  static const violetLight = Color(0xFFBCA9FF);
+  static const violetDeep = Color(0xFF7E6BFF);
+  static const onViolet = Color(0xFF251B4D);
 }
 
-/// Ek mode ke saare surface/text rang — Dark Obsidian aur usi ka Light roop.
-/// Widgets rang yahin se lein (paletteOf), taaki toggle par poora app
-/// ek saath badle.
-class ObsidianPalette {
+/// App ke saare surface/text rang — ek hi Water roop hai.
+/// Widgets rang yahin se lein (paletteOf).
+class WaterPalette {
   final Color bgTop;
   final Color bgBottom;
   final Color surface;
@@ -60,7 +67,7 @@ class ObsidianPalette {
   final Color warningText;
   final Color success;
 
-  const ObsidianPalette({
+  const WaterPalette({
     required this.bgTop,
     required this.bgBottom,
     required this.surface,
@@ -79,7 +86,9 @@ class ObsidianPalette {
     required this.success,
   });
 
-  static const dark = ObsidianPalette(
+  /// Liquid Water Glass — halka aqua/safed, glass kinarein,
+  /// aqua-neeli naram parchhaaiyaan.
+  static const water = WaterPalette(
     bgTop: AppColors.bgTop,
     bgBottom: AppColors.bgBottom,
     surface: AppColors.surface,
@@ -89,43 +98,19 @@ class ObsidianPalette {
     ink: AppColors.ink,
     dim: AppColors.dim,
     border: AppColors.cardBorder,
-    shadowLight: Color(0x0DFFFFFF),
-    shadowDark: Color(0x80000000),
+    shadowLight: Color(0xE6FFFFFF),
+    shadowDark: Color(0x2E4E9BC4),
     trackOff: AppColors.trackOff,
-    inputFill: Color(0xFF1E1E28),
+    inputFill: Color(0xFFF0F9FD),
     warningBg: AppColors.warningBg,
     warningText: AppColors.warningText,
     success: AppColors.success,
   );
-
-  /// Light roop — safed/halka background, safed soft cards,
-  /// accent wahi violet (gehra #7E6BFF taaki safed par saaf dikhe),
-  /// gehra text.
-  static const light = ObsidianPalette(
-    bgTop: Color(0xFFF8F8FB),
-    bgBottom: Color(0xFFEFF0F5),
-    surface: Colors.white,
-    surfaceHigh: Color(0xFFF1F1F6),
-    heroTint: Color(0xFFECE9FF),
-    selectedTint: Color(0xFFE3DEFF),
-    ink: Color(0xFF1D1B2E),
-    dim: Color(0xFF6E6C82),
-    border: Color(0x14000000),
-    shadowLight: Color(0xE6FFFFFF),
-    shadowDark: Color(0x4DA3B1C6),
-    trackOff: Color(0xFFDCDCE6),
-    inputFill: Color(0xFFF1F1F6),
-    warningBg: Color(0xFFFEF3C7),
-    warningText: Color(0xFF92400E),
-    success: Color(0xFF15803D),
-  );
 }
 
-ObsidianPalette paletteFor(Brightness b) =>
-    b == Brightness.dark ? ObsidianPalette.dark : ObsidianPalette.light;
+WaterPalette paletteFor(Brightness b) => WaterPalette.water;
 
-ObsidianPalette paletteOf(BuildContext context) =>
-    paletteFor(Theme.of(context).brightness);
+WaterPalette paletteOf(BuildContext context) => WaterPalette.water;
 
 /// Ek hi icon set ka niyam code me: saare icon sirf yahin se aayenge.
 abstract final class AppIcons {
@@ -156,6 +141,11 @@ abstract final class AppIcons {
   static const add = Icons.add_rounded;
   static const check = Icons.check_rounded;
   static const family = Icons.groups_rounded;
+  static const search = Icons.search_rounded;
+  static const language = Icons.language_rounded;
+  static const goal = Icons.emoji_events_rounded;
+  static const drop = Icons.water_drop_rounded;
+  static const close = Icons.close_rounded;
 
   // Har field/raaste ki apni pehchan (logo) — node_icons.dart inhe node id se
   // chunata hai. Set wahi ek hai: Material Icons.
@@ -184,42 +174,34 @@ abstract final class AppIcons {
   static const badge = Icons.badge_rounded;
   static const premium = Icons.workspace_premium_rounded;
   static const factCheck = Icons.fact_check_rounded;
+  static const agri = Icons.agriculture_rounded;
+  static const flight = Icons.flight_rounded;
+  static const news = Icons.newspaper_rounded;
+  static const mind = Icons.psychology_rounded;
+  static const meds = Icons.medication_rounded;
 }
 
-/// Theme banata hai — [dark] true = Obsidian dark (default),
-/// false = usi design ka Light roop.
+/// Theme banata hai — hamesha Liquid Water Glass (halka).
+/// [dark] param purane calls ki suvidha ke liye hai; style lock ke baad
+/// dono haal me yahi ek theme banta hai.
 ThemeData buildRaastaTheme({required bool dark}) {
-  final p = dark ? ObsidianPalette.dark : ObsidianPalette.light;
-  final accent = dark ? AppColors.violet : AppColors.violetDeep;
-  final onAccent = dark ? AppColors.onViolet : Colors.white;
+  const p = WaterPalette.water;
+  const accent = AppColors.aqua;
+  const onAccent = AppColors.onAqua;
 
-  final scheme = dark
-      ? const ColorScheme.dark(
-          primary: AppColors.violet,
-          onPrimary: AppColors.onViolet,
-          primaryContainer: AppColors.selectedTint,
-          onPrimaryContainer: AppColors.ink,
-          secondary: AppColors.violetLight,
-          onSecondary: AppColors.onViolet,
-          error: AppColors.error,
-          onError: Color(0xFF2A0E0E),
-          surface: AppColors.surface,
-          onSurface: AppColors.ink,
-          onSurfaceVariant: AppColors.dim,
-        )
-      : ColorScheme.light(
-          primary: AppColors.violetDeep,
-          onPrimary: Colors.white,
-          primaryContainer: ObsidianPalette.light.selectedTint,
-          onPrimaryContainer: ObsidianPalette.light.ink,
-          secondary: AppColors.violetDeep,
-          onSecondary: Colors.white,
-          error: const Color(0xFFB91C1C),
-          onError: Colors.white,
-          surface: Colors.white,
-          onSurface: ObsidianPalette.light.ink,
-          onSurfaceVariant: ObsidianPalette.light.dim,
-        );
+  final scheme = ColorScheme.light(
+    primary: AppColors.aqua,
+    onPrimary: Colors.white,
+    primaryContainer: p.selectedTint,
+    onPrimaryContainer: p.ink,
+    secondary: AppColors.aquaDeep,
+    onSecondary: Colors.white,
+    error: AppColors.error,
+    onError: Colors.white,
+    surface: Colors.white,
+    onSurface: p.ink,
+    onSurfaceVariant: p.dim,
+  );
 
   const fontFamily = 'NotoSansDevanagari';
   const fallback = ['NotoSans'];
@@ -254,11 +236,18 @@ ThemeData buildRaastaTheme({required bool dark}) {
 
   return ThemeData(
     useMaterial3: true,
-    brightness: dark ? Brightness.dark : Brightness.light,
+    brightness: Brightness.light,
     colorScheme: scheme,
     textTheme: base,
     fontFamily: fontFamily,
     scaffoldBackgroundColor: p.bgBottom,
+    appBarTheme: AppBarTheme(
+      backgroundColor: Colors.transparent,
+      foregroundColor: p.ink,
+      elevation: 0,
+      centerTitle: false,
+      titleTextStyle: base.titleLarge,
+    ),
     cardTheme: CardTheme(
       elevation: 0,
       color: p.surface,
@@ -280,17 +269,14 @@ ThemeData buildRaastaTheme({required bool dark}) {
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         minimumSize: const Size(48, 52),
-        foregroundColor: dark ? AppColors.violetLight : AppColors.violetDeep,
-        textStyle: base.labelLarge?.copyWith(
-            color: dark ? AppColors.violetLight : AppColors.violetDeep),
+        foregroundColor: AppColors.aquaDeep,
+        textStyle: base.labelLarge?.copyWith(color: AppColors.aquaDeep),
         side: BorderSide(color: accent.withOpacity(0.55)),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(
-          foregroundColor:
-              dark ? AppColors.violetLight : AppColors.violetDeep),
+      style: TextButton.styleFrom(foregroundColor: AppColors.aquaDeep),
     ),
     chipTheme: ChipThemeData(
       backgroundColor: p.surfaceHigh,
@@ -302,69 +288,46 @@ ThemeData buildRaastaTheme({required bool dark}) {
     ),
     switchTheme: SwitchThemeData(
       thumbColor: WidgetStateProperty.resolveWith((states) =>
-          states.contains(WidgetState.selected)
-              ? (dark ? const Color(0xFFE9E4FF) : Colors.white)
-              : p.dim),
+          states.contains(WidgetState.selected) ? Colors.white : p.dim),
       trackColor: WidgetStateProperty.resolveWith((states) =>
           states.contains(WidgetState.selected)
-              ? AppColors.violetDeep
+              ? AppColors.aqua
               : p.trackOff),
       trackOutlineColor:
           const WidgetStatePropertyAll(Colors.transparent),
     ),
     sliderTheme: SliderThemeData(
-      activeTrackColor: AppColors.violetDeep,
+      activeTrackColor: AppColors.aqua,
       inactiveTrackColor: p.trackOff,
-      thumbColor: dark ? AppColors.violetLight : AppColors.violetDeep,
-      overlayColor: const Color(0x299D8CFF),
+      thumbColor: AppColors.aquaDeep,
+      overlayColor: const Color(0x2938BDF8),
     ),
     checkboxTheme: CheckboxThemeData(
       fillColor: WidgetStateProperty.resolveWith((states) =>
-          states.contains(WidgetState.selected) ? accent : Colors.transparent),
-      checkColor: WidgetStatePropertyAll(onAccent),
-      side: BorderSide(color: p.dim, width: 1.6),
+          states.contains(WidgetState.selected)
+              ? AppColors.aqua
+              : Colors.transparent),
+      checkColor: const WidgetStatePropertyAll(Colors.white),
+      side: BorderSide(color: AppColors.aquaDeep.withOpacity(0.6), width: 2),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
     ),
-    radioTheme: RadioThemeData(
-      fillColor: WidgetStateProperty.resolveWith((states) =>
-          states.contains(WidgetState.selected) ? accent : p.dim),
+    progressIndicatorTheme: const ProgressIndicatorThemeData(
+      color: AppColors.aqua,
     ),
-    progressIndicatorTheme: ProgressIndicatorThemeData(
-      color: accent,
-      linearTrackColor: p.trackOff,
-      circularTrackColor: p.trackOff,
-    ),
-    navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: Colors.transparent,
-      indicatorColor: Colors.transparent,
-      labelTextStyle: WidgetStatePropertyAll(base.bodySmall),
-    ),
-    appBarTheme: AppBarTheme(
-      backgroundColor: p.bgTop,
-      foregroundColor: p.ink,
-      elevation: 0,
-      titleTextStyle: base.titleLarge?.copyWith(color: p.ink),
-    ),
-    tabBarTheme: TabBarTheme(
-      labelColor: accent,
-      unselectedLabelColor: p.dim,
-      indicatorColor: accent,
-    ),
-    dividerTheme: DividerThemeData(
-        color: dark ? const Color(0x14FFFFFF) : const Color(0x14000000)),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: p.inputFill,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(999),
         borderSide: BorderSide(color: p.border),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(999),
         borderSide: BorderSide(color: p.border),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: accent, width: 1.4),
+        borderRadius: BorderRadius.circular(999),
+        borderSide: const BorderSide(color: AppColors.aqua, width: 2),
       ),
     ),
   );

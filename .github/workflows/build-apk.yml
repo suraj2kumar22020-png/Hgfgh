@@ -48,8 +48,8 @@ jobs:
             ln -sf /usr/lib/x86_64-linux-gnu/libsqlite3.so.0 /tmp/sqlitelib/libsqlite3.so
             LD_LIBRARY_PATH=/tmp/sqlitelib flutter test
             echo "TEST_EXIT=$?"
-            echo "== flutter build apk --debug --split-per-abi =="
-            flutter build apk --debug --split-per-abi
+            echo "== flutter build apk --release --split-per-abi =="
+            flutter build apk --release --split-per-abi
             echo "BUILD_EXIT=$?"
             echo "== outputs =="
             ls -la build/app/outputs/flutter-apk/ || true
@@ -62,7 +62,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set +e
-          APK=build/app/outputs/flutter-apk/app-arm64-v8a-debug.apk
+          APK=build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
           mkdir -p /tmp/apkpub && cd /tmp/apkpub
           git init -q
           git config user.email "ci@raasta.local"
@@ -82,6 +82,6 @@ jobs:
           if [ -f "$GITHUB_WORKSPACE/$APK" ]; then
             cd "$GITHUB_WORKSPACE"
             gh release delete apk-latest --yes --cleanup-tag || true
-            gh release create apk-latest "$APK" --title "Raasta debug APK (latest CI build)" --notes "CI build from main branch"
+            gh release create apk-latest "$APK" --title "Raasta release APK (latest CI build)" --notes "CI build from main branch"
           fi
           true

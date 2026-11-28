@@ -2,200 +2,412 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/data/profile.dart';
+import '../../core/data/catalog.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/node_icons.dart';
-import '../../core/widgets/obsidian_card.dart';
-import '../../core/widgets/theme_toggle.dart';
+import '../../core/widgets/water_card.dart';
 
-/// Ghar (v4 screen 5): namaskar + Mera Raasta card + deadline card +
-/// Hafte ka Field + 5 jad-darwaze. Pehle screen par ek hi bada kaam.
-class HomeScreen extends ConsumerWidget {
+/// Home — Liquid Water Glass:
+/// namaskar, mera goal (chuna ho to), liquid glass search pill,
+/// categories aur 250 field cards. Search me field likhte hi
+/// us field ke naam wala card/button aata hai — ek click par
+/// poora roadmap khulta hai (user ka pakka order).
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    final profiles = ref.watch(profilesProvider);
-    final graphAsync = ref.watch(graphProvider);
-    final seedAsync = ref.watch(seedDataProvider);
-    final active = profiles.active;
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
 
-    if (!profiles.loaded || active == null) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  final _searchCtrl = TextEditingController();
+  String _query = '';
+  String? _categoryEn;
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
+
+  void _openField(CatalogField f) {
+    final s = ref.read(stringsProvider);
+    if (f.ready) {
+      context.push('/roadmap/${f.id}');
+    } else {
+      showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(f.name(s.en)),
+          content: Text(s.roadmapBuildingMsg),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: Text(s.en ? 'OK' : 'ठीक है'),
+            ),
+          ],
+        ),
+      );
     }
+  }
 
-    final plans = ref.watch(plansProvider);
-    final doors = graphAsync.value?.rootDoors ?? const [];
-    final graph = graphAsync.value;
-    final planACourse =
-        plans.planA != null && graph != null ? graph.node(plans.planA!.courseId) : null;
-    final planACareer =
-        plans.planA != null && graph != null ? graph.node(plans.planA!.careerId) : null;
-    final kadam = graph != null ? aajKaKadam(graph, plans) : null;
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final p = paletteOf(context);
+    final s = ref.watch(stringsProvider);
+    final en = s.en;
+    final profile = ref.watch(profilesProvider).active;
+    final catalogAsync = ref.watch(catalogProvider);
+    final goalId = ref.watch(goalProvider);
 
-    // Deadline card: bundle ke exam_calendar se (V1 = card, calendar V2).
-    final calendar = seedAsync.value?.examCalendar ?? const [];
-    final nextExam = calendar.isEmpty ? null : calendar.first as Map;
-
-    // Hafte ka Field (52 kahaniyan — content pipeline se bharega).
-    final fields = seedAsync.value?.fieldOfWeek ?? const [];
-
-    return ObsidianScaffold(
-      appBar: AppBar(
-        title: const Text('रास्ता'),
-        actions: [
-          const ThemeToggle(),
-          const SizedBox(width: 4),
-          Padding(
-            padding: const EdgeInsets.only(right: 12),
-            child: GestureDetector(
-              onTap: () => context.push('/profile'),
-              child: CircleAvatar(
-                backgroundColor: Color(active.colorValue),
-                child: Text(
-                  active.name.isNotEmpty ? active.name[0] : '?',
-                  style: const TextStyle(
-                      color: Colors.white, fontWeight: FontWeight.w700),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.only(top: 8, bottom: 24),
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-            child: Text.rich(
-              TextSpan(
-                style: theme.textTheme.headlineMedium,
-                children: [
-                  const TextSpan(text: 'नमस्ते, '),
-                  TextSpan(
-                    text: active.name,
-                    style: TextStyle(color: theme.colorScheme.primary),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          if (stageLabel(active.stageId) != null)
+    return WaterScaffold(
+      body: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // --- Header: namaskar ---
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-              child: Text('तुम अभी: ${stageLabel(active.stageId)}',
-                  style: theme.textTheme.bodyMedium),
-            ),
-
-          // ---- Mera Raasta card ----
-          ObsidianCard(
-            color: paletteOf(context).heroTint,
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 4),
+              child: Row(
                 children: [
-                  Row(
-                    children: [
-                      const Icon(AppIcons.myPath),
-                      const SizedBox(width: 8),
-                      Text('मेरा रास्ता', style: theme.textTheme.titleMedium),
-                    ],
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          profile != null
+                              ? s.hello(profile.name)
+                              : s.appName,
+                          style: theme.textTheme.headlineMedium,
+                        ),
+                        Text(
+                          s.tagline,
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: 8),
-                  if (planACareer != null) ...[
-                    Text(planACareer.nameHi ?? '',
-                        style: theme.textTheme.titleLarge),
-                    if (planACourse != null)
-                      Text('रास्ता: ${planACourse.nameHi ?? ''}'),
-                    if (kadam != null) ...[
-                      const SizedBox(height: 8),
-                      Text('आज का कदम: $kadam',
-                          style: theme.textTheme.bodyLarge
-                              ?.copyWith(fontWeight: FontWeight.w700)),
-                    ],
-                    const SizedBox(height: 8),
-                    GradientButton(
-                      label: 'मेरा रास्ता देखो',
-                      onPressed: () =>
-                          StatefulNavigationShell.of(context).goBranch(2),
+                  if (profile != null)
+                    CircleAvatar(
+                      radius: 24,
+                      backgroundColor: Color(profile.colorValue),
+                      child: Text(
+                        profile.name.isNotEmpty ? profile.name[0] : '?',
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 20),
+                      ),
                     ),
-                  ] else ...[
-                    const Text('अभी कोई रास्ता नहीं चुना।'),
-                    const SizedBox(height: 8),
-                    GradientButton(
-                      label: 'रास्ता चुनो',
-                      onPressed: () =>
-                          StatefulNavigationShell.of(context).goBranch(1),
-                    ),
-                  ],
                 ],
               ),
             ),
-          ),
-
-          // ---- Deadline card (bundle data se; khaali ho to nahi dikhega) ----
-          if (nextExam != null)
-            ObsidianCard(
-              child: ListTile(
-                minTileHeight: 64,
-                leading: Icon(AppIcons.calendar,
-                    color: paletteOf(context).warningText),
-                title: Text(
-                    '${nextExam['exam_id'] ?? 'Exam'} — आख़िरी तारीख़ पास है'),
-                subtitle: const Text('पूरी जानकारी रास्ते के पेज पर देखो'),
+            // --- Mera Goal card ---
+            catalogAsync.when(
+              data: (catalog) {
+                final goal =
+                    goalId == null ? null : catalog.byId(goalId);
+                if (goal == null) return const SizedBox.shrink();
+                return WaterCard(
+                  margin: const EdgeInsets.fromLTRB(16, 8, 16, 2),
+                  color: p.heroTint,
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Row(
+                      children: [
+                        const Icon(AppIcons.goal,
+                            color: AppColors.aquaDeep, size: 30),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(s.myGoal,
+                                  style: theme.textTheme.bodySmall
+                                      ?.copyWith(
+                                          color: AppColors.aquaDeep,
+                                          fontWeight: FontWeight.w700)),
+                              Text(goal.name(en),
+                                  style: theme.textTheme.titleMedium),
+                            ],
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () => _openField(goal),
+                          child: Text(s.viewRoadmap),
+                        ),
+                        IconButton(
+                          icon: const Icon(AppIcons.close, size: 20),
+                          tooltip: s.removeGoal,
+                          onPressed: () =>
+                              ref.read(goalProvider.notifier).clearGoal(),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+              loading: () => const SizedBox.shrink(),
+              error: (_, __) => const SizedBox.shrink(),
+            ),
+            // --- Liquid search pill ---
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+              child: LiquidSearchBar(
+                controller: _searchCtrl,
+                hint: s.searchHint,
+                onChanged: (v) => setState(() => _query = v),
               ),
             ),
-
-          // ---- Hafte ka Field ----
-          if (fields.isNotEmpty)
-            ObsidianCard(
-              child: ListTile(
-                minTileHeight: 64,
-                leading: const Icon(AppIcons.career),
-                title: const Text('इस हफ़्ते का Field'),
-                subtitle: Text(
-                    ((fields.first as Map)['title_hi'] ?? '').toString()),
-              ),
-            ),
-
-          const SizedBox(height: 8),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-            child: Text('कहाँ से शुरू करोगे?',
-                style: theme.textTheme.titleMedium),
-          ),
-          for (final door in doors)
-            ObsidianCard(
-              child: ListTile(
-                minTileHeight: 72,
-                leading: NodeIconBadge(node: door, size: 50),
-                title: Text(door.nameHi ?? '',
-                    style: theme.textTheme.titleMedium),
-                subtitle: door.oneLineHi != null ? Text(door.oneLineHi!) : null,
-                trailing: const Icon(AppIcons.forward),
-                onTap: () {
-                  ref.read(treeNavProvider.notifier).openDoor(door.id);
-                  StatefulNavigationShell.of(context).goBranch(1);
+            // --- Body ---
+            Expanded(
+              child: catalogAsync.when(
+                loading: () =>
+                    const Center(child: CircularProgressIndicator()),
+                error: (e, _) => Center(child: Text('$e')),
+                data: (catalog) {
+                  if (_query.trim().isNotEmpty) {
+                    return _SearchResults(
+                      results: catalog.search(_query),
+                      en: en,
+                      readyLabel: s.roadmapReady,
+                      buildingLabel: s.roadmapBuilding,
+                      noResults: s.noResults,
+                      noResultsSub: s.noResultsSub,
+                      onTap: _openField,
+                    );
+                  }
+                  final shown = catalog.byCategory(_categoryEn);
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SizedBox(
+                        height: 52,
+                        child: ListView(
+                          scrollDirection: Axis.horizontal,
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 8),
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(right: 8),
+                              child: ChoiceChip(
+                                label: Text(s.allCategory),
+                                selected: _categoryEn == null,
+                                onSelected: (_) =>
+                                    setState(() => _categoryEn = null),
+                              ),
+                            ),
+                            for (final c in catalog.categories)
+                              Padding(
+                                padding: const EdgeInsets.only(right: 8),
+                                child: ChoiceChip(
+                                  label: Text(c.name(en)),
+                                  selected: _categoryEn == c.en,
+                                  onSelected: (_) =>
+                                      setState(() => _categoryEn = c.en),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                      Expanded(
+                        child: GridView.builder(
+                          padding: const EdgeInsets.fromLTRB(16, 6, 16, 20),
+                          gridDelegate:
+                              const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            crossAxisSpacing: 12,
+                            mainAxisSpacing: 12,
+                            childAspectRatio: 0.98,
+                          ),
+                          itemCount: shown.length,
+                          itemBuilder: (ctx, i) => _FieldCard(
+                            field: shown[i],
+                            en: en,
+                            readyLabel: s.roadmapReady,
+                            buildingLabel: s.roadmapBuilding,
+                            onTap: () => _openField(shown[i]),
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
                 },
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
-          const SizedBox(height: 8),
-          ObsidianCard(
-            child: ListTile(
-              minTileHeight: 64,
-              leading: Icon(AppIcons.shield, color: theme.colorScheme.primary),
-              title: const Text('पैसे माँगे तो रुको — ठगी से बचो'),
-              subtitle: const Text('लाल झंडे और भरोसे की जानकारी'),
-              trailing: const Icon(AppIcons.forward),
-              onTap: () => context.push('/trust'),
+class _FieldCard extends StatelessWidget {
+  final CatalogField field;
+  final bool en;
+  final String readyLabel;
+  final String buildingLabel;
+  final VoidCallback onTap;
+  const _FieldCard({
+    required this.field,
+    required this.en,
+    required this.readyLabel,
+    required this.buildingLabel,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return WaterCard(
+      margin: EdgeInsets.zero,
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(13),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            FieldIconBadge(field: field, size: 46),
+            const SizedBox(height: 9),
+            Text(
+              field.name(en),
+              style: theme.textTheme.titleMedium
+                  ?.copyWith(fontSize: 16, height: 1.3),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
+            const SizedBox(height: 3),
+            Expanded(
+              child: Text(
+                field.oneLine(en) ?? '',
+                style: theme.textTheme.bodySmall,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            _ReadyChip(ready: field.ready, readyLabel: readyLabel, buildingLabel: buildingLabel),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ReadyChip extends StatelessWidget {
+  final bool ready;
+  final String readyLabel;
+  final String buildingLabel;
+  const _ReadyChip(
+      {required this.ready,
+      required this.readyLabel,
+      required this.buildingLabel});
+
+  @override
+  Widget build(BuildContext context) {
+    final color = ready ? AppColors.success : AppColors.aquaDeep;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+      decoration: BoxDecoration(
+        color: color.withOpacity(0.12),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: color.withOpacity(0.4)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(ready ? AppIcons.check : AppIcons.building,
+              size: 13, color: color),
+          const SizedBox(width: 4),
+          Text(
+            ready ? readyLabel : buildingLabel,
+            style: TextStyle(
+                fontSize: 11.5, fontWeight: FontWeight.w700, color: color),
           ),
         ],
       ),
+    );
+  }
+}
+
+class _SearchResults extends StatelessWidget {
+  final List<CatalogField> results;
+  final bool en;
+  final String readyLabel;
+  final String buildingLabel;
+  final String noResults;
+  final String noResultsSub;
+  final void Function(CatalogField) onTap;
+  const _SearchResults({
+    required this.results,
+    required this.en,
+    required this.readyLabel,
+    required this.buildingLabel,
+    required this.noResults,
+    required this.noResultsSub,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    if (results.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(AppIcons.search, size: 44, color: AppColors.aqua),
+              const SizedBox(height: 12),
+              Text(noResults, style: theme.textTheme.titleMedium),
+              const SizedBox(height: 4),
+              Text(noResultsSub,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodySmall),
+            ],
+          ),
+        ),
+      );
+    }
+    // Search par field ke naam wale button — ek click = poora roadmap.
+    return ListView.builder(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
+      itemCount: results.length,
+      itemBuilder: (ctx, i) {
+        final f = results[i];
+        return WaterCard(
+          margin: const EdgeInsets.only(bottom: 10),
+          onTap: () => onTap(f),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            child: Row(
+              children: [
+                FieldIconBadge(field: f, size: 44),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(f.name(en), style: theme.textTheme.titleMedium),
+                      if (f.oneLine(en) != null)
+                        Text(f.oneLine(en)!,
+                            style: theme.textTheme.bodySmall,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis),
+                    ],
+                  ),
+                ),
+                _ReadyChip(
+                    ready: f.ready,
+                    readyLabel: readyLabel,
+                    buildingLabel: buildingLabel),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

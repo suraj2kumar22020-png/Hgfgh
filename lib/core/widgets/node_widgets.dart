@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/node.dart';
+import '../data/node_text.dart';
 import '../theme/app_theme.dart';
 
 IconData iconForType(NodeType t) => switch (t) {
@@ -11,17 +12,18 @@ IconData iconForType(NodeType t) => switch (t) {
       NodeType.career => AppIcons.career,
     };
 
-String costBandLabel(String? band) => switch (band) {
-      'low' => 'ख़र्चा: कम',
-      'medium' => 'ख़र्चा: बीच का',
-      'high' => 'ख़र्चा: ज़्यादा',
+String costBandLabel(String? band, {bool en = false}) => switch (band) {
+      'low' => en ? 'Cost: low' : 'ख़र्चा: कम',
+      'medium' => en ? 'Cost: medium' : 'ख़र्चा: बीच का',
+      'high' => en ? 'Cost: high' : 'ख़र्चा: ज़्यादा',
       _ => '',
     };
 
 /// Node ke chhote chips — samay, pravesh, kam-kharcha, rajya chetaavni.
 class NodeBadges extends StatelessWidget {
   final RoadmapNode node;
-  const NodeBadges({super.key, required this.node});
+  final bool en;
+  const NodeBadges({super.key, required this.node, this.en = false});
 
   @override
   Widget build(BuildContext context) {
@@ -34,15 +36,18 @@ class NodeBadges extends StatelessWidget {
       ));
     }
 
-    if (node.duration != null) add(AppIcons.time, node.duration!);
+    final dur = nodeDuration(node, en);
+    if (dur != null) add(AppIcons.time, dur);
     if (node.entryMode == 'entrance') {
-      add(AppIcons.exam, 'Entrance exam है');
+      add(AppIcons.exam, en ? 'Entrance exam' : 'Entrance exam है');
     } else if (node.entryMode == 'no-entrance') {
-      add(AppIcons.noEntrance, 'Bina entrance');
+      add(AppIcons.noEntrance, en ? 'No entrance' : 'Bina entrance');
     }
-    if (node.lowCost) add(AppIcons.lowCost, 'कम ख़र्चे वाला रास्ता');
+    if (node.lowCost) {
+      add(AppIcons.lowCost, en ? 'Low-cost path' : 'कम ख़र्चे वाला रास्ता');
+    }
     if (node.stateSensitive) {
-      add(AppIcons.stateWarn, 'हर राज्य में अलग',
+      add(AppIcons.stateWarn, en ? 'Differs by state' : 'हर राज्य में अलग',
           fg: paletteOf(context).warningText);
     }
     if (chips.isEmpty) return const SizedBox.shrink();
@@ -52,7 +57,8 @@ class NodeBadges extends StatelessWidget {
 
 /// 'building' nodes par peela banner — jhooti ummeed nahi (v4 ka niyam).
 class BuildingBanner extends StatelessWidget {
-  const BuildingBanner({super.key});
+  final bool en;
+  const BuildingBanner({super.key, this.en = false});
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +76,9 @@ class BuildingBanner extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              'रास्ता बन रहा है — जानकारी जाँचकर जल्द आएगी',
+              en
+                  ? 'Path being built — checked information coming soon'
+                  : 'रास्ता बन रहा है — जानकारी जाँचकर जल्द आएगी',
               style: Theme.of(context)
                   .textTheme
                   .bodySmall
@@ -86,18 +94,22 @@ class BuildingBanner extends StatelessWidget {
 /// Har path/career ke neeche: srot + jaanch ki taareekh (F19 bharosa parat).
 class SourceFooter extends StatelessWidget {
   final RoadmapNode node;
-  const SourceFooter({super.key, required this.node});
+  final bool en;
+  const SourceFooter({super.key, required this.node, this.en = false});
 
   @override
   Widget build(BuildContext context) {
     final style = Theme.of(context).textTheme.bodySmall;
     final parts = <String>[];
+    final srcLabel = en ? 'Source' : 'जानकारी';
     if (node.sources.isNotEmpty) {
-      parts.add('जानकारी: ${node.sources.map((s) => s.publisher).join(', ')}');
+      parts.add('$srcLabel: ${node.sources.map((s) => s.publisher).join(', ')}');
     } else if (node.sourceNote != null) {
-      parts.add('जानकारी: ${node.sourceNote}');
+      parts.add('$srcLabel: ${node.sourceNote}');
     }
-    if (node.verifiedOn != null) parts.add('जाँचा गया: ${node.verifiedOn}');
+    if (node.verifiedOn != null) {
+      parts.add('${en ? 'Checked' : 'जाँचा गया'}: ${node.verifiedOn}');
+    }
     if (parts.isEmpty) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),

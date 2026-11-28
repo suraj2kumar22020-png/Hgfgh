@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../data/catalog.dart';
 import '../data/node.dart';
 import '../theme/app_theme.dart';
 
@@ -95,6 +96,43 @@ NodeVisual visualForNode(RoadmapNode node) {
       return const NodeVisual(AppIcons.factCheck, AppColors.teal);
     case 'path.design':
       return const NodeVisual(AppIcons.designPen, Color(0xFFC026D3));
+    case 'path.bds':
+      return const NodeVisual(AppIcons.medical, Color(0xFF0D9488));
+    case 'path.nursing':
+      return const NodeVisual(AppIcons.heartPulse, Color(0xFFDB2777));
+    case 'path.bpharm':
+      return const NodeVisual(AppIcons.meds, Color(0xFF059669));
+    case 'path.cs':
+      return const NodeVisual(AppIcons.briefcase, Color(0xFF1D4ED8));
+    case 'path.cma':
+      return const NodeVisual(AppIcons.calculator, Color(0xFF0F766E));
+    case 'path.iiser':
+    case 'path.physics':
+      return const NodeVisual(AppIcons.flask, Color(0xFF2563EB));
+    case 'path.psychology':
+      return const NodeVisual(AppIcons.mind, Color(0xFF9333EA));
+    case 'path.polsci':
+      return const NodeVisual(AppIcons.bank, Color(0xFFB45309));
+    case 'path.ballb':
+      return const NodeVisual(AppIcons.scales, Color(0xFF7C3AED));
+    case 'path.bdes':
+      return const NodeVisual(AppIcons.designPen, Color(0xFFC026D3));
+    case 'path.journalism':
+      return const NodeVisual(AppIcons.news, Color(0xFFC2410C));
+    case 'path.sscgd':
+      return const NodeVisual(AppIcons.defence, Color(0xFF4D7C0F));
+    case 'path.fitter':
+      return const NodeVisual(AppIcons.machine, Color(0xFF0891B2));
+    case 'path.welder':
+      return const NodeVisual(AppIcons.tools, Color(0xFFEA580C));
+    case 'path.bscag':
+    case 'path.dairy':
+      return const NodeVisual(AppIcons.agri, Color(0xFF16A34A));
+    case 'path.deled':
+    case 'path.bed':
+      return const NodeVisual(AppIcons.book, Color(0xFFCA8A04));
+    case 'path.pilot':
+      return const NodeVisual(AppIcons.flight, Color(0xFF0284C7));
   }
 
   // --- Default: type ke hisaab se ---
@@ -105,6 +143,68 @@ NodeVisual visualForNode(RoadmapNode node) {
     NodeType.exam => const NodeVisual(AppIcons.exam, AppColors.haldi),
     NodeType.career => const NodeVisual(AppIcons.career, AppColors.success),
   };
+}
+
+/// Catalog field ki pehchan — roadmap taiyaar ho to us path node ka
+/// logo/rang, warna category ke hisaab se saaf default.
+NodeVisual visualForCatalogField(CatalogField f) {
+  if (f.pathId != null) {
+    return visualForNode(RoadmapNode(
+      id: f.pathId!,
+      type: NodeType.course,
+      stateSensitive: false,
+      status: NodeStatus.live,
+    ));
+  }
+  return switch (f.categoryEn) {
+    'Engineering & Technology' =>
+      const NodeVisual(AppIcons.gear, Color(0xFF4F46E5)),
+    'Medical & Health' => const NodeVisual(AppIcons.medical, Color(0xFF0D9488)),
+    'Commerce & Finance' => const NodeVisual(AppIcons.chart, Color(0xFFD97706)),
+    'Science & Research' => const NodeVisual(AppIcons.flask, Color(0xFF2563EB)),
+    'Law, Design, Media & Creative' =>
+      const NodeVisual(AppIcons.designPen, Color(0xFFC026D3)),
+    'Defence, Government & Public Services' =>
+      const NodeVisual(AppIcons.bank, Color(0xFF16A34A)),
+    'ITI, Vocational & Skill Trades' =>
+      const NodeVisual(AppIcons.tools, Color(0xFFC2410C)),
+    'Agriculture & Allied' => const NodeVisual(AppIcons.agri, Color(0xFF16A34A)),
+    'Education, Sports & Others' =>
+      const NodeVisual(AppIcons.book, Color(0xFFCA8A04)),
+    _ => const NodeVisual(AppIcons.palette, Color(0xFFDB2777)),
+  };
+}
+
+/// Field ka rangila logo-badge (catalog cards ke liye).
+class FieldIconBadge extends StatelessWidget {
+  final CatalogField field;
+  final double size;
+  const FieldIconBadge({super.key, required this.field, this.size = 52});
+
+  @override
+  Widget build(BuildContext context) {
+    final v = visualForCatalogField(field);
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(size * 0.32),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [v.color, Color.lerp(v.color, Colors.black, 0.28)!],
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: v.color.withOpacity(0.28),
+            blurRadius: 10,
+            offset: const Offset(0, 5),
+          ),
+        ],
+      ),
+      child: Icon(v.icon, color: Colors.white, size: size * 0.54),
+    );
+  }
 }
 
 /// Bada, rang-biranga logo-badge — card ke aage ki pehchan.

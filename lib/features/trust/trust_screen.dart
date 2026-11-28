@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/widgets/obsidian_card.dart';
+import '../../core/widgets/water_card.dart';
 
 /// Bharosa page (v4 §9): laal jhande + "jaankari kahan se aati hai".
 class TrustScreen extends ConsumerWidget {
@@ -15,12 +15,12 @@ class TrustScreen extends ConsumerWidget {
     final seed = ref.watch(seedDataProvider).value;
     final frauds = seed?.fraudPatterns ?? const [];
 
-    return ObsidianScaffold(
+    return WaterScaffold(
       appBar: AppBar(title: const Text('भरोसा और सुरक्षा')),
       body: ListView(
         padding: const EdgeInsets.only(top: 12, bottom: 24),
         children: [
-          ObsidianCard(
+          WaterCard(
             color: paletteOf(context).warningBg,
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -48,7 +48,7 @@ class TrustScreen extends ConsumerWidget {
                 style: theme.textTheme.titleMedium),
           ),
           for (final f in frauds)
-            ObsidianCard(
+            WaterCard(
               child: Padding(
                 padding: const EdgeInsets.all(14),
                 child: Column(

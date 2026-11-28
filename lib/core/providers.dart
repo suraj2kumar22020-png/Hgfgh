@@ -6,9 +6,11 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'data/app_database.dart';
+import 'data/catalog.dart';
 import 'data/node.dart';
 import 'data/profile.dart';
 import 'data/roadmap_repository.dart';
+import 'i18n/strings.dart';
 
 final databaseProvider = Provider<AppDatabase>((ref) {
   final db = AppDatabase();
@@ -48,6 +50,71 @@ final themeModeProvider =
 final seedDataProvider = FutureProvider<SeedData>((ref) async {
   final raw = await rootBundle.loadString('assets/data/roadmap_data.json');
   return SeedData.fromJson((jsonDecode(raw) as Map).cast<String, dynamic>());
+});
+
+// ---------------- Bhasha (pehli screen par chunav; poora app usi me) ----------------
+
+class LanguageNotifier extends StateNotifier<AppLang?> {
+  final AppDatabase db;
+  LanguageNotifier(this.db) : super(null) {
+    load();
+  }
+
+  Future<void> load() async {
+    final v = await db.getSetting('app_language');
+    if (v != null) state = langFromCode(v);
+  }
+
+  Future<void> setLang(AppLang lang) async {
+    state = lang;
+    await db.setSetting('app_language', lang.code);
+  }
+}
+
+/// null = abhi bhasha chuni hi nahi (pehli screen wahi hai).
+final languageProvider =
+    StateNotifierProvider<LanguageNotifier, AppLang?>((ref) {
+  return LanguageNotifier(ref.watch(databaseProvider));
+});
+
+/// UI shabd chuni hui bhasha me (chunav se pehle Hindi).
+final stringsProvider = Provider<S>((ref) {
+  return S(ref.watch(languageProvider) ?? AppLang.hi);
+});
+
+// ---------------- 250-field catalog (Home/Search) ----------------
+
+final catalogProvider = FutureProvider<FieldCatalog>((ref) async {
+  final raw = await rootBundle.loadString('assets/data/field_catalog.json');
+  return FieldCatalog.fromJson((jsonDecode(raw) as Map).cast<String, dynamic>());
+});
+
+// ---------------- Mera Goal (chuna hua field) ----------------
+
+class GoalNotifier extends StateNotifier<String?> {
+  final AppDatabase db;
+  GoalNotifier(this.db) : super(null) {
+    load();
+  }
+
+  Future<void> load() async {
+    final v = await db.getSetting('my_goal_field');
+    if (v != null && v.isNotEmpty) state = v;
+  }
+
+  Future<void> setGoal(String fieldId) async {
+    state = fieldId;
+    await db.setSetting('my_goal_field', fieldId);
+  }
+
+  Future<void> clearGoal() async {
+    state = null;
+    await db.setSetting('my_goal_field', '');
+  }
+}
+
+final goalProvider = StateNotifierProvider<GoalNotifier, String?>((ref) {
+  return GoalNotifier(ref.watch(databaseProvider));
 });
 
 /// App ki taiyaari: bundle data DB me (sirf naya version ho to).

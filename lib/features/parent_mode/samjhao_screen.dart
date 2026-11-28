@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/data/node_text.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/chat_bubbles.dart';
 import '../../core/widgets/node_widgets.dart';
-import '../../core/widgets/obsidian_card.dart';
+import '../../core/widgets/water_card.dart';
 
 /// Samjhao Mode (v4 §8.1 / F13): ek path ka saada saransh, bade aksharon me,
 /// maa-baap ke liye. Auto-play kram (v4 §8.1 se tay):
@@ -50,7 +51,8 @@ class SamjhaoScreen extends ConsumerWidget {
     final planB = plans.planB != null ? graph.node(plans.planB!.careerId) : null;
     final frauds = seed?.fraudPatterns ?? const [];
 
-    final careerName = career.nameHi ?? '';
+    final en = ref.watch(stringsProvider).en;
+    final careerName = nodeName(career, en);
 
     ChatBubble guide(String text, {List<String>? reactions}) => ChatBubble(
           text: text,
@@ -78,16 +80,21 @@ class SamjhaoScreen extends ConsumerWidget {
       );
     }
 
-    return ObsidianScaffold(
-      appBar: AppBar(title: const Text('घर वालों के लिए')),
+    return WaterScaffold(
+      appBar: AppBar(
+          title: Text(en ? 'For family' : 'घर वालों के लिए')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         children: [
           // User ki taraf ka sawaal — daayein, violet bubble.
           ChatBubble(
             text: careerName.isNotEmpty
-                ? 'मुझे $careerName बनने का पूरा रास्ता समझाओ।'
-                : 'मुझे यह पूरा रास्ता समझाओ।',
+                ? (en
+                    ? 'Explain the full path to become $careerName.'
+                    : 'मुझे $careerName बनने का पूरा रास्ता समझाओ।')
+                : (en
+                    ? 'Explain this full path to me.'
+                    : 'मुझे यह पूरा रास्ता समझाओ।'),
             align: ChatBubbleAlign.end,
             variant: ChatBubbleVariant.primary,
           ),
@@ -101,42 +108,55 @@ class SamjhaoScreen extends ConsumerWidget {
               variant: ChatBubbleVariant.muted,
               style: theme.textTheme.titleLarge,
               reactions:
-                  career.oneLineHi == null ? const ['👍', '🔥'] : null,
+                  nodeOneLine(career, en) == null ? const ['👍', '🔥'] : null,
             ),
-            if (career.oneLineHi != null)
-              guide(career.oneLineHi!, reactions: const ['👍', '🔥']),
+            if (nodeOneLine(career, en) != null)
+              guide(nodeOneLine(career, en)!, reactions: const ['👍', '🔥']),
           ]),
 
           // 1) रास्ता
-          section('1. रास्ता — कदम-दर-कदम', [
-            if (course != null) guide('चुना रास्ता: ${course.nameHi ?? ''}'),
+          section(en ? '1. The path — step by step' : '1. रास्ता — कदम-दर-कदम', [
+            if (course != null)
+              guide(
+                  '${en ? 'Chosen path' : 'चुना रास्ता'}: ${nodeName(course, en)}'),
             if (steps.isNotEmpty)
               guide([
                 for (var i = 0; i < steps.length; i++)
-                  '${i + 1}. ${steps[i].nameHi ?? ''}'
+                  '${i + 1}. ${nodeName(steps[i], en)}'
               ].join('\n')),
-            guide('अंत में: ${career.nameHi}'),
+            guide('${en ? 'Finally' : 'अंत में'}: ${nodeName(career, en)}'),
           ]),
 
           // 2) समय
-          section('2. समय कितना लगेगा', [
-            if (course?.duration != null) guide('कुल समय: ${course!.duration}'),
-            if (course?.timeToJob != null)
-              guide('पहली नौकरी तक: ${course!.timeToJob}'),
+          section(en ? '2. How long it takes' : '2. समय कितना लगेगा', [
+            if (course != null && nodeDuration(course!, en) != null)
+              guide(
+                  '${en ? 'Total time' : 'कुल समय'}: ${nodeDuration(course!, en)}'),
+            if (course != null && nodeTimeToJob(course!, en) != null)
+              guide(
+                  '${en ? 'Time to first job' : 'पहली नौकरी तक'}: ${nodeTimeToJob(course!, en)}'),
           ]),
 
           // 3) ख़र्चा (band me — pakka number kabhi nahi)
-          section('3. ख़र्चा कितना आएगा', [
-            guide('ख़र्चे का अंदाज़: ${costBandLabel(course?.costBand).replaceFirst('ख़र्चा: ', '')}'),
+          section(en ? '3. What it costs' : '3. ख़र्चा कितना आएगा', [
+            guide(en
+                ? 'Cost estimate: ${costBandLabel(course?.costBand, en: true).replaceFirst('Cost: ', '')}'
+                : 'ख़र्चे का अंदाज़: ${costBandLabel(course?.costBand).replaceFirst('ख़र्चा: ', '')}'),
             if (course?.lowCost == true)
-              guide('यह कम ख़र्चे वाला रास्ता है — सरकारी संस्थान और छात्रवृत्ति से ख़र्चा और घट सकता है।'),
-            guide('सटीक फ़ीस हर संस्थान की अलग होती है — दाख़िले के समय सरकारी/संस्थान की सूची से मिलान करें।'),
+              guide(en
+                  ? 'This is a low-cost path — government institutes and scholarships can reduce the cost further.'
+                  : 'यह कम ख़र्चे वाला रास्ता है — सरकारी संस्थान और छात्रवृत्ति से ख़र्चा और घट सकता है।'),
+            guide(en
+                ? 'Exact fees differ by institute — match them with the official institute list at admission time.'
+                : 'सटीक फ़ीस हर संस्थान की अलग होती है — दाख़िले के समय सरकारी/संस्थान की सूची से मिलान करें।'),
           ]),
 
           // 4) सुरक्षा (anivarya)
-          section('4. सुरक्षा — ठगी से बचें', [
+          section(en ? '4. Safety — avoid fraud' : '4. सुरक्षा — ठगी से बचें', [
             guide(
-              'किसी भी रास्ते पर कोई "सीट पक्की" या "नौकरी पक्की" का वादा करके पैसे माँगे, तो वह ठगी है।',
+              en
+                  ? 'If anyone on any path asks for money promising a "confirmed seat" or a "confirmed job", that is fraud.'
+                  : 'किसी भी रास्ते पर कोई "सीट पक्की" या "नौकरी पक्की" का वादा करके पैसे माँगे, तो वह ठगी है।',
               reactions: const ['👀'],
             ),
             if (frauds.isNotEmpty)
@@ -144,30 +164,37 @@ class SamjhaoScreen extends ConsumerWidget {
                 for (final f in frauds.take(3))
                   '• ${((f as Map)['title_hi'] ?? '').toString()}'
               ].join('\n')),
-            guide('पैसे हमेशा संस्थान के आधिकारिक खाते/रसीद से ही दें।'),
+            guide(en
+                ? 'Always pay only to the institute\'s official account/receipt.'
+                : 'पैसे हमेशा संस्थान के आधिकारिक खाते/रसीद से ही दें।'),
           ]),
 
           // 5) नौकरी
-          section('5. नौकरी / काम', [
-            if (career.jobsHi != null && career.jobsHi!.isNotEmpty)
-              guide([for (final j in career.jobsHi!) '• $j'].join('\n')),
-            if (career.aDayHi != null) guide(career.aDayHi!),
+          section(en ? '5. Job / work' : '5. नौकरी / काम', [
+            if (nodeJobs(career, en).isNotEmpty)
+              guide([for (final j in nodeJobs(career, en)) '• $j'].join('\n')),
+            if (nodeADay(career, en) != null) guide(nodeADay(career, en)!),
           ]),
 
           // 6) तारीख़
-          section('6. ज़रूरी तारीख़ें', [
-            if (course?.examNoteHi != null)
-              guide(course!.examNoteHi!)
+          section(en ? '6. Important dates' : '6. ज़रूरी तारीख़ें', [
+            if (course != null && nodeExamNote(course!, en) != null)
+              guide(nodeExamNote(course!, en)!)
             else
-              guide('Exam की तारीख़ें हर साल बोर्ड/संस्थान घोषित करता है — रास्ते के पेज पर जाँची हुई तारीख़ दिखेगी।'),
+              guide(en
+                  ? 'Exam dates are announced every year by the board/institute — checked dates will show on the path page.'
+                  : 'Exam की तारीख़ें हर साल बोर्ड/संस्थान घोषित करता है — रास्ते के पेज पर जाँची हुई तारीख़ दिखेगी।'),
           ]),
 
           // 7) Plan B
           section('7. Plan B', [
             if (planB != null)
-              guide('दूसरा रास्ता तैयार है: ${planB.nameHi ?? ''}')
+              guide(
+                  '${en ? 'A second path is ready' : 'दूसरा रास्ता तैयार है'}: ${nodeName(planB, en)}')
             else
-              guide('एक रास्ता न बने तो दूसरा रास्ता पहले से सोचकर रखना अच्छा रहता है — बच्चे से Plan B चुनने को कहें।'),
+              guide(en
+                  ? 'If one path does not work out, it helps to have a second one thought out in advance — ask the child to choose a Plan B.'
+                  : 'एक रास्ता न बने तो दूसरा रास्ता पहले से सोचकर रखना अच्छा रहता है — बच्चे से Plan B चुनने को कहें।'),
           ]),
 
           const SizedBox(height: 20),
@@ -177,8 +204,11 @@ class SamjhaoScreen extends ConsumerWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'यह पेज बड़े अक्षरों में है — घर वालों को पढ़कर सुनाएँ। '
-                  'आवाज़ से सुनने की सुविधा अगले कदम में जुड़ेगी।',
+                  en
+                      ? 'This page uses large letters — read it out to your family. '
+                          'Listening by voice will be added in a later step.'
+                      : 'यह पेज बड़े अक्षरों में है — घर वालों को पढ़कर सुनाएँ। '
+                          'आवाज़ से सुनने की सुविधा अगले कदम में जुड़ेगी।',
                   style: theme.textTheme.bodyMedium,
                 ),
               ),

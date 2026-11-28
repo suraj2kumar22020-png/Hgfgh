@@ -15,8 +15,8 @@ void main() {
     graph = RoadmapGraph(seed);
   });
 
-  test('seed me 55 nodes hain', () {
-    expect(graph.totalCount, 55);
+  test('merged data me 213 nodes hain (55 seed + 162 batch - 4 upgrade)', () {
+    expect(graph.totalCount, 213);
   });
 
   test('5 jad-darwaze dikhte hain', () {
@@ -35,9 +35,27 @@ void main() {
   });
 
   test('building node badge ke saath dikhta hai', () {
-    final kids = graph.visibleChildrenOf('a10.sci.pcm');
-    final btech = kids.firstWhere((n) => n.id == 'path.btech');
-    expect(btech.isBuilding, isTrue);
+    final kids = graph.visibleChildrenOf('a10.commerce');
+    final bba = kids.firstWhere((n) => n.id == 'path.bba_mba');
+    expect(bba.isBuilding, isTrue);
+  });
+
+  test('batch-01 upgrade: path.btech ab live poora roadmap hai', () {
+    final btech = graph.node('path.btech');
+    expect(btech?.status, NodeStatus.live);
+    expect(graph.isPathNode(btech!), isTrue);
+    expect(graph.stepsOf('path.btech').length, 5);
+    expect(graph.careerOf('path.btech')?.id, 'career.btech');
+  });
+
+  test('English varnan taiyaar roadmaps par maujood hai', () {
+    final btech = graph.node('path.btech');
+    expect(btech?.oneLineEn, isNotNull);
+    expect(btech?.descEn, isNotNull);
+    for (final s in graph.stepsOf('path.ca')) {
+      expect(s.durationEn, isNotNull, reason: '${s.id} ka duration_en gayab');
+    }
+    expect(graph.node('ca.step1')?.eligibilityNoteEn, isNotNull);
   });
 
   test('CA raasta end-to-end: kadam kram + antim career', () {

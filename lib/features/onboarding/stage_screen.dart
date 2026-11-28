@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/data/profile.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/widgets/obsidian_card.dart';
+import '../../core/widgets/water_card.dart';
 
 /// "Tum abhi kahan ho?" — profile ke baad ka dusra kadam (v4 §4.1 + delta).
 /// 6 bade options; ek tap, koi form nahi. "Baad me" bhi hai.
@@ -23,23 +23,28 @@ class _StageScreenState extends ConsumerState<StageScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final active = ref.watch(profilesProvider).active;
+    final s = ref.watch(stringsProvider);
+    final en = s.en;
 
-    return ObsidianScaffold(
-      appBar: AppBar(title: const Text('तुम कहाँ हो?')),
+    return WaterScaffold(
+      appBar: AppBar(title: Text(s.whereAreYou)),
       body: ListView(
         padding: const EdgeInsets.only(top: 12, bottom: 24),
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Text(
-              '${active?.name ?? ''}, तुम अभी पढ़ाई में कहाँ हो? '
-              'इससे तुम्हारे रास्ते सही जगह से शुरू होंगे।',
+              en
+                  ? '${active?.name ?? ''}, where are you in your studies right now? '
+                      'Your paths will start from the right place.'
+                  : '${active?.name ?? ''}, तुम अभी पढ़ाई में कहाँ हो? '
+                      'इससे तुम्हारे रास्ते सही जगह से शुरू होंगे।',
               style: theme.textTheme.bodyLarge,
             ),
           ),
           const SizedBox(height: 8),
           for (final s in stageOptions)
-            ObsidianCard(
+            WaterCard(
               color: _selected == s.id ? paletteOf(context).selectedTint : null,
               child: ListTile(
                 minTileHeight: 64,
@@ -49,7 +54,7 @@ class _StageScreenState extends ConsumerState<StageScreen> {
                       : Icons.radio_button_off_rounded,
                   color: theme.colorScheme.primary,
                 ),
-                title: Text(s.labelHi, style: theme.textTheme.titleMedium),
+                title: Text(s.label(en), style: theme.textTheme.titleMedium),
                 onTap: () => setState(() => _selected = s.id),
               ),
             ),
@@ -57,7 +62,7 @@ class _StageScreenState extends ConsumerState<StageScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: GradientButton(
-              label: 'आगे बढ़ो',
+              label: en ? 'Continue' : 'आगे बढ़ो',
               onPressed: _selected == null || active == null
                   ? null
                   : () async {
@@ -71,7 +76,7 @@ class _StageScreenState extends ConsumerState<StageScreen> {
           ),
           TextButton(
             onPressed: () => context.go('/home'),
-            child: const Text('बाद में बताऊँगा'),
+            child: Text(en ? 'I will tell later' : 'बाद में बताऊँगा'),
           ),
         ],
       ),

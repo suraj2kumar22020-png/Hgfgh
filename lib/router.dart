@@ -4,23 +4,25 @@ import 'package:go_router/go_router.dart';
 
 import 'core/providers.dart';
 import 'core/theme/app_theme.dart';
-import 'core/widgets/obsidian_card.dart';
+import 'core/widgets/water_card.dart';
 import 'features/career/career_screen.dart';
 import 'features/home/home_screen.dart';
 import 'features/me/me_screen.dart';
 import 'features/my_path/my_path_screen.dart';
+import 'features/onboarding/language_screen.dart';
 import 'features/onboarding/stage_screen.dart';
+import 'features/onboarding/welcome_screen.dart';
 import 'features/parent_mode/samjhao_screen.dart';
-import 'features/profile/profile_screen.dart';
+import 'features/roadmap/roadmap_screen.dart';
 import 'features/tree/tree_screen.dart';
 import 'features/trust/trust_screen.dart';
 
-/// Routing (v4 §13): go_router, 4-tab shell.
-/// Niyam: koi profile nahi → pehle profile (delta: onboarding kram —
-/// pehle profile, phir "tum kahan ho?").
+/// Routing: pehle **bhasha** (sabse pehli screen), phir **Welcome**
+/// (naam + class), phir 4-tab shell. Roadmap seedha field id se khulta hai.
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
   ref.listen(profilesProvider, (_, __) => refresh.value++);
+  ref.listen(languageProvider, (_, __) => refresh.value++);
   ref.onDispose(refresh.dispose);
 
   return GoRouter(
@@ -29,11 +31,29 @@ final routerProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       final ps = ref.read(profilesProvider);
       if (!ps.loaded) return null;
+      final lang = ref.read(languageProvider);
       final loc = state.matchedLocation;
-      if (ps.profiles.isEmpty && loc != '/profile') return '/profile';
+      // 1) Bhasha sabse pehle.
+      if (lang == null) return loc == '/language' ? null : '/language';
+      if (loc == '/language') {
+        return ps.profiles.isEmpty ? '/welcome' : '/home';
+      }
+      // 2) Phir Welcome (profile) — naam + class.
+      if (ps.profiles.isEmpty) {
+        return loc == '/welcome' ? null : '/welcome';
+      }
+      if (loc == '/welcome') return '/home';
       return null;
     },
     routes: [
+      GoRoute(
+        path: '/language',
+        builder: (context, state) => const LanguageScreen(),
+      ),
+      GoRoute(
+        path: '/welcome',
+        builder: (context, state) => const WelcomeScreen(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),
         branches: [
@@ -65,11 +85,16 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/profile',
-        builder: (context, state) => const ProfileScreen(),
+        builder: (context, state) => const WelcomeScreen(),
       ),
       GoRoute(
         path: '/start',
         builder: (context, state) => const StageScreen(),
+      ),
+      GoRoute(
+        path: '/roadmap/:fieldId',
+        builder: (context, state) =>
+            RoadmapScreen(fieldId: state.pathParameters['fieldId']!),
       ),
       GoRoute(
         path: '/career/:id',
@@ -93,20 +118,20 @@ final routerProvider = Provider<GoRouter>((ref) {
   );
 });
 
-class AppShell extends StatelessWidget {
+class AppShell extends ConsumerWidget {
   final StatefulNavigationShell shell;
   const AppShell({super.key, required this.shell});
 
-  static const _items = [
-    (AppIcons.home, 'घर'),
-    (AppIcons.routes, 'रास्ते'),
-    (AppIcons.myPath, 'मेरा रास्ता'),
-    (AppIcons.me, 'मैं'),
-  ];
-
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final p = paletteOf(context);
+    final s = ref.watch(stringsProvider);
+    final items = [
+      (AppIcons.home, s.tabHome),
+      (AppIcons.routes, s.tabPaths),
+      (AppIcons.myPath, s.tabMyPath),
+      (AppIcons.me, s.tabMe),
+    ];
     return Scaffold(
       body: shell,
       bottomNavigationBar: Container(
@@ -116,17 +141,17 @@ class AppShell extends StatelessWidget {
           child: Container(
             margin: const EdgeInsets.fromLTRB(16, 8, 16, 12),
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-            decoration: ObsidianCard.decoration(
+            decoration: WaterCard.decoration(
               context,
               borderRadius: BorderRadius.circular(999),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                for (var i = 0; i < _items.length; i++)
+                for (var i = 0; i < items.length; i++)
                   _NavItem(
-                    icon: _items[i].$1,
-                    label: _items[i].$2,
+                    icon: items[i].$1,
+                    label: items[i].$2,
                     selected: shell.currentIndex == i,
                     onTap: () => shell.goBranch(
                       i,
@@ -142,8 +167,8 @@ class AppShell extends StatelessWidget {
   }
 }
 
-/// Floating pill bar ka ek item — chuna hua icon violet gradient gole me
-/// chamakta hai (reference jaisa glow), baaki dim.
+/// Floating glass pill bar ka ek item — chuna hua icon aqua gradient
+/// gole me chamakta hai, baaki dim.
 class _NavItem extends StatelessWidget {
   final IconData icon;
   final String label;
@@ -160,7 +185,6 @@ class _NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = paletteOf(context);
-    final dark = Theme.of(context).brightness == Brightness.dark;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(999),
@@ -177,12 +201,12 @@ class _NavItem extends StatelessWidget {
                       gradient: const LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
-                        colors: [AppColors.violetLight, AppColors.violetDeep],
+                        colors: [AppColors.aquaLight, AppColors.aqua],
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: AppColors.violet.withOpacity(0.45),
-                          blurRadius: 18,
+                          color: AppColors.aqua.withOpacity(0.4),
+                          blurRadius: 16,
                           offset: const Offset(0, 4),
                         ),
                       ],
@@ -191,7 +215,7 @@ class _NavItem extends StatelessWidget {
               child: Icon(
                 icon,
                 size: 24,
-                color: selected ? AppColors.onViolet : p.dim,
+                color: selected ? AppColors.onAqua : p.dim,
               ),
             ),
             const SizedBox(height: 3),
@@ -201,9 +225,7 @@ class _NavItem extends StatelessWidget {
                 fontSize: 12,
                 height: 1.2,
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
-                color: selected
-                    ? (dark ? AppColors.violetLight : AppColors.violetDeep)
-                    : p.dim,
+                color: selected ? AppColors.aquaDeep : p.dim,
               ),
             ),
           ],
