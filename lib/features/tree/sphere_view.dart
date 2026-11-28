@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../../core/data/node.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/widgets/node_icons.dart';
 
 /// Ek bindu gola (unit sphere) par — Fibonacci bantwara se mila.
@@ -164,7 +165,7 @@ class _SphereViewState extends State<SphereView>
         gradient: RadialGradient(
           center: Alignment.center,
           radius: 0.95,
-          colors: [Color(0xFF141419), Color(0xFF000000)],
+          colors: [Color(0xFF1E1E2A), Color(0xFF101016)],
           stops: [0.0, 1.0],
         ),
       ),
@@ -311,9 +312,23 @@ class _SphereCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFF101013),
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Colors.white.withOpacity(0.10)),
+        border: Border.all(color: AppColors.cardBorder),
+        boxShadow: [
+          // Aage wale cards par halki violet kinari-glow (Obsidian accent).
+          if (wash < 0.35)
+            BoxShadow(
+              color: AppColors.violet.withOpacity(0.22),
+              blurRadius: 14,
+              offset: const Offset(0, 4),
+            ),
+          const BoxShadow(
+            color: Color(0x66000000),
+            blurRadius: 10,
+            offset: Offset(0, 5),
+          ),
+        ],
       ),
       child: Stack(
         fit: StackFit.expand,
@@ -337,7 +352,7 @@ class _SphereCard extends StatelessWidget {
                       fontSize: 13.5,
                       fontWeight: FontWeight.w600,
                       height: 1.2,
-                      color: Color(0xFFF4F2EF),
+                      color: AppColors.ink,
                     ),
                   ),
                   if (node.isBuilding)
@@ -357,7 +372,7 @@ class _SphereCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                          fontSize: 10.5, color: Color(0xFFB9B4AE)),
+                          fontSize: 10.5, color: AppColors.dim),
                     ),
                 ],
               ),

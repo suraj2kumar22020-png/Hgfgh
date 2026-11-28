@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/data/profile.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/obsidian_card.dart';
 
 /// Mera Raasta (v4 screen 11): Plan A progress + Plan B + documents checklist.
 class MyPathScreen extends ConsumerWidget {
@@ -22,7 +23,7 @@ class MyPathScreen extends ConsumerWidget {
 
     Widget planCard(String slot, PlanSlot? plan) {
       if (plan == null) {
-        return Card(
+        return ObsidianCard(
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -47,7 +48,7 @@ class MyPathScreen extends ConsumerWidget {
       final steps = course != null ? graph.stepsOf(course.id) : const [];
       final doneCount =
           steps.where((s) => plans.doneSteps.contains(s.id)).length;
-      return Card(
+      return ObsidianCard(
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
@@ -100,7 +101,7 @@ class MyPathScreen extends ConsumerWidget {
       );
     }
 
-    return Scaffold(
+    return ObsidianScaffold(
       appBar: AppBar(title: const Text('मेरा रास्ता')),
       body: ListView(
         padding: const EdgeInsets.only(top: 8, bottom: 24),
@@ -113,7 +114,7 @@ class MyPathScreen extends ConsumerWidget {
             child: Text('Documents — तैयार रखो',
                 style: theme.textTheme.titleMedium),
           ),
-          Card(
+          ObsidianCard(
             child: Column(
               children: [
                 for (final d in docDefs)

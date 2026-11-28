@@ -7,6 +7,7 @@ import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/node_icons.dart';
 import '../../core/widgets/node_widgets.dart';
+import '../../core/widgets/obsidian_card.dart';
 import 'sphere_view.dart';
 
 /// Raaste tab — stack ke sabse upar wala node dikhata hai.
@@ -25,7 +26,7 @@ class TreeScreen extends ConsumerWidget {
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) ref.read(treeNavProvider.notifier).pop();
       },
-      child: Scaffold(
+      child: ObsidianScaffold(
         appBar: AppBar(title: const Text('रास्ते')),
         body: graphAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
@@ -161,7 +162,7 @@ class _ChoiceViewState extends ConsumerState<_ChoiceView> {
             style: Theme.of(context).textTheme.titleMedium),
       ),
       for (final alt in altDoors)
-        Card(
+        ObsidianCard(
           child: ListTile(
             minTileHeight: 56,
             leading: NodeIconBadge(node: alt, size: 42),
@@ -285,17 +286,16 @@ class _NodeCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    return Card(
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: () {
-          if (node.type == NodeType.career) {
-            context.push('/career/${node.id}');
-          } else {
-            ref.read(treeNavProvider.notifier).push(node.id);
-          }
-        },
-        child: Padding(
+    return ObsidianCard(
+      margin: const EdgeInsets.all(2),
+      onTap: () {
+        if (node.type == NodeType.career) {
+          context.push('/career/${node.id}');
+        } else {
+          ref.read(treeNavProvider.notifier).push(node.id);
+        }
+      },
+      child: Padding(
           padding: const EdgeInsets.all(12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -311,7 +311,7 @@ class _NodeCard extends ConsumerWidget {
               if (node.nameEn != null)
                 Text(node.nameEn!,
                     style: theme.textTheme.bodySmall
-                        ?.copyWith(color: Colors.grey[700]),
+                        ?.copyWith(color: AppColors.dim),
                     textAlign: TextAlign.center,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis),
@@ -329,7 +329,6 @@ class _NodeCard extends ConsumerWidget {
             ],
           ),
         ),
-      ),
     );
   }
 }
@@ -411,11 +410,11 @@ class _PathView extends ConsumerWidget {
                       avatar: Icon(AppIcons.check, size: 18),
                       label: Text('यह तुम्हारा Plan A है'))
                 else
-                  FilledButton(
+                  GradientButton(
+                    label: 'इसे Plan A बनाओ',
                     onPressed: () => ref
                         .read(plansProvider.notifier)
                         .savePlan('A', career.id, node.id),
-                    child: const Text('इसे Plan A बनाओ'),
                   ),
                 const SizedBox(height: 8),
                 if (isPlanB)
@@ -447,7 +446,7 @@ class _PathView extends ConsumerWidget {
                 style: theme.textTheme.titleMedium),
           ),
           for (final alt in altDoors)
-            Card(
+            ObsidianCard(
               child: ListTile(
                 minTileHeight: 56,
                 leading: NodeIconBadge(node: alt, size: 42),
@@ -474,7 +473,7 @@ class _StepTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final done = ref.watch(plansProvider).doneSteps.contains(step.id);
-    return Card(
+    return ObsidianCard(
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Row(
@@ -535,8 +534,8 @@ class _CareerTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Card(
-      color: theme.colorScheme.primaryContainer,
+    return ObsidianCard(
+      color: AppColors.heroTint,
       child: ListTile(
         minTileHeight: 72,
         leading: NodeIconBadge(node: career, size: 48),

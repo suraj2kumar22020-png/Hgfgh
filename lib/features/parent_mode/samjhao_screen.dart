@@ -5,6 +5,7 @@ import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/chat_bubbles.dart';
 import '../../core/widgets/node_widgets.dart';
+import '../../core/widgets/obsidian_card.dart';
 
 /// Samjhao Mode (v4 §8.1 / F13): ek path ka saada saransh, bade aksharon me,
 /// maa-baap ke liye. Auto-play kram (v4 §8.1 se tay):
@@ -15,7 +16,7 @@ import '../../core/widgets/node_widgets.dart';
 /// Presentation: content ab chat-bubbles ki shakal me dikhta hai — jaise
 /// koi guide baat-cheet me samjha raha ho. Guide (Raasta) ki baatein
 /// baayein muted bubbles me, section ke hisaab se groups me; shuruaat me
-/// user ki taraf ka ek daayein (teal) bubble — chune hue career ka sawaal.
+/// user ki taraf ka ek daayein (violet) bubble — chune hue career ka sawaal.
 /// Yeh sirf maujooda content ki nayi shakal hai — app me AI/chat nahi hai.
 class SamjhaoScreen extends ConsumerWidget {
   final String careerId;
@@ -77,12 +78,12 @@ class SamjhaoScreen extends ConsumerWidget {
       );
     }
 
-    return Scaffold(
+    return ObsidianScaffold(
       appBar: AppBar(title: const Text('घर वालों के लिए')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         children: [
-          // User ki taraf ka sawaal — daayein, teal bubble.
+          // User ki taraf ka sawaal — daayein, violet bubble.
           ChatBubble(
             text: careerName.isNotEmpty
                 ? 'मुझे $careerName बनने का पूरा रास्ता समझाओ।'
@@ -172,7 +173,7 @@ class SamjhaoScreen extends ConsumerWidget {
           const SizedBox(height: 20),
           Row(
             children: [
-              const Icon(AppIcons.listen, color: AppColors.teal),
+              const Icon(AppIcons.listen, color: AppColors.violet),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(

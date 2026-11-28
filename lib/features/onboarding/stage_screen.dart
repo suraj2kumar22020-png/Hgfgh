@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/data/profile.dart';
 import '../../core/providers.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/widgets/obsidian_card.dart';
 
 /// "Tum abhi kahan ho?" — profile ke baad ka dusra kadam (v4 §4.1 + delta).
 /// 6 bade options; ek tap, koi form nahi. "Baad me" bhi hai.
@@ -22,7 +24,7 @@ class _StageScreenState extends ConsumerState<StageScreen> {
     final theme = Theme.of(context);
     final active = ref.watch(profilesProvider).active;
 
-    return Scaffold(
+    return ObsidianScaffold(
       appBar: AppBar(title: const Text('तुम कहाँ हो?')),
       body: ListView(
         padding: const EdgeInsets.only(top: 12, bottom: 24),
@@ -37,10 +39,8 @@ class _StageScreenState extends ConsumerState<StageScreen> {
           ),
           const SizedBox(height: 8),
           for (final s in stageOptions)
-            Card(
-              color: _selected == s.id
-                  ? theme.colorScheme.primaryContainer
-                  : null,
+            ObsidianCard(
+              color: _selected == s.id ? AppColors.selectedTint : null,
               child: ListTile(
                 minTileHeight: 64,
                 leading: Icon(
@@ -56,7 +56,8 @@ class _StageScreenState extends ConsumerState<StageScreen> {
           const SizedBox(height: 12),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: FilledButton(
+            child: GradientButton(
+              label: 'आगे बढ़ो',
               onPressed: _selected == null || active == null
                   ? null
                   : () async {
@@ -66,7 +67,6 @@ class _StageScreenState extends ConsumerState<StageScreen> {
                       if (!context.mounted) return;
                       context.go('/home');
                     },
-              child: const Text('आगे बढ़ो'),
             ),
           ),
           TextButton(

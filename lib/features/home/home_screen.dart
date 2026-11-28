@@ -6,6 +6,7 @@ import '../../core/data/profile.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/node_icons.dart';
+import '../../core/widgets/obsidian_card.dart';
 
 /// Ghar (v4 screen 5): namaskar + Mera Raasta card + deadline card +
 /// Hafte ka Field + 5 jad-darwaze. Pehle screen par ek hi bada kaam.
@@ -40,7 +41,7 @@ class HomeScreen extends ConsumerWidget {
     // Hafte ka Field (52 kahaniyan — content pipeline se bharega).
     final fields = seedAsync.value?.fieldOfWeek ?? const [];
 
-    return Scaffold(
+    return ObsidianScaffold(
       appBar: AppBar(
         title: const Text('रास्ता'),
         actions: [
@@ -65,8 +66,18 @@ class HomeScreen extends ConsumerWidget {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-            child: Text('नमस्ते, ${active.name}',
-                style: theme.textTheme.headlineMedium),
+            child: Text.rich(
+              TextSpan(
+                style: theme.textTheme.headlineMedium,
+                children: [
+                  const TextSpan(text: 'नमस्ते, '),
+                  TextSpan(
+                    text: active.name,
+                    style: const TextStyle(color: AppColors.violet),
+                  ),
+                ],
+              ),
+            ),
           ),
           if (stageLabel(active.stageId) != null)
             Padding(
@@ -76,8 +87,8 @@ class HomeScreen extends ConsumerWidget {
             ),
 
           // ---- Mera Raasta card ----
-          Card(
-            color: theme.colorScheme.primaryContainer,
+          ObsidianCard(
+            color: AppColors.heroTint,
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -103,18 +114,18 @@ class HomeScreen extends ConsumerWidget {
                               ?.copyWith(fontWeight: FontWeight.w700)),
                     ],
                     const SizedBox(height: 8),
-                    FilledButton(
+                    GradientButton(
+                      label: 'मेरा रास्ता देखो',
                       onPressed: () =>
                           StatefulNavigationShell.of(context).goBranch(2),
-                      child: const Text('मेरा रास्ता देखो'),
                     ),
                   ] else ...[
                     const Text('अभी कोई रास्ता नहीं चुना।'),
                     const SizedBox(height: 8),
-                    FilledButton(
+                    GradientButton(
+                      label: 'रास्ता चुनो',
                       onPressed: () =>
                           StatefulNavigationShell.of(context).goBranch(1),
-                      child: const Text('रास्ता चुनो'),
                     ),
                   ],
                 ],
@@ -124,7 +135,7 @@ class HomeScreen extends ConsumerWidget {
 
           // ---- Deadline card (bundle data se; khaali ho to nahi dikhega) ----
           if (nextExam != null)
-            Card(
+            ObsidianCard(
               child: ListTile(
                 minTileHeight: 64,
                 leading: const Icon(AppIcons.calendar,
@@ -137,7 +148,7 @@ class HomeScreen extends ConsumerWidget {
 
           // ---- Hafte ka Field ----
           if (fields.isNotEmpty)
-            Card(
+            ObsidianCard(
               child: ListTile(
                 minTileHeight: 64,
                 leading: const Icon(AppIcons.career),
@@ -154,7 +165,7 @@ class HomeScreen extends ConsumerWidget {
                 style: theme.textTheme.titleMedium),
           ),
           for (final door in doors)
-            Card(
+            ObsidianCard(
               child: ListTile(
                 minTileHeight: 72,
                 leading: NodeIconBadge(node: door, size: 50),
@@ -170,10 +181,10 @@ class HomeScreen extends ConsumerWidget {
             ),
 
           const SizedBox(height: 8),
-          Card(
+          ObsidianCard(
             child: ListTile(
               minTileHeight: 64,
-              leading: const Icon(AppIcons.shield, color: AppColors.teal),
+              leading: const Icon(AppIcons.shield, color: AppColors.violet),
               title: const Text('पैसे माँगे तो रुको — ठगी से बचो'),
               subtitle: const Text('लाल झंडे और भरोसे की जानकारी'),
               trailing: const Icon(AppIcons.forward),

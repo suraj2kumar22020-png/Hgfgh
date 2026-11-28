@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import 'core/providers.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/obsidian_card.dart';
 import 'features/career/career_screen.dart';
 import 'features/home/home_screen.dart';
 import 'features/me/me_screen.dart';
@@ -96,22 +97,111 @@ class AppShell extends StatelessWidget {
   final StatefulNavigationShell shell;
   const AppShell({super.key, required this.shell});
 
+  static const _items = [
+    (AppIcons.home, 'घर'),
+    (AppIcons.routes, 'रास्ते'),
+    (AppIcons.myPath, 'मेरा रास्ता'),
+    (AppIcons.me, 'मैं'),
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: shell,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: shell.currentIndex,
-        onDestinationSelected: (i) => shell.goBranch(
-          i,
-          initialLocation: i == shell.currentIndex,
+      bottomNavigationBar: Container(
+        color: AppColors.bgBottom,
+        child: SafeArea(
+          top: false,
+          child: Container(
+            margin: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+            decoration: ObsidianCard.decoration(
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                for (var i = 0; i < _items.length; i++)
+                  _NavItem(
+                    icon: _items[i].$1,
+                    label: _items[i].$2,
+                    selected: shell.currentIndex == i,
+                    onTap: () => shell.goBranch(
+                      i,
+                      initialLocation: i == shell.currentIndex,
+                    ),
+                  ),
+              ],
+            ),
+          ),
         ),
-        destinations: const [
-          NavigationDestination(icon: Icon(AppIcons.home), label: 'घर'),
-          NavigationDestination(icon: Icon(AppIcons.routes), label: 'रास्ते'),
-          NavigationDestination(icon: Icon(AppIcons.myPath), label: 'मेरा रास्ता'),
-          NavigationDestination(icon: Icon(AppIcons.me), label: 'मैं'),
-        ],
+      ),
+    );
+  }
+}
+
+/// Floating pill bar ka ek item — chuna hua icon violet gradient gole me
+/// chamakta hai (reference jaisa glow), baaki dim.
+class _NavItem extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _NavItem({
+    required this.icon,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(999),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(9),
+              decoration: selected
+                  ? BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [AppColors.violetLight, AppColors.violetDeep],
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.violet.withOpacity(0.45),
+                          blurRadius: 18,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    )
+                  : null,
+              child: Icon(
+                icon,
+                size: 24,
+                color: selected ? AppColors.onViolet : AppColors.dim,
+              ),
+            ),
+            const SizedBox(height: 3),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 12,
+                height: 1.2,
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
+                color: selected ? AppColors.violetLight : AppColors.dim,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

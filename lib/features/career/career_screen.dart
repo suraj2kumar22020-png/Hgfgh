@@ -6,6 +6,7 @@ import '../../core/data/node.dart';
 import '../../core/providers.dart';
 import '../../core/widgets/node_icons.dart';
 import '../../core/widgets/node_widgets.dart';
+import '../../core/widgets/obsidian_card.dart';
 
 /// Career page (v4 screen 9): tabs — जानकारी / काम और नौकरी / सवाल।
 /// Salary ka koi pakka number kabhi nahi (v4 ka niyam).
@@ -41,7 +42,7 @@ class CareerScreen extends ConsumerWidget {
 
         return DefaultTabController(
           length: 3,
-          child: Scaffold(
+          child: ObsidianScaffold(
             appBar: AppBar(
               title: Row(
                 children: [
@@ -84,11 +85,11 @@ class CareerScreen extends ConsumerWidget {
                                 avatar: Icon(Icons.check, size: 18),
                                 label: Text('यह तुम्हारा Plan A है'))
                           else
-                            FilledButton(
+                            GradientButton(
+                              label: 'इसे Plan A बनाओ',
                               onPressed: () => ref
                                   .read(plansProvider.notifier)
                                   .savePlan('A', career.id, course.id),
-                              child: const Text('इसे Plan A बनाओ'),
                             ),
                           const SizedBox(height: 8),
                           OutlinedButton.icon(

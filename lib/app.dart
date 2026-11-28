@@ -16,9 +16,11 @@ class RaastaApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'Raasta',
       debugShowCheckedModeBanner: false,
-      theme: buildRaastaTheme(dark: false),
+      theme: buildRaastaTheme(dark: true),
       darkTheme: buildRaastaTheme(dark: true),
-      themeMode: ThemeMode.system,
+      // Obsidian hi app ka ekmatra roop hai — system light mode par bhi
+      // yahi dikhega, taaki kahin purana teal look na bache.
+      themeMode: ThemeMode.dark,
       routerConfig: router,
     );
   }

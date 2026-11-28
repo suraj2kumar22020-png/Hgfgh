@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/data/profile.dart';
 import '../../core/providers.dart';
+import '../../core/widgets/obsidian_card.dart';
 
 /// "Main" tab: profiles badlo/jodo, charan, bharosa, data version.
 class MeScreen extends ConsumerWidget {
@@ -16,13 +17,13 @@ class MeScreen extends ConsumerWidget {
     final active = state.active;
     final seed = ref.watch(seedDataProvider).value;
 
-    return Scaffold(
+    return ObsidianScaffold(
       appBar: AppBar(title: const Text('मैं')),
       body: ListView(
         padding: const EdgeInsets.only(top: 8, bottom: 24),
         children: [
           if (active != null)
-            Card(
+            ObsidianCard(
               child: ListTile(
                 minTileHeight: 72,
                 leading: CircleAvatar(
@@ -43,7 +44,7 @@ class MeScreen extends ConsumerWidget {
                 style: theme.textTheme.titleMedium),
           ),
           for (final p in state.profiles)
-            Card(
+            ObsidianCard(
               child: ListTile(
                 minTileHeight: 60,
                 leading: CircleAvatar(backgroundColor: Color(p.colorValue)),
@@ -65,7 +66,7 @@ class MeScreen extends ConsumerWidget {
             ),
           ),
           const Divider(height: 24),
-          Card(
+          ObsidianCard(
             child: ListTile(
               minTileHeight: 60,
               leading: const Icon(Icons.stairs_rounded),
@@ -75,7 +76,7 @@ class MeScreen extends ConsumerWidget {
               onTap: () => context.push('/start'),
             ),
           ),
-          Card(
+          ObsidianCard(
             child: ListTile(
               minTileHeight: 60,
               leading: const Icon(Icons.verified_user_rounded),
@@ -85,7 +86,7 @@ class MeScreen extends ConsumerWidget {
               onTap: () => context.push('/trust'),
             ),
           ),
-          Card(
+          ObsidianCard(
             child: ListTile(
               minTileHeight: 60,
               leading: const Icon(Icons.info_outline_rounded),

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/data/profile.dart';
 import '../../core/providers.dart';
+import '../../core/widgets/obsidian_card.dart';
 
 /// Profile chuno / banao — onboarding ka pehla kadam (v4 delta: pehle profile,
 /// phir "tum kahan ho?"). Ek hi profile ho to chooser apne aap skip hota hai
@@ -39,7 +40,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final theme = Theme.of(context);
     final state = ref.watch(profilesProvider);
 
-    return Scaffold(
+    return ObsidianScaffold(
       appBar: AppBar(title: const Text('कौन पढ़ रहा है?')),
       body: ListView(
         padding: const EdgeInsets.only(top: 12, bottom: 24),
@@ -54,7 +55,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           ),
           const SizedBox(height: 8),
           for (final p in state.profiles)
-            Card(
+            ObsidianCard(
               child: ListTile(
                 minTileHeight: 72,
                 leading: CircleAvatar(
@@ -82,16 +83,16 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           if (!_creating)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: FilledButton.icon(
-                icon: const Icon(Icons.add_rounded),
-                label: Text(state.profiles.isEmpty
+              child: GradientButton(
+                icon: Icons.add_rounded,
+                label: state.profiles.isEmpty
                     ? 'पहला profile बनाओ'
-                    : 'नया profile बनाओ'),
+                    : 'नया profile बनाओ',
                 onPressed: () => setState(() => _creating = true),
               ),
             )
           else
-            Card(
+            ObsidianCard(
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(
@@ -129,9 +130,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       ],
                     ),
                     const SizedBox(height: 16),
-                    FilledButton(
+                    GradientButton(
+                      label: 'Profile बनाओ',
                       onPressed: _create,
-                      child: const Text('Profile बनाओ'),
                     ),
                     TextButton(
                       onPressed: () => setState(() => _creating = false),
