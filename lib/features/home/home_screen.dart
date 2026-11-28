@@ -85,14 +85,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             // naam seedha tasveer par, gehra rang + halki safed
             // text-shadow ke saath taaki har akshar saaf padhe.
             SizedBox(
-              height: 176,
+              height: 138,
               child: Stack(
                 fit: StackFit.expand,
                 children: [
                   Image.asset(
                     'assets/images/welcome_career.webp',
                     fit: BoxFit.cover,
-                    alignment: const Alignment(0, -0.30),
+                    alignment: const Alignment(0, -0.05),
                   ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
@@ -234,11 +234,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     children: [
                       // ---------- Do fields ki tulna ----------
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 10, 16, 2),
+                        padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
                         child: WaterCard(
                           onTap: () => context.push('/compare'),
                           child: Padding(
-                            padding: const EdgeInsets.all(16),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 10),
                             child: Row(
                               children: [
                                 const Icon(Icons.compare_arrows_rounded,
@@ -258,11 +259,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ),
                       ),
                       SizedBox(
-                        height: 52,
+                        height: 46,
                         child: ListView(
                           scrollDirection: Axis.horizontal,
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 16, vertical: 8),
+                              horizontal: 16, vertical: 5),
                           children: [
                             Padding(
                               padding: const EdgeInsets.only(right: 8),
@@ -288,7 +289,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       ),
                       Expanded(
                         child: GridView.builder(
-                          padding: const EdgeInsets.fromLTRB(16, 6, 16, 20),
+                          padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
                           gridDelegate:
                               const SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 2,
