@@ -292,14 +292,21 @@ class WaterScaffold extends StatelessWidget {
   }
 }
 
-/// Liquid glass search pill — user ki reference tasveer jaisi banawat:
-/// peeche **asal behti liquid lahar** (generated art) jo pill ke upar
-/// aur neeche ubharti hai, aas-paas boondein; aage safed glass pill
-/// chamakti rim, gloss sheen aur gehri naram parchhaai ke saath.
+/// Liquid glass search pill — user ki reference tasveer **bina kisi
+/// badlav ke**: usi tasveer ko pill ke aas-paas crop karke
+/// (assets/images/search_reference.webp, 735×394) base banaya gaya hai —
+/// safed glass pill, upar-neeche behti glossy neeli liquid lahar,
+/// aas-paas boondein, daayein divider + magnifier, sab tasveer ka hai.
+/// Tasveer ke pill par chhapa shabd ("Searchralism") asal input se
+/// dhakta hai: pill ke andar ke rang se mila ek patch us shabd ko
+/// dhakta hai aur usi jagah par asal TextField overlay hai — dikhai
+/// 100% wahi, likhna/search asal. Magnifier wali jagah par tap =
+/// search submit.
 class LiquidSearchBar extends StatelessWidget {
   final TextEditingController controller;
   final String hint;
   final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
   final VoidCallback? onTap;
   final bool readOnly;
   final FocusNode? focusNode;
@@ -309,116 +316,121 @@ class LiquidSearchBar extends StatelessWidget {
     required this.controller,
     required this.hint,
     this.onChanged,
+    this.onSubmitted,
     this.onTap,
     this.readOnly = false,
     this.focusNode,
   });
 
+  // Cropped reference (735×394) me pill ki maapi hui sthiti (anjuman):
+  static const _pillLeft = 0.143; // pill ka baayein kinara / chaudai
+  static const _pillRight = 0.882; // pill ka daayein kinara / chaudai
+  static const _pillTop = 0.3925; // pill ka upar kinara / unchai
+  static const _pillBottom = 0.580; // pill ka neeche kinara / unchai
+  static const _dividerX = 0.739; // divider ki jagah / chaudai
+  static const _textX = 0.198; // chhape shabd ki shuruaat / chaudai
+
   @override
   Widget build(BuildContext context) {
-    final p = paletteOf(context);
-    const pillRadius = BorderRadius.all(Radius.circular(999));
-    return SizedBox(
-      height: 112,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          // Peeche behti liquid — pill se chaudi, upar-neeche ubhri hui.
-          Positioned(
-            left: -14,
-            right: -14,
-            top: 0,
-            bottom: 0,
-            child: Image.asset(
-              'assets/images/liquid_wave.webp',
-              fit: BoxFit.cover,
-              alignment: Alignment.center,
-            ),
-          ),
-          // Aage glass pill.
-          Positioned(
-            left: 6,
-            right: 6,
-            top: 28,
-            child: Container(
-              height: 56,
-              decoration: BoxDecoration(
-                borderRadius: pillRadius,
-                gradient: const LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.white,
-                    Color(0xFFF4FBFE),
-                    Color(0xFFE8F6FC),
-                  ],
-                  stops: [0.0, 0.55, 1.0],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final w = constraints.maxWidth;
+        final h = w * 394 / 735;
+        final pillTop = h * _pillTop;
+        final pillH = h * (_pillBottom - _pillTop);
+        const ink = Color(0xFF10222E);
+        return SizedBox(
+          height: h,
+          child: Stack(
+            children: [
+              // Asal reference tasveer — liquid, boondein, pill, sab wahi.
+              Positioned.fill(
+                child: Image.asset(
+                  'assets/images/search_reference.webp',
+                  fit: BoxFit.fill,
                 ),
-                border:
-                    Border.all(color: Colors.white.withOpacity(0.95), width: 1.4),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.aquaDeep.withOpacity(0.28),
-                    blurRadius: 22,
-                    offset: const Offset(0, 10),
-                  ),
-                  BoxShadow(
-                    color: AppColors.aqua.withOpacity(0.14),
-                    blurRadius: 8,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
               ),
-              child: Stack(
-                children: [
-                  const GlassSheen(borderRadius: pillRadius, strength: 0.8),
-                  Row(
-                    children: [
-                      const SizedBox(width: 18),
-                      const Icon(AppIcons.drop,
-                          size: 20, color: AppColors.aquaLight),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: TextField(
-                          controller: controller,
-                          focusNode: focusNode,
-                          readOnly: readOnly,
-                          onTap: onTap,
-                          onChanged: onChanged,
-                          style: Theme.of(context).textTheme.bodyLarge,
-                          decoration: InputDecoration(
-                            hintText: hint,
-                            hintStyle: Theme.of(context)
-                                .textTheme
-                                .bodyLarge
-                                ?.copyWith(color: p.dim),
-                            filled: false,
-                            border: InputBorder.none,
-                            enabledBorder: InputBorder.none,
-                            focusedBorder: InputBorder.none,
-                            isDense: true,
-                            contentPadding: EdgeInsets.zero,
-                          ),
-                        ),
-                      ),
-                      Container(
-                        width: 1,
-                        height: 26,
-                        color: p.border,
-                      ),
-                      const Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16),
-                        child: Icon(AppIcons.search,
-                            size: 24, color: AppColors.aquaDeep),
-                      ),
-                    ],
+              // Chhapa shabd dhakne wala patch — pill ke andar ke rang
+              // (naapa hua ~ (211,224,237)) se mila hua; daayein taraf
+              // dheere-dheere tasveer me ghul jata hai.
+              Positioned(
+                left: w * (_pillLeft + 0.008),
+                top: pillTop + pillH * 0.10,
+                width: w * 0.36,
+                height: pillH * 0.80,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.horizontal(
+                      left: Radius.circular(pillH * 0.40),
+                    ),
+                    gradient: const LinearGradient(
+                      begin: Alignment.centerLeft,
+                      end: Alignment.centerRight,
+                      colors: [
+                        Color(0xFFD3E1EE),
+                        Color(0xFFD3E1EE),
+                        Color(0x00D3E1EE),
+                      ],
+                      stops: [0.0, 0.70, 1.0],
+                    ),
                   ),
-                ],
+                ),
               ),
-            ),
+              // Asal input — pill ke andar, chhape shabd ki hi jagah se.
+              Positioned(
+                left: w * _textX,
+                right: w * (1 - _dividerX + 0.006),
+                top: pillTop,
+                height: pillH,
+                child: Center(
+                  child: TextField(
+                    controller: controller,
+                    focusNode: focusNode,
+                    readOnly: readOnly,
+                    onTap: onTap,
+                    onChanged: onChanged,
+                    onSubmitted: onSubmitted,
+                    textInputAction: TextInputAction.search,
+                    maxLines: 1,
+                    style: TextStyle(
+                      fontSize: h * 0.118,
+                      color: ink,
+                      height: 1.1,
+                    ),
+                    decoration: InputDecoration(
+                      hintText: hint,
+                      hintStyle: TextStyle(
+                        fontSize: h * 0.118,
+                        color: ink.withOpacity(0.55),
+                        height: 1.1,
+                      ),
+                      filled: false,
+                      border: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      isDense: true,
+                      contentPadding:
+                          const EdgeInsets.symmetric(horizontal: 2),
+                    ),
+                  ),
+                ),
+              ),
+              // Magnifier par tap = search submit (tasveer ka magnifier
+              // hi dikhta hai, upar sirf tap ki jagah hai).
+              Positioned(
+                left: w * (_dividerX + 0.006),
+                right: w * (1 - _pillRight - 0.006),
+                top: pillTop,
+                height: pillH,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => onSubmitted?.call(controller.text),
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

@@ -170,6 +170,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 controller: _searchCtrl,
                 hint: s.searchHint,
                 onChanged: (v) => setState(() => _query = v),
+                onSubmitted: (_) => FocusScope.of(context).unfocus(),
               ),
             ),
             // --- Body ---
