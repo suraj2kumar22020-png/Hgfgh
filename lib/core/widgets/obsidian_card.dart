@@ -21,26 +21,28 @@ class ObsidianCard extends StatelessWidget {
     this.borderRadius = const BorderRadius.all(Radius.circular(24)),
   });
 
-  static BoxDecoration decoration({
+  static BoxDecoration decoration(
+    BuildContext context, {
     Color? color,
     BorderRadius borderRadius =
         const BorderRadius.all(Radius.circular(24)),
   }) {
+    final p = paletteOf(context);
     return BoxDecoration(
-      color: color ?? AppColors.surface,
+      color: color ?? p.surface,
       borderRadius: borderRadius,
-      border: Border.all(color: AppColors.cardBorder),
-      boxShadow: const [
-        // Upar-bayein halki safed roshni — ubhra hua ehsaas.
+      border: Border.all(color: p.border),
+      boxShadow: [
+        // Upar-bayein halki roshni — ubhra hua ehsaas.
         BoxShadow(
-          color: Color(0x0DFFFFFF),
-          offset: Offset(-3, -3),
+          color: p.shadowLight,
+          offset: const Offset(-3, -3),
           blurRadius: 8,
         ),
-        // Neeche-dayein gehri kaali parchhaai.
+        // Neeche-dayein naram gehri parchhaai.
         BoxShadow(
-          color: Color(0x80000000),
-          offset: Offset(5, 8),
+          color: p.shadowDark,
+          offset: const Offset(5, 8),
           blurRadius: 18,
         ),
       ],
@@ -60,7 +62,7 @@ class ObsidianCard extends StatelessWidget {
     return Container(
       margin:
           margin ?? const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
-      decoration: decoration(color: color, borderRadius: borderRadius),
+      decoration: decoration(context, color: color, borderRadius: borderRadius),
       child: inner,
     );
   }
@@ -83,6 +85,7 @@ class GradientButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = onPressed != null;
+    final p = paletteOf(context);
     return Container(
       constraints: const BoxConstraints(minHeight: 52),
       decoration: BoxDecoration(
@@ -92,7 +95,7 @@ class GradientButton extends StatelessWidget {
           end: Alignment.bottomRight,
           colors: enabled
               ? const [AppColors.violetLight, AppColors.violetDeep]
-              : const [AppColors.trackOff, AppColors.trackOff],
+              : [p.trackOff, p.trackOff],
         ),
         boxShadow: enabled
             ? [
@@ -119,7 +122,7 @@ class GradientButton extends StatelessWidget {
                 if (icon != null) ...[
                   Icon(icon,
                       size: 20,
-                      color: enabled ? AppColors.onViolet : AppColors.dim),
+                      color: enabled ? AppColors.onViolet : p.dim),
                   const SizedBox(width: 8),
                 ],
                 Flexible(
@@ -127,7 +130,7 @@ class GradientButton extends StatelessWidget {
                     label,
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: enabled ? AppColors.onViolet : AppColors.dim,
+                          color: enabled ? AppColors.onViolet : p.dim,
                         ),
                   ),
                 ),
@@ -141,7 +144,8 @@ class GradientButton extends StatelessWidget {
 }
 
 /// Scaffold jiska background Obsidian gradient hai —
-/// upar #1B1B26, neeche #14141C (reference jaisa).
+/// Dark: upar #1B1B26, neeche #14141C; Light: usi ka ujla roop.
+/// Mode badalne par gradient aaram se cross-fade hota hai.
 class ObsidianScaffold extends StatelessWidget {
   final PreferredSizeWidget? appBar;
   final Widget body;
@@ -156,15 +160,18 @@ class ObsidianScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = paletteOf(context);
     return Scaffold(
       appBar: appBar,
       bottomNavigationBar: bottomNavigationBar,
-      body: Container(
-        decoration: const BoxDecoration(
+      body: AnimatedContainer(
+        duration: const Duration(milliseconds: 350),
+        curve: Curves.easeInOut,
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [AppColors.bgTop, AppColors.bgBottom],
+            colors: [p.bgTop, p.bgBottom],
           ),
         ),
         child: body,

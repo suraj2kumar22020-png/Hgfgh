@@ -106,16 +106,18 @@ class AppShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = paletteOf(context);
     return Scaffold(
       body: shell,
       bottomNavigationBar: Container(
-        color: AppColors.bgBottom,
+        color: p.bgBottom,
         child: SafeArea(
           top: false,
           child: Container(
             margin: const EdgeInsets.fromLTRB(16, 8, 16, 12),
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
             decoration: ObsidianCard.decoration(
+              context,
               borderRadius: BorderRadius.circular(999),
             ),
             child: Row(
@@ -157,6 +159,8 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = paletteOf(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(999),
@@ -187,7 +191,7 @@ class _NavItem extends StatelessWidget {
               child: Icon(
                 icon,
                 size: 24,
-                color: selected ? AppColors.onViolet : AppColors.dim,
+                color: selected ? AppColors.onViolet : p.dim,
               ),
             ),
             const SizedBox(height: 3),
@@ -197,7 +201,9 @@ class _NavItem extends StatelessWidget {
                 fontSize: 12,
                 height: 1.2,
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
-                color: selected ? AppColors.violetLight : AppColors.dim,
+                color: selected
+                    ? (dark ? AppColors.violetLight : AppColors.violetDeep)
+                    : p.dim,
               ),
             ),
           ],

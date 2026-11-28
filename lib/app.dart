@@ -13,14 +13,17 @@ class RaastaApp extends ConsumerWidget {
     // Pehle khulne par bundle data DB me daalo (background me).
     ref.watch(appReadyProvider);
     final router = ref.watch(routerProvider);
+    // Default Dark (Obsidian); user ki save ki hui pasand ho to wahi.
+    final mode = ref.watch(themeModeProvider);
     return MaterialApp.router(
       title: 'Raasta',
       debugShowCheckedModeBanner: false,
-      theme: buildRaastaTheme(dark: true),
+      theme: buildRaastaTheme(dark: false),
       darkTheme: buildRaastaTheme(dark: true),
-      // Obsidian hi app ka ekmatra roop hai — system light mode par bhi
-      // yahi dikhega, taaki kahin purana teal look na bache.
-      themeMode: ThemeMode.dark,
+      themeMode: mode,
+      // Mode badalne par rang aaram se cross-fade hon.
+      themeAnimationDuration: const Duration(milliseconds: 350),
+      themeAnimationCurve: Curves.easeInOut,
       routerConfig: router,
     );
   }

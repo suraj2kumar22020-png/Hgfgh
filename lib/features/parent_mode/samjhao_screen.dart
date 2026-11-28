@@ -173,7 +173,7 @@ class SamjhaoScreen extends ConsumerWidget {
           const SizedBox(height: 20),
           Row(
             children: [
-              const Icon(AppIcons.listen, color: AppColors.violet),
+              Icon(AppIcons.listen, color: theme.colorScheme.primary),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(

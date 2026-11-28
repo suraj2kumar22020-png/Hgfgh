@@ -317,9 +317,9 @@ class _NodeCard extends ConsumerWidget {
                     overflow: TextOverflow.ellipsis),
               const Spacer(),
               if (node.isBuilding)
-                const Text('रास्ता बन रहा है',
+                Text('रास्ता बन रहा है',
                     style: TextStyle(
-                        color: AppColors.warningText,
+                        color: paletteOf(context).warningText,
                         fontWeight: FontWeight.w700,
                         fontSize: 13))
               else if (node.duration != null)
@@ -482,7 +482,7 @@ class _StepTile extends ConsumerWidget {
             CircleAvatar(
               radius: 18,
               backgroundColor: done
-                  ? AppColors.success
+                  ? paletteOf(context).success
                   : theme.colorScheme.primary,
               foregroundColor: Colors.white,
               child: done
@@ -535,7 +535,7 @@ class _CareerTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return ObsidianCard(
-      color: AppColors.heroTint,
+      color: paletteOf(context).heroTint,
       child: ListTile(
         minTileHeight: 72,
         leading: NodeIconBadge(node: career, size: 48),

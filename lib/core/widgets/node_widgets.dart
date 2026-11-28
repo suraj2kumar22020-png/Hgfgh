@@ -43,7 +43,7 @@ class NodeBadges extends StatelessWidget {
     if (node.lowCost) add(AppIcons.lowCost, 'कम ख़र्चे वाला रास्ता');
     if (node.stateSensitive) {
       add(AppIcons.stateWarn, 'हर राज्य में अलग',
-          fg: AppColors.warningText);
+          fg: paletteOf(context).warningText);
     }
     if (chips.isEmpty) return const SizedBox.shrink();
     return Wrap(spacing: 6, runSpacing: 4, children: chips);
@@ -56,16 +56,17 @@ class BuildingBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = paletteOf(context);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: AppColors.warningBg,
+        color: p.warningBg,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         children: [
-          const Icon(AppIcons.building, size: 18, color: AppColors.warningText),
+          Icon(AppIcons.building, size: 18, color: p.warningText),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -73,7 +74,7 @@ class BuildingBanner extends StatelessWidget {
               style: Theme.of(context)
                   .textTheme
                   .bodySmall
-                  ?.copyWith(color: AppColors.warningText),
+                  ?.copyWith(color: p.warningText),
             ),
           ),
         ],

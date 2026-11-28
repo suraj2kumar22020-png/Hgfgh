@@ -7,6 +7,7 @@ import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/node_icons.dart';
 import '../../core/widgets/obsidian_card.dart';
+import '../../core/widgets/theme_toggle.dart';
 
 /// Ghar (v4 screen 5): namaskar + Mera Raasta card + deadline card +
 /// Hafte ka Field + 5 jad-darwaze. Pehle screen par ek hi bada kaam.
@@ -45,6 +46,8 @@ class HomeScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('रास्ता'),
         actions: [
+          const ThemeToggle(),
+          const SizedBox(width: 4),
           Padding(
             padding: const EdgeInsets.only(right: 12),
             child: GestureDetector(
@@ -73,7 +76,7 @@ class HomeScreen extends ConsumerWidget {
                   const TextSpan(text: 'नमस्ते, '),
                   TextSpan(
                     text: active.name,
-                    style: const TextStyle(color: AppColors.violet),
+                    style: TextStyle(color: theme.colorScheme.primary),
                   ),
                 ],
               ),
@@ -88,7 +91,7 @@ class HomeScreen extends ConsumerWidget {
 
           // ---- Mera Raasta card ----
           ObsidianCard(
-            color: AppColors.heroTint,
+            color: paletteOf(context).heroTint,
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -138,8 +141,8 @@ class HomeScreen extends ConsumerWidget {
             ObsidianCard(
               child: ListTile(
                 minTileHeight: 64,
-                leading: const Icon(AppIcons.calendar,
-                    color: AppColors.warningText),
+                leading: Icon(AppIcons.calendar,
+                    color: paletteOf(context).warningText),
                 title: Text(
                     '${nextExam['exam_id'] ?? 'Exam'} — आख़िरी तारीख़ पास है'),
                 subtitle: const Text('पूरी जानकारी रास्ते के पेज पर देखो'),
@@ -184,7 +187,7 @@ class HomeScreen extends ConsumerWidget {
           ObsidianCard(
             child: ListTile(
               minTileHeight: 64,
-              leading: const Icon(AppIcons.shield, color: AppColors.violet),
+              leading: Icon(AppIcons.shield, color: theme.colorScheme.primary),
               title: const Text('पैसे माँगे तो रुको — ठगी से बचो'),
               subtitle: const Text('लाल झंडे और भरोसे की जानकारी'),
               trailing: const Icon(AppIcons.forward),

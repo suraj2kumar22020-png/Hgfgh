@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
+import 'package:flutter/material.dart' show ThemeMode;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -13,6 +14,35 @@ final databaseProvider = Provider<AppDatabase>((ref) {
   final db = AppDatabase();
   ref.onDispose(db.close);
   return db;
+});
+
+// ---------------- Theme mode (Dark default; pasand DB setting me save) ----------------
+
+class ThemeModeNotifier extends StateNotifier<ThemeMode> {
+  final AppDatabase db;
+  ThemeModeNotifier(this.db) : super(ThemeMode.dark) {
+    load();
+  }
+
+  Future<void> load() async {
+    final v = await db.getSetting('theme_mode');
+    if (v == 'light') state = ThemeMode.light;
+    if (v == 'dark') state = ThemeMode.dark;
+  }
+
+  Future<void> setMode(ThemeMode mode) async {
+    state = mode;
+    await db.setSetting(
+        'theme_mode', mode == ThemeMode.light ? 'light' : 'dark');
+  }
+
+  Future<void> toggle() =>
+      setMode(state == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark);
+}
+
+final themeModeProvider =
+    StateNotifierProvider<ThemeModeNotifier, ThemeMode>((ref) {
+  return ThemeModeNotifier(ref.watch(databaseProvider));
 });
 
 final seedDataProvider = FutureProvider<SeedData>((ref) async {

@@ -40,7 +40,7 @@ class _StageScreenState extends ConsumerState<StageScreen> {
           const SizedBox(height: 8),
           for (final s in stageOptions)
             ObsidianCard(
-              color: _selected == s.id ? AppColors.selectedTint : null,
+              color: _selected == s.id ? paletteOf(context).selectedTint : null,
               child: ListTile(
                 minTileHeight: 64,
                 leading: Icon(

@@ -21,21 +21,21 @@ class TrustScreen extends ConsumerWidget {
         padding: const EdgeInsets.only(top: 12, bottom: 24),
         children: [
           ObsidianCard(
-            color: AppColors.warningBg,
+            color: paletteOf(context).warningBg,
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(AppIcons.alert,
-                      color: AppColors.warningText, size: 28),
+                  Icon(AppIcons.alert,
+                      color: paletteOf(context).warningText, size: 28),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       'किसी भी रास्ते पर कोई पैसे माँगे — "सीट पक्की", "नौकरी पक्की", '
                       '"बिना exam दाख़िला" — तो पहले रुको। यह ठगी हो सकती है।',
                       style: theme.textTheme.bodyLarge
-                          ?.copyWith(color: AppColors.warningText),
+                          ?.copyWith(color: paletteOf(context).warningText),
                     ),
                   ),
                 ],
@@ -60,8 +60,8 @@ class TrustScreen extends ConsumerWidget {
                     Text(((f)['warning_hi'] ?? '').toString()),
                     const SizedBox(height: 4),
                     Text(((f)['safe_step_hi'] ?? '').toString(),
-                        style: const TextStyle(
-                            color: AppColors.success,
+                        style: TextStyle(
+                            color: paletteOf(context).success,
                             fontWeight: FontWeight.w700)),
                   ],
                 ),

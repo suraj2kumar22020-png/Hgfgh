@@ -38,10 +38,11 @@ class ChatBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final p = paletteOf(context);
     final isStart = align == ChatBubbleAlign.start;
 
     final bool isPrimary = variant == ChatBubbleVariant.primary;
-    final Color fg = isPrimary ? AppColors.onViolet : AppColors.ink;
+    final Color fg = isPrimary ? AppColors.onViolet : p.ink;
 
     // Gol kinare; bubble wali taraf (neeche ka bahari kona) halki nok —
     // wahi kone par radius kam, baaki teenon par zyada.
@@ -64,9 +65,9 @@ class ChatBubble extends StatelessWidget {
                 colors: [AppColors.violetLight, AppColors.violetDeep],
               )
             : null,
-        color: isPrimary ? null : AppColors.surface,
+        color: isPrimary ? null : p.surface,
         borderRadius: radius,
-        border: isPrimary ? null : Border.all(color: AppColors.cardBorder),
+        border: isPrimary ? null : Border.all(color: p.border),
         boxShadow: [
           BoxShadow(
             color: isPrimary
@@ -151,17 +152,18 @@ class ChatBubbleReactions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = paletteOf(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: AppColors.surfaceHigh,
+        color: p.surfaceHigh,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: AppColors.cardBorder),
-        boxShadow: const [
+        border: Border.all(color: p.border),
+        boxShadow: [
           BoxShadow(
-            color: Color(0x59000000),
+            color: p.shadowDark,
             blurRadius: 4,
-            offset: Offset(0, 1),
+            offset: const Offset(0, 1),
           ),
         ],
       ),
