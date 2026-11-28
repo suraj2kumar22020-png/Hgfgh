@@ -129,12 +129,12 @@ class SamjhaoScreen extends ConsumerWidget {
 
           // 2) समय
           section(en ? '2. How long it takes' : '2. समय कितना लगेगा', [
-            if (course != null && nodeDuration(course!, en) != null)
+            if (course != null && nodeDuration(course, en) != null)
               guide(
-                  '${en ? 'Total time' : 'कुल समय'}: ${nodeDuration(course!, en)}'),
-            if (course != null && nodeTimeToJob(course!, en) != null)
+                  '${en ? 'Total time' : 'कुल समय'}: ${nodeDuration(course, en)}'),
+            if (course != null && nodeTimeToJob(course, en) != null)
               guide(
-                  '${en ? 'Time to first job' : 'पहली नौकरी तक'}: ${nodeTimeToJob(course!, en)}'),
+                  '${en ? 'Time to first job' : 'पहली नौकरी तक'}: ${nodeTimeToJob(course, en)}'),
           ]),
 
           // 3) ख़र्चा (band me — pakka number kabhi nahi)
@@ -178,8 +178,8 @@ class SamjhaoScreen extends ConsumerWidget {
 
           // 6) तारीख़
           section(en ? '6. Important dates' : '6. ज़रूरी तारीख़ें', [
-            if (course != null && nodeExamNote(course!, en) != null)
-              guide(nodeExamNote(course!, en)!)
+            if (course != null && nodeExamNote(course, en) != null)
+              guide(nodeExamNote(course, en)!)
             else
               guide(en
                   ? 'Exam dates are announced every year by the board/institute — checked dates will show on the path page.'

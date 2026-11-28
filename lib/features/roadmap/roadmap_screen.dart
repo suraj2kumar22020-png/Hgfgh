@@ -487,7 +487,11 @@ class _CareerDetails extends StatelessWidget {
     final growth = nodeGrowth(career, en);
     final t2j = nodeTimeToJob(career, en);
     final desc = nodeDesc(career, en);
-    if (jobs == null && aDay == null && growth == null && t2j == null && desc == null) {
+    if (jobs.isEmpty &&
+        aDay == null &&
+        growth.isEmpty &&
+        t2j == null &&
+        desc == null) {
       return const SizedBox.shrink();
     }
     return WaterCard(
@@ -507,7 +511,7 @@ class _CareerDetails extends StatelessWidget {
               _DetailLine(
                   icon: AppIcons.time, label: s.timeToJob, text: t2j),
             ],
-            if (jobs != null && jobs.isNotEmpty) ...[
+            if (jobs.isNotEmpty) ...[
               const SizedBox(height: 10),
               Text(s.jobs, style: theme.textTheme.titleMedium),
               const SizedBox(height: 4),
@@ -532,7 +536,7 @@ class _CareerDetails extends StatelessWidget {
               const SizedBox(height: 4),
               Text(aDay, style: theme.textTheme.bodyLarge),
             ],
-            if (growth != null && growth.isNotEmpty) ...[
+            if (growth.isNotEmpty) ...[
               const SizedBox(height: 10),
               Text(s.growth, style: theme.textTheme.titleMedium),
               const SizedBox(height: 4),

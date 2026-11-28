@@ -365,7 +365,7 @@ class _SphereCard extends StatelessWidget {
                     Text(
                       en ? 'Path being built' : 'रास्ता बन रहा है',
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
                         color: Color(0xFFF59E0B),
