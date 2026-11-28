@@ -293,10 +293,12 @@ class WaterScaffold extends StatelessWidget {
 }
 
 /// Liquid glass search pill — user ki reference tasveer **bina kisi
-/// badlav ke**: usi tasveer ko pill ke aas-paas crop karke
-/// (assets/images/search_reference.webp, 735×394) base banaya gaya hai —
-/// safed glass pill, upar-neeche behti glossy neeli liquid lahar,
-/// aas-paas boondein, daayein divider + magnifier, sab tasveer ka hai.
+/// badlav ke**: usi tasveer ko pill ke chaaron ore **tight crop** karke
+/// (assets/images/search_reference.webp, 694×203 — asal 735×394 se
+/// rows 90–293, cols 18–712; user ki bheji patli patti se template-match
+/// karke naapa gaya) base banaya gaya hai — safed glass pill se sati
+/// hui glossy neeli liquid lahar, aas-paas boondein, daayein divider +
+/// magnifier, sab tasveer ka hai.
 /// Tasveer ke pill par chhapa shabd ("Searchralism") asal input se
 /// dhakta hai: pill ke andar ke rang se mila ek patch us shabd ko
 /// dhakta hai aur usi jagah par asal TextField overlay hai — dikhai
@@ -322,20 +324,21 @@ class LiquidSearchBar extends StatelessWidget {
     this.focusNode,
   });
 
-  // Cropped reference (735×394) me pill ki maapi hui sthiti (anjuman):
-  static const _pillLeft = 0.143; // pill ka baayein kinara / chaudai
-  static const _pillRight = 0.882; // pill ka daayein kinara / chaudai
-  static const _pillTop = 0.3925; // pill ka upar kinara / unchai
-  static const _pillBottom = 0.580; // pill ka neeche kinara / unchai
-  static const _dividerX = 0.739; // divider ki jagah / chaudai
-  static const _textX = 0.198; // chhape shabd ki shuruaat / chaudai
+  // Tight-cropped reference (694×203) me pill ki sthiti — asal
+  // 735×394 wale maape anshon ko crop ke hisaab se badla hua:
+  static const _pillLeft = 0.1255; // pill ka baayein kinara / chaudai
+  static const _pillRight = 0.9082; // pill ka daayein kinara / chaudai
+  static const _pillTop = 0.3184; // pill ka upar kinara / unchai
+  static const _pillBottom = 0.6824; // pill ka neeche kinara / unchai
+  static const _dividerX = 0.7567; // divider ki jagah / chaudai
+  static const _textX = 0.1838; // chhape shabd ki shuruaat / chaudai
 
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
         final w = constraints.maxWidth;
-        final h = w * 394 / 735;
+        final h = w * 203 / 694;
         final pillTop = h * _pillTop;
         final pillH = h * (_pillBottom - _pillTop);
         const ink = Color(0xFF10222E);
@@ -356,7 +359,7 @@ class LiquidSearchBar extends StatelessWidget {
               Positioned(
                 left: w * (_pillLeft + 0.008),
                 top: pillTop + pillH * 0.10,
-                width: w * 0.36,
+                width: w * 0.3813,
                 height: pillH * 0.80,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
@@ -393,14 +396,14 @@ class LiquidSearchBar extends StatelessWidget {
                     textInputAction: TextInputAction.search,
                     maxLines: 1,
                     style: TextStyle(
-                      fontSize: h * 0.118,
+                      fontSize: pillH * 0.63,
                       color: ink,
                       height: 1.1,
                     ),
                     decoration: InputDecoration(
                       hintText: hint,
                       hintStyle: TextStyle(
-                        fontSize: h * 0.118,
+                        fontSize: pillH * 0.63,
                         color: ink.withOpacity(0.55),
                         height: 1.1,
                       ),

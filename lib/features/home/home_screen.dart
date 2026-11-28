@@ -199,8 +199,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               error: (_, __) => const SizedBox.shrink(),
             ),
             // --- Liquid search pill ---
+            // CAREER header se ekadam sata hua (upar gap sirf 2) —
+            // tight-crop wala patla band kam se kam jagah khata hai.
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+              padding: const EdgeInsets.fromLTRB(16, 2, 16, 4),
               child: LiquidSearchBar(
                 controller: _searchCtrl,
                 hint: s.searchHint,
