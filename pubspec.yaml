@@ -1,7 +1,7 @@
 name: raasta
 description: "Raasta — Class 9 se pehli naukri tak, har bacche ka jaancha hua kadam-dar-kadam raasta. Muft, Hindi-first, offline."
 publish_to: 'none'
-version: 0.5.1+8
+version: 0.6.0+9
 
 environment:
   sdk: ^3.5.4
@@ -39,6 +39,15 @@ flutter:
     - assets/data/success_stories.json
     - assets/images/fields/
   fonts:
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito-Regular.ttf
+        - asset: assets/fonts/Nunito-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Nunito-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Nunito-ExtraBold.ttf
+          weight: 800
     - family: NotoSansDevanagari
       fonts:
         - asset: assets/fonts/NotoSansDevanagari-Regular.ttf

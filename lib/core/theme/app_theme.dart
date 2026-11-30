@@ -1,31 +1,44 @@
 import 'package:flutter/material.dart';
 
-/// Raasta Design System — **Liquid Water Glass** (FINAL style lock,
-/// user ka order 2026-11-28): user ki bheji hui liquid-water search bar
-/// wali tasveer se — halka aqua-neela/safed theme, paani ki boondon aur
-/// behti lahar wala bhaav, glass pill aakar har cheez me (border, button,
-/// card, chip, toggle, search, bottom nav).
+/// Raasta Design System — **Search-Style Final** (user ki FINAL pasand,
+/// 2026-11-30): preview page `raasta-home-search-style-preview` wali
+/// style poore app par — user ki bheji liquid search pill wali tasveer
+/// se pakki hui values:
+///   • Saara text ek hi **slate grey #5A6D7E** (pill ke "Search any
+///     field…" text jaisa — kaala/charcoal nahi)
+///   • Saare borders **grey rim #93A7B6**, ~2px, gol kone
+///   • Har element ke neeche **naram neeli-grey parchhaai**
+///     (0 14px 28px rgba(74,104,130,0.18) + 0 4px 10px rgba(74,104,130,0.10))
+///     aur andar upar safed highlight — tairta hua glass asar
+///   • Font **Nunito** (gol-kinare wala rounded sans); Devanagari ke
+///     liye Noto Sans Devanagari fallback
+///   • Paani wala halka aqua mahaul background/liquid art me bana hai;
+///     aqua sirf accent (progress, path glow, toggle on) ke roop me.
 /// Ek hi theme hai — koi dark mode nahi; [buildRaastaTheme] ka `dark`
 /// param sirf purane calls/tests ke liye rakha hai, dono haal me yahi
-/// water theme banta hai.
-/// Font: Noto Sans Devanagari (bundle) + Noto Sans fallback.
+/// theme banta hai.
 /// Body 17sp, line-height ~1.65. Har button kam se kam 48x48dp.
 abstract final class AppColors {
-  // --- Liquid Water Glass palette (FINAL) ---
-  static const bgTop = Color(0xFFF2FAFE); // gradient upar — sabse halka aqua
-  static const bgBottom = Color(0xFFD8EFFA); // gradient neeche — gehra aqua
+  // --- Search-Style Final palette (v0.6.0) ---
+  static const bgTop = Color(0xFFF4FAFC); // gradient upar — sabse halka aqua
+  static const bgBottom = Color(0xFFE2EFF5); // gradient neeche — gehra sira
   static const surface = Color(0xFFFFFFFF); // glass card
-  static const surfaceHigh = Color(0xFFE9F6FC); // ubhra hua / muted bubble
-  static const heroTint = Color(0xFFD6F0FD); // aqua-mila hero card
-  static const selectedTint = Color(0xFFC7E9FB); // chuna hua card
-  static const aqua = Color(0xFF0284C7); // mukhya accent
+  static const surfaceHigh = Color(0xFFE9F2F7); // ubhra hua / muted bubble
+  static const heroTint = Color(0xFFE2EFF5); // halka slate-aqua hero card
+  static const selectedTint = Color(0xFFDCEBF2); // chuna hua card (chip .on)
+  static const aqua = Color(0xFF0284C7); // accent (sirf kaam ke sthan par)
   static const aquaLight = Color(0xFF38BDF8); // gradient halka sira
   static const aquaDeep = Color(0xFF0369A1); // gradient gehra sira
   static const onAqua = Color(0xFFFFFFFF); // aqua gradient par safed text
-  static const ink = Color(0xFF0B3B54); // mukhya text — gehra samundari neela
-  static const dim = Color(0xFF5E7E90); // halka text
-  static const cardBorder = Color(0xFFBEE3F4); // halki aqua kinari
-  static const trackOff = Color(0xFFD3EAF5); // toggle/slider band haal
+  static const ink = Color(0xFF5A6D7E); // SAAARA text — slate grey (FINAL)
+  static const dim = Color(0xFF6E8496); // halka slate (usi parivaar ka)
+  static const cardBorder = Color(0xFF93A7B6); // grey rim (FINAL)
+  static const rim = Color(0xFF93A7B6); // wahi grey rim — borders ke liye
+  static const fillTop = Color(0xFFFBFDFE); // gloss fill upar
+  static const fillBottom = Color(0xFFE9F2F7); // gloss fill neeche
+  static const softShadow = Color(0x2E4A6882); // rgba(74,104,130,0.18)
+  static const softShadow2 = Color(0x1A4A6882); // rgba(74,104,130,0.10)
+  static const trackOff = Color(0xFFDCE7EE); // toggle/slider band haal
 
   // --- Semantic rang ---
   static const success = Color(0xFF15803D);
@@ -86,8 +99,8 @@ class WaterPalette {
     required this.success,
   });
 
-  /// Liquid Water Glass — halka aqua/safed, glass kinarein,
-  /// aqua-neeli naram parchhaaiyaan.
+  /// Search-Style Final — slate text, grey rim, naram neeli-grey
+  /// parchhaai, halka aqua mahaul.
   static const water = WaterPalette(
     bgTop: AppColors.bgTop,
     bgBottom: AppColors.bgBottom,
@@ -99,9 +112,9 @@ class WaterPalette {
     dim: AppColors.dim,
     border: AppColors.cardBorder,
     shadowLight: Color(0xE6FFFFFF),
-    shadowDark: Color(0x2E4E9BC4),
+    shadowDark: AppColors.softShadow,
     trackOff: AppColors.trackOff,
-    inputFill: Color(0xFFF0F9FD),
+    inputFill: Color(0xFFF4FAFC),
     warningBg: AppColors.warningBg,
     warningText: AppColors.warningText,
     success: AppColors.success,
@@ -203,8 +216,8 @@ ThemeData buildRaastaTheme({required bool dark}) {
     onSurfaceVariant: p.dim,
   );
 
-  const fontFamily = 'NotoSansDevanagari';
-  const fallback = ['NotoSans'];
+  const fontFamily = 'Nunito';
+  const fallback = ['NotoSansDevanagari', 'NotoSans'];
 
   final base = TextTheme(
     headlineMedium: TextStyle(
@@ -251,9 +264,10 @@ ThemeData buildRaastaTheme({required bool dark}) {
     cardTheme: CardTheme(
       elevation: 0,
       color: p.surface,
+      shadowColor: AppColors.softShadow,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(24),
-        side: BorderSide(color: p.border),
+        side: const BorderSide(color: AppColors.rim, width: 2),
       ),
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
     ),
@@ -269,21 +283,21 @@ ThemeData buildRaastaTheme({required bool dark}) {
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         minimumSize: const Size(48, 52),
-        foregroundColor: AppColors.aquaDeep,
-        textStyle: base.labelLarge?.copyWith(color: AppColors.aquaDeep),
-        side: BorderSide(color: accent.withOpacity(0.55)),
+        foregroundColor: p.ink,
+        textStyle: base.labelLarge?.copyWith(color: p.ink),
+        side: const BorderSide(color: AppColors.rim, width: 2),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(foregroundColor: AppColors.aquaDeep),
+      style: TextButton.styleFrom(foregroundColor: p.ink),
     ),
     chipTheme: ChipThemeData(
       backgroundColor: p.surfaceHigh,
       selectedColor: p.selectedTint,
       labelStyle: base.bodySmall?.copyWith(color: p.ink),
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-      side: BorderSide(color: p.border),
+      side: const BorderSide(color: AppColors.rim, width: 1.5),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
     ),
     switchTheme: SwitchThemeData(
@@ -308,7 +322,7 @@ ThemeData buildRaastaTheme({required bool dark}) {
               ? AppColors.aqua
               : Colors.transparent),
       checkColor: const WidgetStatePropertyAll(Colors.white),
-      side: BorderSide(color: AppColors.aquaDeep.withOpacity(0.6), width: 2),
+      side: const BorderSide(color: AppColors.rim, width: 2),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
     ),
     progressIndicatorTheme: const ProgressIndicatorThemeData(
@@ -319,11 +333,11 @@ ThemeData buildRaastaTheme({required bool dark}) {
       fillColor: p.inputFill,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(999),
-        borderSide: BorderSide(color: p.border),
+        borderSide: const BorderSide(color: AppColors.rim, width: 1.5),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(999),
-        borderSide: BorderSide(color: p.border),
+        borderSide: const BorderSide(color: AppColors.rim, width: 1.5),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(999),

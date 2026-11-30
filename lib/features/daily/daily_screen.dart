@@ -113,13 +113,13 @@ class DailyScreen extends ConsumerWidget {
               child: Row(
                 children: [
                   const Icon(Icons.emoji_events_rounded,
-                      color: AppColors.aquaDeep, size: 28),
+                      color: AppColors.ink, size: 28),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(s.viewProgressCard,
                         style: theme.textTheme.titleMedium),
                   ),
-                  const Icon(AppIcons.forward, color: AppColors.aqua),
+                  const Icon(AppIcons.forward, color: AppColors.ink),
                 ],
               ),
             ),
@@ -134,7 +134,7 @@ class DailyScreen extends ConsumerWidget {
                 child: Row(
                   children: [
                     const Icon(AppIcons.step,
-                        color: AppColors.aquaDeep, size: 28),
+                        color: AppColors.ink, size: 28),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(
@@ -146,7 +146,7 @@ class DailyScreen extends ConsumerWidget {
                         ],
                       ),
                     ),
-                    const Icon(AppIcons.forward, color: AppColors.aqua),
+                    const Icon(AppIcons.forward, color: AppColors.ink),
                   ],
                 ),
               ),
@@ -187,7 +187,7 @@ class DailyScreen extends ConsumerWidget {
                         ],
                       ),
                     ),
-                    const Icon(AppIcons.forward, color: AppColors.aqua),
+                    const Icon(AppIcons.forward, color: AppColors.ink),
                   ],
                 ),
               ),
@@ -241,7 +241,7 @@ class _ExamCard extends ConsumerWidget {
             Row(
               children: [
                 const Icon(AppIcons.calendar,
-                    color: AppColors.aquaDeep, size: 26),
+                    color: AppColors.ink, size: 26),
                 const SizedBox(width: 10),
                 Text(en ? 'Exam countdown' : 'परीक्षा countdown',
                     style: theme.textTheme.titleMedium),
@@ -256,7 +256,7 @@ class _ExamCard extends ConsumerWidget {
                         ? (en ? 'Exam is TODAY 🔥' : 'परीक्षा आज है 🔥')
                         : (en ? 'Exam date has passed' : 'परीक्षा की तारीख़ निकल गई'),
                 style: theme.textTheme.headlineMedium
-                    ?.copyWith(color: AppColors.aquaDeep),
+                    ?.copyWith(color: AppColors.ink),
               ),
               Text(
                 '${daily.examName} • ${dayKey(daily.examDate!)}',
@@ -365,7 +365,7 @@ class _TaskSection extends ConsumerWidget {
                 Expanded(
                     child: Text(title, style: theme.textTheme.titleMedium)),
                 IconButton(
-                  icon: const Icon(AppIcons.add, color: AppColors.aquaDeep),
+                  icon: const Icon(AppIcons.add, color: AppColors.ink),
                   onPressed: () => _add(context, ref),
                   tooltip: en ? 'Add task' : 'काम जोड़ो',
                 ),
@@ -473,7 +473,7 @@ class _RoutineSection extends ConsumerWidget {
                     child: Text(en ? 'My daily routine' : 'मेरी रोज़ की routine',
                         style: theme.textTheme.titleMedium)),
                 IconButton(
-                  icon: const Icon(AppIcons.add, color: AppColors.aquaDeep),
+                  icon: const Icon(AppIcons.add, color: AppColors.ink),
                   onPressed: () => _add(context, ref),
                   tooltip: en ? 'Add' : 'जोड़ो',
                 ),
@@ -501,7 +501,7 @@ class _RoutineSection extends ConsumerWidget {
                   child: Text(r.time,
                       style: const TextStyle(
                           fontWeight: FontWeight.w700,
-                          color: AppColors.aquaDeep)),
+                          color: AppColors.ink)),
                 ),
                 title: Text(r.title),
                 trailing: IconButton(
@@ -587,7 +587,7 @@ class _NotifSection extends ConsumerWidget {
                 title: Text(en ? "Morning — Today's Step" : 'सुबह — आज का कदम'),
                 subtitle: Text(_fmt(daily.morningH, daily.morningM)),
                 secondary: IconButton(
-                  icon: const Icon(AppIcons.time, color: AppColors.aquaDeep),
+                  icon: const Icon(AppIcons.time, color: AppColors.ink),
                   onPressed: () => _pickTime(context, ref, morning: true),
                 ),
               ),
@@ -600,7 +600,7 @@ class _NotifSection extends ConsumerWidget {
                     : 'शाम — सिर्फ़ काम बाकी हो तो'),
                 subtitle: Text(_fmt(daily.eveningH, daily.eveningM)),
                 secondary: IconButton(
-                  icon: const Icon(AppIcons.time, color: AppColors.aquaDeep),
+                  icon: const Icon(AppIcons.time, color: AppColors.ink),
                   onPressed: () => _pickTime(context, ref, morning: false),
                 ),
               ),

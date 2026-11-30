@@ -65,9 +65,8 @@ void main() {
       for (final f in catalog.fields.where((x) => x.ready)) {
         final info = compareInfo(graph, f, true);
         expect(info.stepsCount, greaterThan(0), reason: f.id);
-        final hasCourse = graph
-            .stepsOf(f.pathId!)
-            .any((x) => x.type == NodeType.course);
+        final hasCourse =
+            graph.stepsOf(f.pathId!).any((x) => x.type == NodeType.course);
         if (hasCourse) {
           expect(info.mainCourseTime, isNotNull, reason: f.id);
         }
@@ -79,18 +78,39 @@ void main() {
     test('field-vishesh pehle, aam baad me', () {
       const all = [
         ScholarshipScheme(
-            id: 'g1', name: 'G', providerEn: 'P', providerHi: 'प',
-            whoEn: 'W', whoHi: 'क', tags: [], general: true),
+            id: 'g1',
+            name: 'G',
+            providerEn: 'P',
+            providerHi: 'प',
+            whoEn: 'W',
+            whoHi: 'क',
+            tags: [],
+            general: true),
         ScholarshipScheme(
-            id: 'm1', name: 'M', providerEn: 'P', providerHi: 'प',
-            whoEn: 'W', whoHi: 'क', tags: ['medical'], general: false),
+            id: 'm1',
+            name: 'M',
+            providerEn: 'P',
+            providerHi: 'प',
+            whoEn: 'W',
+            whoHi: 'क',
+            tags: ['medical'],
+            general: false),
         ScholarshipScheme(
-            id: 'e1', name: 'E', providerEn: 'P', providerHi: 'प',
-            whoEn: 'W', whoHi: 'क', tags: ['engineering'], general: false),
+            id: 'e1',
+            name: 'E',
+            providerEn: 'P',
+            providerHi: 'प',
+            whoEn: 'W',
+            whoHi: 'क',
+            tags: ['engineering'],
+            general: false),
       ];
       const field = CatalogField(
-          id: 'med.x', nameHi: 'क', nameEn: 'X',
-          categoryEn: 'Medical & Health', pathId: 'path.x');
+          id: 'med.x',
+          nameHi: 'क',
+          nameEn: 'X',
+          categoryEn: 'Medical & Health',
+          pathId: 'path.x');
       final list = scholarshipsFor(all, field);
       expect(list.map((s) => s.id), ['m1', 'g1']);
     });
@@ -100,17 +120,22 @@ void main() {
     final deva = RegExp(r'[ऀ-ॿ]');
 
     test('scholarships.json: asal yojanaen, saaf dono bhashaen', () {
-      final j = (jsonDecode(
-              File('assets/data/scholarships.json').readAsStringSync())
-          as Map)
-          .cast<String, dynamic>();
+      final j =
+          (jsonDecode(File('assets/data/scholarships.json').readAsStringSync())
+                  as Map)
+              .cast<String, dynamic>();
       final schemes = (j['schemes'] as List).cast<Map>();
       expect(schemes.length, greaterThanOrEqualTo(15));
       var generalCount = 0;
       for (final s in schemes) {
         final m = s.cast<String, dynamic>();
         for (final k in [
-          'id', 'name', 'provider_en', 'provider_hi', 'who_en', 'who_hi'
+          'id',
+          'name',
+          'provider_en',
+          'provider_hi',
+          'who_en',
+          'who_hi'
         ]) {
           expect((m[k] as String?)?.trim(), isNotEmpty,
               reason: '${m['id']}.$k khaali');
@@ -128,8 +153,8 @@ void main() {
 
     test('success_stories.json: asal kahaniyan, sahi field ids', () {
       final j = (jsonDecode(
-              File('assets/data/success_stories.json').readAsStringSync())
-          as Map)
+                  File('assets/data/success_stories.json').readAsStringSync())
+              as Map)
           .cast<String, dynamic>();
       final stories = (j['stories'] as Map).cast<String, dynamic>();
       expect(stories.length, greaterThanOrEqualTo(30));
@@ -140,7 +165,13 @@ void main() {
         expect(catalog.byId(e.key), isNotNull,
             reason: 'anjaan field id: ${e.key}');
         final m = (e.value as Map).cast<String, dynamic>();
-        for (final k in ['person', 'title_en', 'title_hi', 'story_en', 'story_hi']) {
+        for (final k in [
+          'person',
+          'title_en',
+          'title_hi',
+          'story_en',
+          'story_hi'
+        ]) {
           expect((m[k] as String?)?.trim(), isNotEmpty,
               reason: '${e.key}.$k khaali');
         }

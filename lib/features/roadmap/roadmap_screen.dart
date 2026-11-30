@@ -209,7 +209,7 @@ class RoadmapScreen extends ConsumerWidget {
                               child: Row(
                                 children: [
                                   const Icon(AppIcons.goal,
-                                      color: AppColors.aquaDeep),
+                                      color: AppColors.ink),
                                   const SizedBox(width: 10),
                                   Expanded(
                                     child: Text(s.goalSet,
@@ -565,7 +565,7 @@ class _PathRow extends ConsumerWidget {
                     child: Row(
                       children: [
                         const Icon(AppIcons.time,
-                            size: 16, color: AppColors.aquaDeep),
+                            size: 16, color: AppColors.ink),
                         const SizedBox(width: 5),
                         Expanded(
                           child: Text('${s.duration}: $duration',
@@ -587,7 +587,7 @@ class _PathRow extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Icon(AppIcons.factCheck,
-                            size: 16, color: AppColors.aquaDeep),
+                            size: 16, color: AppColors.ink),
                         const SizedBox(width: 5),
                         Expanded(
                           child: Text('${s.eligibility}: $eligibility',
@@ -603,7 +603,7 @@ class _PathRow extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Icon(AppIcons.exam,
-                            size: 16, color: AppColors.aquaDeep),
+                            size: 16, color: AppColors.ink),
                         const SizedBox(width: 5),
                         Expanded(
                           child: Text('${s.exam}: $examNote',
@@ -754,7 +754,7 @@ class _StartRow extends StatelessWidget {
                 child: Center(
                   child: Text(s.startHere,
                       style: theme.textTheme.titleMedium
-                          ?.copyWith(color: AppColors.aquaDeep)),
+                          ?.copyWith(color: AppColors.ink)),
                 ),
               ),
               Positioned(
@@ -880,7 +880,7 @@ class _CareerDetails extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Icon(AppIcons.chart,
-                          size: 17, color: AppColors.aquaDeep),
+                          size: 17, color: AppColors.ink),
                       const SizedBox(width: 6),
                       Expanded(
                           child: Text(g, style: theme.textTheme.bodyMedium)),
@@ -915,7 +915,7 @@ class _DetailLine extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 18, color: AppColors.aquaDeep),
+        Icon(icon, size: 18, color: AppColors.ink),
         const SizedBox(width: 6),
         Expanded(
           child: Text('$label: $text', style: theme.textTheme.bodyLarge),

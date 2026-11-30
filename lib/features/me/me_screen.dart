@@ -105,7 +105,7 @@ class MeScreen extends ConsumerWidget {
                 : ListTile(
                     minTileHeight: 64,
                     leading: const Icon(AppIcons.goal,
-                        color: AppColors.aquaDeep, size: 30),
+                        color: AppColors.ink, size: 30),
                     title: Text(goal.name(en)),
                     trailing: TextButton(
                       onPressed: () =>
@@ -246,7 +246,7 @@ class _BackupCardState extends ConsumerState<_BackupCard> {
           children: [
             Row(
               children: [
-                const Icon(Icons.backup_rounded, color: AppColors.aquaDeep),
+                const Icon(Icons.backup_rounded, color: AppColors.ink),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(s.backupTitle,

@@ -10,6 +10,7 @@ import '../../core/daily_providers.dart';
 import '../../core/extras_providers.dart';
 import '../../core/file_bridge.dart';
 import '../../core/providers.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/widgets/water_card.dart';
 
 /// Mahine ka Progress Card — is mahine poore kadam, streak, goal
@@ -81,10 +82,23 @@ class _ProgressCardScreenState extends ConsumerState<ProgressCardScreen> {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(24),
                 gradient: const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [Color(0xFF7DD3FC), Color(0xFF0369A1)],
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [AppColors.fillTop, AppColors.fillBottom],
                 ),
+                border: Border.all(color: AppColors.rim, width: 2),
+                boxShadow: const [
+                  BoxShadow(
+                    color: AppColors.softShadow,
+                    blurRadius: 28,
+                    offset: Offset(0, 14),
+                  ),
+                  BoxShadow(
+                    color: AppColors.softShadow2,
+                    blurRadius: 10,
+                    offset: Offset(0, 4),
+                  ),
+                ],
               ),
               child: Padding(
                 padding: const EdgeInsets.all(22),
@@ -97,19 +111,19 @@ class _ProgressCardScreenState extends ConsumerState<ProgressCardScreen> {
                         const SizedBox(width: 8),
                         Text(en ? 'Raasta' : 'रास्ता',
                             style: theme.textTheme.titleLarge?.copyWith(
-                                color: Colors.white,
+                                color: AppColors.ink,
                                 fontWeight: FontWeight.w800)),
                         const Spacer(),
                         Text('$monthName ${now.year}',
                             style: theme.textTheme.titleSmall
-                                ?.copyWith(color: Colors.white)),
+                                ?.copyWith(color: AppColors.ink)),
                       ],
                     ),
                     if (profile != null) ...[
                       const SizedBox(height: 10),
                       Text(profile.name,
                           style: theme.textTheme.titleMedium
-                              ?.copyWith(color: Colors.white)),
+                              ?.copyWith(color: AppColors.ink)),
                     ],
                     const SizedBox(height: 18),
                     Row(
@@ -134,7 +148,7 @@ class _ProgressCardScreenState extends ConsumerState<ProgressCardScreen> {
                         '— ${mp.goalDone}/${mp.goalTotal} '
                         '(${(mp.goalFraction * 100).round()}%)',
                         style: theme.textTheme.bodyMedium
-                            ?.copyWith(color: Colors.white),
+                            ?.copyWith(color: AppColors.ink),
                       ),
                       const SizedBox(height: 8),
                       ClipRRect(
@@ -142,8 +156,8 @@ class _ProgressCardScreenState extends ConsumerState<ProgressCardScreen> {
                         child: LinearProgressIndicator(
                           value: mp.goalFraction,
                           minHeight: 10,
-                          backgroundColor: Colors.white24,
-                          color: Colors.white,
+                          backgroundColor: AppColors.trackOff,
+                          color: AppColors.aqua,
                         ),
                       ),
                     ],
@@ -160,7 +174,7 @@ class _ProgressCardScreenState extends ConsumerState<ProgressCardScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.share_rounded, color: Color(0xFF0369A1)),
+                  const Icon(Icons.share_rounded, color: AppColors.ink),
                   const SizedBox(width: 10),
                   Text(s.shareCard, style: theme.textTheme.titleMedium),
                 ],
@@ -178,10 +192,10 @@ class _ProgressCardScreenState extends ConsumerState<ProgressCardScreen> {
       children: [
         Text(value,
             style: theme.textTheme.displaySmall?.copyWith(
-                color: Colors.white, fontWeight: FontWeight.w800)),
+                color: AppColors.ink, fontWeight: FontWeight.w800)),
         Text(label,
             style:
-                theme.textTheme.bodyMedium?.copyWith(color: Colors.white)),
+                theme.textTheme.bodyMedium?.copyWith(color: AppColors.ink)),
       ],
     );
   }

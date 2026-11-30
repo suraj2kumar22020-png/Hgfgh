@@ -6,9 +6,8 @@ import '../theme/app_theme.dart';
 /// roop (Bubble / BubbleGroup / BubbleReactions). React code yahan nahi
 /// chalta, isliye wahi look Flutter widgets me banayi gayi hai:
 /// - start (baayein) / end (daayein) alignment,
-/// - `primary` variant: violet gradient bubble, gehra text (apni taraf ki baat),
-/// - `muted` variant: Obsidian card-surface bubble, garam safed text
-///   (saamne wale ki baat),
+/// - `primary` variant: gehri gloss fill bubble, slate text (apni taraf ki baat),
+/// - `muted` variant: halki gloss bubble, slate text (saamne wale ki baat),
 /// - group me bubbles paas-paas, kam gap ke saath,
 /// - bubble ke neeche chhoti reaction pill.
 /// Samjhao screen me guide ki baatein isi shakal me dikhti hain — yeh sirf
@@ -42,7 +41,7 @@ class ChatBubble extends StatelessWidget {
     final isStart = align == ChatBubbleAlign.start;
 
     final bool isPrimary = variant == ChatBubbleVariant.primary;
-    final Color fg = isPrimary ? AppColors.onViolet : p.ink;
+    final Color fg = p.ink;
 
     // Gol kinare; bubble wali taraf (neeche ka bahari kona) halki nok —
     // wahi kone par radius kam, baaki teenon par zyada.
@@ -58,23 +57,21 @@ class ChatBubble extends StatelessWidget {
     final bubble = Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        gradient: isPrimary
-            ? const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [AppColors.violetLight, AppColors.violetDeep],
-              )
-            : null,
-        color: isPrimary ? null : p.surface,
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: isPrimary
+              ? const [AppColors.fillTop, AppColors.selectedTint]
+              : const [AppColors.fillTop, AppColors.fillBottom],
+        ),
         borderRadius: radius,
-        border: isPrimary ? null : Border.all(color: p.border),
-        boxShadow: [
+        border: Border.all(
+            color: AppColors.rim, width: isPrimary ? 2 : 1.5),
+        boxShadow: const [
           BoxShadow(
-            color: isPrimary
-                ? AppColors.violet.withOpacity(0.35)
-                : const Color(0x66000000),
-            blurRadius: isPrimary ? 16 : 10,
-            offset: const Offset(0, 4),
+            color: AppColors.softShadow2,
+            blurRadius: 10,
+            offset: Offset(0, 4),
           ),
         ],
       ),
@@ -158,7 +155,7 @@ class ChatBubbleReactions extends StatelessWidget {
       decoration: BoxDecoration(
         color: p.surfaceHigh,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: p.border),
+        border: Border.all(color: AppColors.rim, width: 1.2),
         boxShadow: [
           BoxShadow(
             color: p.shadowDark,

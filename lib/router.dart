@@ -170,16 +170,17 @@ class AppShell extends ConsumerWidget {
               borderRadius: BorderRadius.circular(999),
             ),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 for (final item in items)
-                  _NavItem(
-                    icon: item.$1,
-                    label: item.$2,
-                    selected: shell.currentIndex == item.$3,
-                    onTap: () => shell.goBranch(
-                      item.$3,
-                      initialLocation: item.$3 == shell.currentIndex,
+                  Expanded(
+                    child: _NavItem(
+                      icon: item.$1,
+                      label: item.$2,
+                      selected: shell.currentIndex == item.$3,
+                      onTap: () => shell.goBranch(
+                        item.$3,
+                        initialLocation: item.$3 == shell.currentIndex,
+                      ),
                     ),
                   ),
               ],
@@ -191,8 +192,9 @@ class AppShell extends ConsumerWidget {
   }
 }
 
-/// Floating glass pill bar ka ek item — chuna hua icon aqua gradient
-/// gole me chamakta hai, baaki dim.
+/// Floating gloss pill bar ka ek item — chuna hua icon preview page
+/// jaisi gloss gole (halki fill + grey rim) me aata hai, label slate
+/// bold; baaki slate halke vajan me.
 class _NavItem extends StatelessWidget {
   final IconData icon;
   final String label;
@@ -213,7 +215,7 @@ class _NavItem extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(999),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+        padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -223,15 +225,16 @@ class _NavItem extends StatelessWidget {
                   ? BoxDecoration(
                       shape: BoxShape.circle,
                       gradient: const LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [AppColors.aquaLight, AppColors.aqua],
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Colors.white, AppColors.fillBottom],
                       ),
-                      boxShadow: [
+                      border: Border.all(color: AppColors.rim, width: 2),
+                      boxShadow: const [
                         BoxShadow(
-                          color: AppColors.aqua.withOpacity(0.4),
-                          blurRadius: 16,
-                          offset: const Offset(0, 4),
+                          color: AppColors.softShadow2,
+                          blurRadius: 8,
+                          offset: Offset(0, 3),
                         ),
                       ],
                     )
@@ -239,17 +242,19 @@ class _NavItem extends StatelessWidget {
               child: Icon(
                 icon,
                 size: 24,
-                color: selected ? AppColors.onAqua : p.dim,
+                color: selected ? AppColors.ink : p.dim,
               ),
             ),
             const SizedBox(height: 3),
             Text(
               label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: 12,
                 height: 1.2,
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
-                color: selected ? AppColors.aquaDeep : p.dim,
+                color: selected ? AppColors.ink : p.dim,
               ),
             ),
           ],

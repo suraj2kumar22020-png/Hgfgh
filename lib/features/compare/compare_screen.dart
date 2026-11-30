@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/data/catalog.dart';
 import '../../core/data/compare.dart';
 import '../../core/providers.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/widgets/water_card.dart';
 
 /// Do fields ki aamne-saamne tulna — kul samay, kharcha, kadam,
@@ -65,7 +66,7 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
             child: Column(
               children: [
                 Icon(first ? Icons.looks_one_rounded : Icons.looks_two_rounded,
-                    color: const Color(0xFF0369A1)),
+                    color: AppColors.ink),
                 const SizedBox(height: 6),
                 Text(
                   f != null
@@ -100,7 +101,7 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
               child: Text(label,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.labelMedium
-                      ?.copyWith(color: const Color(0xFF0369A1))),
+                      ?.copyWith(color: AppColors.ink)),
             ),
             Expanded(
                 child: Text(vb,

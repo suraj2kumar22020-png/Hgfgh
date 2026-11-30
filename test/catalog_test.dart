@@ -12,11 +12,11 @@ void main() {
 
   setUpAll(() {
     final rawCat = File('assets/data/field_catalog.json').readAsStringSync();
-    catalog =
-        FieldCatalog.fromJson((jsonDecode(rawCat) as Map).cast<String, dynamic>());
+    catalog = FieldCatalog.fromJson(
+        (jsonDecode(rawCat) as Map).cast<String, dynamic>());
     final rawSeed = File('assets/data/roadmap_data.json').readAsStringSync();
-    graph = RoadmapGraph(
-        SeedData.fromJson((jsonDecode(rawSeed) as Map).cast<String, dynamic>()));
+    graph = RoadmapGraph(SeedData.fromJson(
+        (jsonDecode(rawSeed) as Map).cast<String, dynamic>()));
   });
 
   test('catalog me 250 fields aur 10 categories hain', () {
@@ -54,7 +54,8 @@ void main() {
       for (final kidId in path.children) {
         final kid = graph.node(kidId);
         if (kid == null) continue;
-        expect((kid.nameEn ?? '').trim(), isNotEmpty, reason: '${kid.id} nameEn');
+        expect((kid.nameEn ?? '').trim(), isNotEmpty,
+            reason: '${kid.id} nameEn');
         expect((kid.oneLineEn ?? '').trim(), isNotEmpty,
             reason: '${kid.id} oneLineEn');
         if (kid.eligibility != null) {

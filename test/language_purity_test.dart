@@ -23,7 +23,8 @@ void _scanEnFields(dynamic value, String path, List<String> bad) {
     value.forEach((k, v) {
       if (k is String && k.endsWith('_en')) {
         if (v is String && _devanagari.hasMatch(v)) {
-          bad.add('$path/$k me Devanagari: ${v.substring(0, v.length > 40 ? 40 : v.length)}');
+          bad.add(
+              '$path/$k me Devanagari: ${v.substring(0, v.length > 40 ? 40 : v.length)}');
         }
         if (v is List) {
           for (var i = 0; i < v.length; i++) {
@@ -58,7 +59,10 @@ void main() {
         for (final n in json['nodes'] as List) {
           if (n is! Map) continue;
           n.forEach((k, v) {
-            if (k is String && k.endsWith('_hi') && v is String && v.trim().isNotEmpty) {
+            if (k is String &&
+                k.endsWith('_hi') &&
+                v is String &&
+                v.trim().isNotEmpty) {
               final enKey = '${k.substring(0, k.length - 3)}_en';
               final ev = n[enKey];
               if (ev is! String || ev.trim().isEmpty) {

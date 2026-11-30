@@ -18,76 +18,82 @@ class LanguageScreen extends ConsumerWidget {
     final p = paletteOf(context);
     return WaterScaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Center(
-                child: Container(
-                  width: 118,
-                  height: 118,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border:
-                        Border.all(color: Colors.white.withOpacity(0.9), width: 2),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.aqua.withOpacity(0.35),
-                        blurRadius: 26,
-                        offset: const Offset(0, 12),
+        child: LayoutBuilder(
+          builder: (context, view) => SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: view.maxHeight),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Center(
+                      child: Container(
+                        width: 118,
+                        height: 118,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(color: AppColors.rim, width: 2),
+                          boxShadow: const [
+                            BoxShadow(
+                              color: AppColors.softShadow,
+                              blurRadius: 28,
+                              offset: Offset(0, 14),
+                            ),
+                            BoxShadow(
+                              color: AppColors.softShadow2,
+                              blurRadius: 10,
+                              offset: Offset(0, 4),
+                            ),
+                          ],
+                        ),
+                        child: ClipOval(
+                          child: Image.asset(
+                            'assets/images/liquid_drop.webp',
+                            fit: BoxFit.cover,
+                          ),
+                        ),
                       ),
-                      BoxShadow(
-                        color: Colors.white.withOpacity(0.8),
-                        blurRadius: 6,
-                        offset: const Offset(0, -2),
-                      ),
-                    ],
-                  ),
-                  child: ClipOval(
-                    child: Image.asset(
-                      'assets/images/liquid_drop.webp',
-                      fit: BoxFit.cover,
                     ),
-                  ),
+                    const SizedBox(height: 20),
+                    Text(
+                      'रास्ता • Raasta',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.headlineMedium,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'हर field का कदम-दर-कदम रास्ता\nEvery field, step by step',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium?.copyWith(color: p.dim),
+                    ),
+                    const SizedBox(height: 36),
+                    Text(
+                      'अपनी भाषा चुनो • Choose your language',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 16),
+                    _LangButton(
+                      title: 'हिन्दी',
+                      subtitle: 'पूरा app हिन्दी में',
+                      onTap: () => ref
+                          .read(languageProvider.notifier)
+                          .setLang(AppLang.hi),
+                    ),
+                    const SizedBox(height: 14),
+                    _LangButton(
+                      title: 'English',
+                      subtitle: 'Whole app in English',
+                      onTap: () => ref
+                          .read(languageProvider.notifier)
+                          .setLang(AppLang.en),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(height: 20),
-              Text(
-                'रास्ता • Raasta',
-                textAlign: TextAlign.center,
-                style: theme.textTheme.headlineMedium,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'हर field का कदम-दर-कदम रास्ता\nEvery field, step by step',
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodyMedium?.copyWith(color: p.dim),
-              ),
-              const SizedBox(height: 36),
-              Text(
-                'अपनी भाषा चुनो • Choose your language',
-                textAlign: TextAlign.center,
-                style: theme.textTheme.titleMedium,
-              ),
-              const SizedBox(height: 16),
-              _LangButton(
-                title: 'हिन्दी',
-                subtitle: 'पूरा app हिन्दी में',
-                onTap: () => ref
-                    .read(languageProvider.notifier)
-                    .setLang(AppLang.hi),
-              ),
-              const SizedBox(height: 14),
-              _LangButton(
-                title: 'English',
-                subtitle: 'Whole app in English',
-                onTap: () => ref
-                    .read(languageProvider.notifier)
-                    .setLang(AppLang.en),
-              ),
-            ],
+            ),
           ),
         ),
       ),
@@ -113,7 +119,7 @@ class _LangButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
         child: Row(
           children: [
-            const Icon(AppIcons.language, color: AppColors.aquaDeep),
+            const Icon(AppIcons.language, color: AppColors.ink),
             const SizedBox(width: 14),
             Expanded(
               child: Column(
@@ -124,7 +130,7 @@ class _LangButton extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(AppIcons.forward, color: AppColors.aqua),
+            const Icon(AppIcons.forward, color: AppColors.ink),
           ],
         ),
       ),

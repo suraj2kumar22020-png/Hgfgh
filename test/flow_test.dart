@@ -11,12 +11,12 @@ import 'package:raasta/features/home/home_screen.dart';
 /// → roadmap → goal select → Home par goal card → Me se Hindi badalna.
 /// Asset/DB futures ke liye runAsync wala intezaar (nakli ghadi me
 /// sirf pump karne se asal I/O pura nahi hota).
-Future<void> untilFound(WidgetTester tester, Finder f,
-    {int tries = 50}) async {
+Future<void> untilFound(WidgetTester tester, Finder f, {int tries = 50}) async {
   for (var i = 0; i < tries; i++) {
     if (f.evaluate().isNotEmpty) return;
-    await tester.runAsync(
-        () async { await Future.delayed(const Duration(milliseconds: 120)); });
+    await tester.runAsync(() async {
+      await Future.delayed(const Duration(milliseconds: 120));
+    });
     await tester.pump(const Duration(milliseconds: 60));
   }
 }
@@ -108,12 +108,11 @@ void main() {
     // 8) Me tab se Hindi — poora app Hindi ho jaye
     // (pehle Home nav par ek tap — search field ka focus chhodne ke liye,
     //  warna pehla tap wahi kha jaata hai)
-    final homeNav = find.ancestor(
-        of: find.text('Home'), matching: find.byType(InkWell));
+    final homeNav =
+        find.ancestor(of: find.text('Home'), matching: find.byType(InkWell));
     await tester.tap(homeNav.first, warnIfMissed: false);
     await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(find.byIcon(Icons.person_rounded),
-        warnIfMissed: false);
+    await tester.tap(find.byIcon(Icons.person_rounded), warnIfMissed: false);
     await untilFound(tester, find.text('Language'), tries: 25);
     expect(find.text('Language'), findsOneWidget);
     await tester.tap(find.text('हिन्दी').last);

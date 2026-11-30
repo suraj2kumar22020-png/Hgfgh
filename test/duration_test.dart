@@ -17,8 +17,8 @@ void main() {
 
   setUpAll(() {
     final rawCat = File('assets/data/field_catalog.json').readAsStringSync();
-    catalog =
-        FieldCatalog.fromJson((jsonDecode(rawCat) as Map).cast<String, dynamic>());
+    catalog = FieldCatalog.fromJson(
+        (jsonDecode(rawCat) as Map).cast<String, dynamic>());
     final rawSeed = File('assets/data/roadmap_data.json').readAsStringSync();
     final seedJson = (jsonDecode(rawSeed) as Map).cast<String, dynamic>();
     graph = RoadmapGraph(SeedData.fromJson(seedJson));

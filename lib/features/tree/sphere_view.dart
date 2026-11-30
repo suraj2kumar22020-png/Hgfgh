@@ -193,8 +193,7 @@ class _SphereViewState extends State<SphereView>
                 final rotated = [
                   for (final p in _points) _rotate(p, _yaw, _pitch)
                 ];
-                final order = List<int>.generate(
-                    rotated.length, (i) => i)
+                final order = List<int>.generate(rotated.length, (i) => i)
                   ..sort((a, b) => rotated[a].z.compareTo(rotated[b].z));
 
                 final back = <Widget>[];
@@ -210,8 +209,7 @@ class _SphereViewState extends State<SphereView>
                 }
 
                 return Transform(
-                  transform: Matrix4.identity()
-                    ..setEntry(3, 2, 1 / _persp),
+                  transform: Matrix4.identity()..setEntry(3, 2, 1 / _persp),
                   alignment: Alignment.center,
                   child: Stack(
                     fit: StackFit.expand,
@@ -320,12 +318,12 @@ class _SphereCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.cardBorder),
+        border: Border.all(color: AppColors.cardBorder, width: 1.5),
         boxShadow: [
-          // Aage wale cards par halki violet kinari-glow (Obsidian accent).
+          // Aage wale cards par halki aqua kinari-glow (water accent).
           if (wash < 0.35)
             BoxShadow(
-              color: AppColors.violet.withOpacity(0.22),
+              color: AppColors.aquaLight.withOpacity(0.22),
               blurRadius: 14,
               offset: const Offset(0, 4),
             ),
@@ -344,43 +342,51 @@ class _SphereCard extends StatelessWidget {
             onTap: onTap,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  NodeIconBadge(node: node, size: 42),
-                  const SizedBox(height: 7),
-                  Text(
-                    nodeName(node, en),
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w600,
-                      height: 1.2,
-                      color: AppColors.ink,
+              child: LayoutBuilder(
+                builder: (context, c) => FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: SizedBox(
+                    width: c.maxWidth,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        NodeIconBadge(node: node, size: 42),
+                        const SizedBox(height: 7),
+                        Text(
+                          nodeName(node, en),
+                          textAlign: TextAlign.center,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w600,
+                            height: 1.2,
+                            color: AppColors.ink,
+                          ),
+                        ),
+                        if (node.isBuilding)
+                          Text(
+                            en ? 'Path being built' : 'रास्ता बन रहा है',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w700,
+                              color: Color(0xFFF59E0B),
+                            ),
+                          )
+                        else if (node.duration != null)
+                          Text(
+                            node.duration!,
+                            textAlign: TextAlign.center,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                                fontSize: 10.5, color: AppColors.dim),
+                          ),
+                      ],
                     ),
                   ),
-                  if (node.isBuilding)
-                    Text(
-                      en ? 'Path being built' : 'रास्ता बन रहा है',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFFF59E0B),
-                      ),
-                    )
-                  else if (node.duration != null)
-                    Text(
-                      node.duration!,
-                      textAlign: TextAlign.center,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                          fontSize: 10.5, color: AppColors.dim),
-                    ),
-                ],
+                ),
               ),
             ),
           ),

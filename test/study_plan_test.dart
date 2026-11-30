@@ -13,11 +13,11 @@ void main() {
 
   setUpAll(() {
     final rawCat = File('assets/data/field_catalog.json').readAsStringSync();
-    catalog =
-        FieldCatalog.fromJson((jsonDecode(rawCat) as Map).cast<String, dynamic>());
+    catalog = FieldCatalog.fromJson(
+        (jsonDecode(rawCat) as Map).cast<String, dynamic>());
     final rawSeed = File('assets/data/roadmap_data.json').readAsStringSync();
-    graph = RoadmapGraph(
-        SeedData.fromJson((jsonDecode(rawSeed) as Map).cast<String, dynamic>()));
+    graph = RoadmapGraph(SeedData.fromJson(
+        (jsonDecode(rawSeed) as Map).cast<String, dynamic>()));
   });
 
   test('har field ka Padhai Plan banta hai — har kadam ke saath', () {
@@ -27,15 +27,18 @@ void main() {
       expect(plan.steps.length, steps.length,
           reason: '${f.id} ke kadam plan me kam hain');
       for (final ss in plan.steps) {
-        expect(ss.dailyHi, isNotEmpty, reason: '${f.id}/${ss.stepId} samay khaali');
-        expect(ss.focusHi, isNotEmpty, reason: '${f.id}/${ss.stepId} focus khaali');
+        expect(ss.dailyHi, isNotEmpty,
+            reason: '${f.id}/${ss.stepId} samay khaali');
+        expect(ss.focusHi, isNotEmpty,
+            reason: '${f.id}/${ss.stepId} focus khaali');
         expect(ss.books, isNotEmpty,
             reason: '${f.id}/${ss.stepId} par koi kitab/salah nahi');
       }
       // coreBooks me sirf maanak kitabein hi aayengi.
       for (final b in plan.coreBooks) {
         expect(b.standard, isTrue,
-            reason: '${f.id} ki core soochi me aam-salah ghus gaya: ${b.nameEn}');
+            reason:
+                '${f.id} ki core soochi me aam-salah ghus gaya: ${b.nameEn}');
       }
     }
   });
@@ -47,11 +50,10 @@ void main() {
       for (final ss in plan.steps) ...ss.books,
       ...plan.coreBooks,
     ];
+    expect(allBooks.any((b) => b.standard && b.nameEn.contains('Fingertips')),
+        isTrue);
     expect(
-        allBooks.any((b) => b.standard && b.nameEn.contains('Fingertips')),
-        isTrue);
-    expect(allBooks.any((b) => b.standard && b.nameEn.contains('NCERT')),
-        isTrue);
+        allBooks.any((b) => b.standard && b.nameEn.contains('NCERT')), isTrue);
   });
 
   test('UPSC: Laxmikanth maanak soochi me', () {

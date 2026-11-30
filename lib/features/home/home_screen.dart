@@ -107,6 +107,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 profile != null
                                     ? s.hello(profile.name)
                                     : s.appName,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: theme.textTheme.headlineMedium
                                     ?.copyWith(shadows: const [
                                   Shadow(
@@ -117,10 +119,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               ),
                               Text(
                                 s.tagline,
-                                style:
-                                    theme.textTheme.bodySmall?.copyWith(
-                                        color: AppColors.ink.withOpacity(0.82),
-                                        shadows: const [
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                    color: AppColors.ink.withOpacity(0.82),
+                                    shadows: const [
                                       Shadow(
                                           color: Color(0x8CFFFFFF),
                                           blurRadius: 8,
@@ -135,9 +138,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             radius: 24,
                             backgroundColor: Color(profile.colorValue),
                             child: Text(
-                              profile.name.isNotEmpty
-                                  ? profile.name[0]
-                                  : '?',
+                              profile.name.isNotEmpty ? profile.name[0] : '?',
                               style: const TextStyle(
                                   color: Colors.white,
                                   fontWeight: FontWeight.w700,
@@ -153,8 +154,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             // --- Mera Goal card ---
             catalogAsync.when(
               data: (catalog) {
-                final goal =
-                    goalId == null ? null : catalog.byId(goalId);
+                final goal = goalId == null ? null : catalog.byId(goalId);
                 if (goal == null) return const SizedBox.shrink();
                 return WaterCard(
                   margin: const EdgeInsets.fromLTRB(16, 8, 16, 2),
@@ -164,17 +164,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     child: Row(
                       children: [
                         const Icon(AppIcons.goal,
-                            color: AppColors.aquaDeep, size: 30),
+                            color: AppColors.ink, size: 30),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(s.myGoal,
-                                  style: theme.textTheme.bodySmall
-                                      ?.copyWith(
-                                          color: AppColors.aquaDeep,
-                                          fontWeight: FontWeight.w700)),
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                      color: AppColors.ink,
+                                      fontWeight: FontWeight.w700)),
                               Text(goal.name(en),
                                   style: theme.textTheme.titleMedium),
                             ],
@@ -213,8 +212,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             // --- Body ---
             Expanded(
               child: catalogAsync.when(
-                loading: () =>
-                    const Center(child: CircularProgressIndicator()),
+                loading: () => const Center(child: CircularProgressIndicator()),
                 error: (e, _) => Center(child: Text('$e')),
                 data: (catalog) {
                   if (_query.trim().isNotEmpty) {
@@ -243,7 +241,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             child: Row(
                               children: [
                                 const Icon(Icons.compare_arrows_rounded,
-                                    color: AppColors.aquaDeep, size: 26),
+                                    color: AppColors.ink, size: 26),
                                 const SizedBox(width: 12),
                                 Expanded(
                                   child: Text(s.compareTitle,
@@ -252,7 +250,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                           .titleMedium),
                                 ),
                                 const Icon(AppIcons.forward,
-                                    color: AppColors.aqua),
+                                    color: AppColors.ink),
                               ],
                             ),
                           ),
@@ -291,8 +289,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         child: GridView.builder(
                           padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
                           gridDelegate:
-                              const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
+                              const SliverGridDelegateWithMaxCrossAxisExtent(
+                            // Responsive: phone par 2 column, badi
+                            // screen (600dp+) par khud 3+ column.
+                            maxCrossAxisExtent: 210,
                             crossAxisSpacing: 12,
                             mainAxisSpacing: 12,
                             childAspectRatio: 0.98,
@@ -340,12 +340,12 @@ class _FieldCard extends StatelessWidget {
       margin: EdgeInsets.zero,
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.all(13),
+        padding: const EdgeInsets.all(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             FieldIconBadge(field: field, size: 46),
-            const SizedBox(height: 9),
+            const SizedBox(height: 8),
             Text(
               field.name(en),
               style: theme.textTheme.titleMedium
@@ -362,7 +362,10 @@ class _FieldCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
-            _ReadyChip(ready: field.ready, readyLabel: readyLabel, buildingLabel: buildingLabel),
+            _ReadyChip(
+                ready: field.ready,
+                readyLabel: readyLabel,
+                buildingLabel: buildingLabel),
           ],
         ),
       ),
@@ -381,24 +384,35 @@ class _ReadyChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = ready ? AppColors.success : AppColors.aquaDeep;
+    // Preview page ki .ready chip jaisi — gloss fill, grey rim,
+    // slate text; ready/building ka antar sirf icon se.
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.12),
+        gradient: const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFFF4FAFC), Color(0xFFE6F0F4)],
+        ),
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: color.withOpacity(0.4)),
+        border: Border.all(color: AppColors.rim, width: 1.2),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(ready ? AppIcons.check : AppIcons.building,
-              size: 13, color: color),
+              size: 13, color: AppColors.ink),
           const SizedBox(width: 4),
-          Text(
-            ready ? readyLabel : buildingLabel,
-            style: TextStyle(
-                fontSize: 11.5, fontWeight: FontWeight.w700, color: color),
+          Flexible(
+            child: Text(
+              ready ? readyLabel : buildingLabel,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.ink),
+            ),
           ),
         ],
       ),
@@ -434,7 +448,7 @@ class _SearchResults extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(AppIcons.search, size: 44, color: AppColors.aqua),
+              const Icon(AppIcons.search, size: 44, color: AppColors.ink),
               const SizedBox(height: 12),
               Text(noResults, style: theme.textTheme.titleMedium),
               const SizedBox(height: 4),

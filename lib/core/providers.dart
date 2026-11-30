@@ -28,6 +28,7 @@ class ThemeModeNotifier extends StateNotifier<ThemeMode> {
 
   Future<void> load() async {
     final v = await db.getSetting('theme_mode');
+    if (!mounted) return; // dispose ke baad state likhna galti hai
     if (v == 'light') state = ThemeMode.light;
     if (v == 'dark') state = ThemeMode.dark;
   }
@@ -62,6 +63,7 @@ class LanguageNotifier extends StateNotifier<AppLang?> {
 
   Future<void> load() async {
     final v = await db.getSetting('app_language');
+    if (!mounted) return;
     if (v != null) state = langFromCode(v);
   }
 
@@ -99,6 +101,7 @@ class GoalNotifier extends StateNotifier<String?> {
 
   Future<void> load() async {
     final v = await db.getSetting('my_goal_field');
+    if (!mounted) return;
     if (v != null && v.isNotEmpty) state = v;
   }
 
@@ -159,6 +162,7 @@ class ProfilesNotifier extends StateNotifier<ProfilesState> {
   Future<void> load() async {
     final rows = await db.select(db.profiles).get();
     final activeId = await db.getSetting('active_profile_id');
+    if (!mounted) return;
     state = ProfilesState(
       profiles: rows
           .map((r) => ChildProfile(
@@ -190,6 +194,7 @@ class ProfilesNotifier extends StateNotifier<ProfilesState> {
 
   Future<void> switchActive(String id) async {
     await db.setSetting('active_profile_id', id);
+    if (!mounted) return;
     state = ProfilesState(
         profiles: state.profiles, activeId: id, loaded: true);
   }
@@ -258,6 +263,7 @@ class PlansNotifier extends StateNotifier<PlansState> {
     final docs = await (db.select(db.documents)
           ..where((t) => t.profileId.equals(profileId) & t.done.equals(true)))
         .get();
+    if (!mounted) return;
     state = PlansState(
       planA: a,
       planB: b,

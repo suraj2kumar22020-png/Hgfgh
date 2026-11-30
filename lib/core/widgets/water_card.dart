@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Liquid Water Glass — asal bhaav (user ki reference tasveer se):
-/// photo-real liquid art (assets) + glass satahon par gloss sheen,
-/// chamakti safed rim aur gehri naram aqua parchhaai.
-/// Flat rang ka istemal sirf aadhaar ke liye hai; pehchan liquid se hai.
+/// Search-Style Final (v0.6.0) — asal bhaav (user ki reference
+/// tasveer + preview page se): gloss fill, **grey rim #93A7B6**,
+/// neeche naram neeli-grey parchhaai, slate grey text, Nunito font.
+/// Background me photo-real liquid art (assets) bana rehta hai.
 
 /// Upar se girti safed roshni — glass ki chamak (sheen).
 /// Content ke peeche rehti hai taaki text saaf rahe.
@@ -42,8 +42,12 @@ class GlassSheen extends StatelessWidget {
   }
 }
 
-/// Glass card ki sajawat — gradient satah (upar safed, neeche halki
-/// aqua), chamakti rim, do-parat parchhaai (gehri aqua + safed glow).
+/// Gloss card ki sajawat — Search-Style Final (v0.6.0): halki gloss
+/// fill (upar #FBFDFE, neeche #E9F2F7), **grey rim #93A7B6 2px**,
+/// aur neeche wahi **naram neeli-grey parchhaai** jo preview page ki
+/// har cheez ke neeche hai (0 14px 28px rgba(74,104,130,0.18) +
+/// 0 4px 10px rgba(74,104,130,0.10)) — card tairta hua lagta hai.
+/// Upar ki safed chamak [GlassSheen] overlay se aati hai.
 BoxDecoration glassDecoration(
   BuildContext context, {
   Color? color,
@@ -54,34 +58,27 @@ BoxDecoration glassDecoration(
   return BoxDecoration(
     borderRadius: borderRadius,
     gradient: LinearGradient(
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
       colors: [
-        Colors.white,
+        AppColors.fillTop,
         base,
-        Color.lerp(base, AppColors.aquaLight, 0.10)!,
+        AppColors.fillBottom,
       ],
       stops: const [0.0, 0.45, 1.0],
     ),
-    border: Border.all(color: Colors.white.withOpacity(0.95), width: 1.2),
-    boxShadow: [
-      // Gehri aqua parchhaai — card zameen se ubhra lage.
+    border: Border.all(color: AppColors.rim, width: 2),
+    boxShadow: const [
+      // Naram, phaili hui neeli-grey parchhaai — preview wali hi.
       BoxShadow(
-        color: AppColors.aquaDeep.withOpacity(0.16),
-        offset: const Offset(0, 10),
-        blurRadius: 24,
+        color: AppColors.softShadow,
+        offset: Offset(0, 14),
+        blurRadius: 28,
       ),
-      // Halki neeli aabha chaaron ore.
       BoxShadow(
-        color: AppColors.aqua.withOpacity(0.10),
-        offset: const Offset(0, 3),
+        color: AppColors.softShadow2,
+        offset: Offset(0, 4),
         blurRadius: 10,
-      ),
-      // Upar safed glow — glass ka kinara roshni pakadta hai.
-      BoxShadow(
-        color: p.shadowLight,
-        offset: const Offset(0, -1),
-        blurRadius: 5,
       ),
     ],
   );
@@ -136,8 +133,10 @@ class WaterCard extends StatelessWidget {
   }
 }
 
-/// Aqua gradient wala mukhya button — upar glass sheen,
-/// neeche gehra aqua glow. Pill aakar water style me.
+/// Mukhya button — Search-Style Final (v0.6.0): preview page ke
+/// Compare button jaisa **gloss pill** — halki fill (upar #FBFDFE,
+/// neeche #E9F2F7), grey rim 2px, slate grey text, neeche naram
+/// neeli-grey parchhaai. Aqua ab sirf accent jagahon par hai.
 class GradientButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final String label;
@@ -160,31 +159,27 @@ class GradientButton extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: radius,
         gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
           colors: enabled
-              ? const [
-                  Color(0xFF7DD3FC),
-                  AppColors.aquaLight,
-                  AppColors.aqua,
-                ]
+              ? const [AppColors.fillTop, AppColors.fillBottom]
               : [p.trackOff, p.trackOff],
-          stops: enabled ? const [0.0, 0.45, 1.0] : null,
         ),
-        border: enabled
-            ? Border.all(color: Colors.white.withOpacity(0.55), width: 1)
-            : null,
+        border: Border.all(
+          color: enabled ? AppColors.rim : AppColors.rim.withOpacity(0.5),
+          width: 2,
+        ),
         boxShadow: enabled
-            ? [
+            ? const [
                 BoxShadow(
-                  color: AppColors.aqua.withOpacity(0.42),
-                  blurRadius: 18,
-                  offset: const Offset(0, 7),
+                  color: AppColors.softShadow,
+                  blurRadius: 28,
+                  offset: Offset(0, 14),
                 ),
                 BoxShadow(
-                  color: Colors.white.withOpacity(0.55),
-                  blurRadius: 4,
-                  offset: const Offset(0, -1),
+                  color: AppColors.softShadow2,
+                  blurRadius: 10,
+                  offset: Offset(0, 4),
                 ),
               ]
             : null,
@@ -208,7 +203,7 @@ class GradientButton extends StatelessWidget {
                     if (icon != null) ...[
                       Icon(icon,
                           size: 20,
-                          color: enabled ? AppColors.onAqua : p.dim),
+                          color: enabled ? AppColors.ink : p.dim),
                       const SizedBox(width: 8),
                     ],
                     Flexible(
@@ -216,7 +211,7 @@ class GradientButton extends StatelessWidget {
                         label,
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                              color: enabled ? AppColors.onAqua : p.dim,
+                              color: enabled ? AppColors.ink : p.dim,
                             ),
                       ),
                     ),
@@ -341,7 +336,8 @@ class LiquidSearchBar extends StatelessWidget {
         final h = w * 203 / 694;
         final pillTop = h * _pillTop;
         final pillH = h * (_pillBottom - _pillTop);
-        const ink = Color(0xFF10222E);
+        // Search ka text bhi wahi slate grey jo poore app ka hai (FINAL).
+        const ink = AppColors.ink;
         return SizedBox(
           height: h,
           child: Stack(

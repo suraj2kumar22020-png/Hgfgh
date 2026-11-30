@@ -37,8 +37,10 @@ void main() {
   group('tasks / routine JSON', () {
     test('roundtrip', () {
       final tasks = [
-        const DailyTask(id: 'a', title: 'Maths revision', dateKey: '2026-11-28'),
-        const DailyTask(id: 'b', title: 'Notes', dateKey: '2026-11-29', done: true),
+        const DailyTask(
+            id: 'a', title: 'Maths revision', dateKey: '2026-11-28'),
+        const DailyTask(
+            id: 'b', title: 'Notes', dateKey: '2026-11-29', done: true),
       ];
       final back = decodeTasks(encodeTasks(tasks));
       expect(back.length, 2);
@@ -86,7 +88,10 @@ void main() {
   group('notification samagri — vyaktigat + emoji bhav', () {
     test('subah: kadam + goal line me, streak par emoji badalta hai', () {
       final t = morningText(
-          en: false, goalName: 'Doctor (MBBS)', nextStep: 'NEET ki taiyaari', streak: 0);
+          en: false,
+          goalName: 'Doctor (MBBS)',
+          nextStep: 'NEET ki taiyaari',
+          streak: 0);
       expect(t.body, contains('NEET ki taiyaari'));
       expect(t.body, contains('Doctor (MBBS)'));
       final t7 = morningText(en: false, nextStep: 'X', streak: 7);

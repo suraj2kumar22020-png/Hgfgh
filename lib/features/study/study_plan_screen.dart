@@ -58,7 +58,7 @@ class StudyPlanScreen extends ConsumerWidget {
                                 height: 74,
                                 color: AppColors.heroTint,
                                 child: const Icon(AppIcons.book,
-                                    color: AppColors.aquaDeep, size: 30),
+                                    color: AppColors.ink, size: 30),
                               ),
                             ),
                           ),
@@ -146,11 +146,11 @@ class StudyPlanScreen extends ConsumerWidget {
                             Row(
                               children: [
                                 const Icon(AppIcons.time,
-                                    size: 16, color: AppColors.aquaDeep),
+                                    size: 16, color: AppColors.ink),
                                 const SizedBox(width: 5),
                                 Text(en ? plan.steps[i].dailyEn : plan.steps[i].dailyHi,
                                     style: theme.textTheme.bodySmall?.copyWith(
-                                        color: AppColors.aquaDeep,
+                                        color: AppColors.ink,
                                         fontWeight: FontWeight.w700)),
                               ],
                             ),
@@ -201,7 +201,7 @@ class _SectionTitle extends StatelessWidget {
           style: Theme.of(context)
               .textTheme
               .titleMedium
-              ?.copyWith(color: AppColors.aquaDeep)),
+              ?.copyWith(color: AppColors.ink)),
     );
   }
 }
@@ -219,7 +219,7 @@ class _BookRow extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(AppIcons.book, size: 19, color: AppColors.aquaDeep),
+          const Icon(AppIcons.book, size: 19, color: AppColors.ink),
           const SizedBox(width: 8),
           Expanded(
             child: Column(
@@ -246,7 +246,7 @@ class _BookRow extends StatelessWidget {
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
                 color: book.standard
-                    ? AppColors.aquaDeep
+                    ? AppColors.ink
                     : AppColors.warningText,
               ),
             ),

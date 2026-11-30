@@ -81,7 +81,7 @@ class _Breadcrumb extends ConsumerWidget {
           children: [
             for (var i = 0; i < stack.length; i++) ...[
               if (i > 0)
-                const Icon(Icons.chevron_right, size: 16, color: Colors.grey),
+                const Icon(Icons.chevron_right, size: 16, color: AppColors.dim),
               ActionChip(
                 label: Text(
                   i == 0
@@ -236,8 +236,9 @@ class _ChoiceViewState extends ConsumerState<_ChoiceView> {
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
+          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+            // Responsive: phone par 2 column, badi screen par 3+.
+            maxCrossAxisExtent: 200,
             mainAxisSpacing: 4,
             crossAxisSpacing: 4,
             childAspectRatio: 0.92,

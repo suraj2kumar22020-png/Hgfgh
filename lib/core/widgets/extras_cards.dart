@@ -6,6 +6,7 @@ import '../data/extras.dart';
 import '../data/node_text.dart';
 import '../extras_providers.dart';
 import '../providers.dart';
+import '../theme/app_theme.dart';
 import 'water_card.dart';
 
 /// Safalta-kahani card — asal kahani ho to woh (naam ke saath),
@@ -108,7 +109,7 @@ class ScholarshipsCard extends ConsumerWidget {
                   const Padding(
                     padding: EdgeInsets.only(top: 2),
                     child: Icon(Icons.school_rounded,
-                        size: 18, color: Color(0xFF0369A1)),
+                        size: 18, color: AppColors.ink),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
@@ -133,7 +134,7 @@ class ScholarshipsCard extends ConsumerWidget {
                         Text(sc.who(en), style: theme.textTheme.bodySmall),
                         Text(sc.provider(en),
                             style: theme.textTheme.bodySmall
-                                ?.copyWith(color: const Color(0xFF0369A1))),
+                                ?.copyWith(color: AppColors.ink)),
                       ],
                     ),
                   ),

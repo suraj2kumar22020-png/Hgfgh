@@ -129,13 +129,13 @@ class MyPathScreen extends ConsumerWidget {
               child: Row(
                 children: [
                   const Icon(Icons.emoji_events_rounded,
-                      color: AppColors.aquaDeep, size: 26),
+                      color: AppColors.ink, size: 26),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(ref.watch(stringsProvider).viewProgressCard,
                         style: theme.textTheme.titleMedium),
                   ),
-                  const Icon(AppIcons.forward, color: AppColors.aqua),
+                  const Icon(AppIcons.forward, color: AppColors.ink),
                 ],
               ),
             ),
@@ -217,7 +217,7 @@ class _GoalCardState extends ConsumerState<_GoalCard> {
               onTap: () => setState(() => _expanded = !_expanded),
               child: Row(
                 children: [
-                  const Icon(AppIcons.goal, color: AppColors.aquaDeep),
+                  const Icon(AppIcons.goal, color: AppColors.ink),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(

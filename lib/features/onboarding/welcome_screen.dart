@@ -94,7 +94,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                 s.welcome,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.headlineMedium
-                    ?.copyWith(color: AppColors.aquaDeep),
+                    ?.copyWith(color: AppColors.ink),
               ),
             ),
             Padding(
@@ -122,7 +122,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                       decoration: InputDecoration(
                         hintText: s.nameHint,
                         prefixIcon: const Icon(Icons.person_rounded,
-                            color: AppColors.aquaDeep),
+                            color: AppColors.ink),
                       ),
                     ),
                     const SizedBox(height: 18),
