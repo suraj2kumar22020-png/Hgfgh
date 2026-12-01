@@ -1,16 +1,22 @@
-# raasta
+# Raasta — Career Roadmap App
 
-A new Flutter project.
+Raasta helps students decide what to do after Class 10: step-by-step roadmaps for 250+ career fields — what to study, which exams to take, how long each step takes, and what comes next.
 
-## Getting Started
+This repository contains the Flutter app code. The roadmap data itself is published as open data in [raasta-roadmaps](https://github.com/suraj2kumar22020-png/raasta-roadmaps).
 
-This project is a starting point for a Flutter application.
+## About the app
 
-A few resources to get you started if this is your first Flutter project:
+- Built with Flutter (Dart) for Android.
+- Roadmap data for 250+ fields across Medical, Engineering, ITI, Law, Design, Media, Defence, Government, Commerce, Science, Arts, Agriculture, Education, Sports and more.
+- The latest APK build is published under [Releases](https://github.com/suraj2kumar22020-png/Hgfgh/releases) (`apk-latest`).
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Building and notes
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Build notes: [BUILD_NOTES.md](BUILD_NOTES.md)
+- APK build guide (Hindi): [APK_KAISE_BANEGA.md](APK_KAISE_BANEGA.md)
+
+## Related
+
+- Open roadmap data: [raasta-roadmaps](https://github.com/suraj2kumar22020-png/raasta-roadmaps)
+
+Built by **Shivaluck** — Video Creator · Web Developer · App Developer.
