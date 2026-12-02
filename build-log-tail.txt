@@ -1,0 +1,473 @@
+== flutter --version ==
+Flutter 3.24.5 • channel stable • https://github.com/flutter/flutter.git
+Framework • revision dec2ee5c1f (2 years, 1 month ago) • 2024-11-13 11:13:06 -0800
+Engine • revision a18df97ca5
+Tools • Dart 3.5.4 • DevTools 2.37.3
+== flutter pub get ==
+
+  ╔════════════════════════════════════════════════════════════════════════════╗
+  ║                 Welcome to Flutter! - https://flutter.dev                  ║
+  ║                                                                            ║
+  ║ The Flutter tool uses Google Analytics to anonymously report feature usage ║
+  ║ statistics and basic crash reports. This data is used to help improve      ║
+  ║ Flutter tools over time.                                                   ║
+  ║                                                                            ║
+  ║ Flutter tool analytics are not sent on the very first run. To disable      ║
+  ║ reporting, type 'flutter config --no-analytics'. To display the current    ║
+  ║ setting, type 'flutter config'. If you opt out of analytics, an opt-out    ║
+  ║ event will be sent, and then no further information will be sent by the    ║
+  ║ Flutter tool.                                                              ║
+  ║                                                                            ║
+  ║ By downloading the Flutter SDK, you agree to the Google Terms of Service.  ║
+  ║ The Google Privacy Policy describes how data is handled in this service.   ║
+  ║                                                                            ║
+  ║ Moreover, Flutter includes the Dart SDK, which may send usage metrics and  ║
+  ║ crash reports to Google.                                                   ║
+  ║                                                                            ║
+  ║ Read about data we send with crash reports:                                ║
+  ║ https://flutter.dev/to/crash-reporting                                     ║
+  ║                                                                            ║
+  ║ See Google's privacy policy:                                               ║
+  ║ https://policies.google.com/privacy                                        ║
+  ║                                                                            ║
+  ║ To disable animations in this tool, use                                    ║
+  ║ 'flutter config --no-cli-animations'.                                      ║
+  ╚════════════════════════════════════════════════════════════════════════════╝
+
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 72.0.0 (111.0.0 available)
+  analyzer 6.7.0 (14.7.0 available)
+  async 2.11.0 (2.13.1 available)
+  boolean_selector 2.1.1 (2.1.2 available)
+  build 2.4.1 (5.0.0 available)
+  build_config 1.1.1 (1.4.0 available)
+  build_daemon 4.0.2 (4.1.7 available)
+  build_resolvers 2.4.2 (3.0.4 available)
+  build_runner 2.4.13 (2.17.1 available)
+  build_runner_core 7.3.2 (9.3.2 available)
+  built_collection 5.1.1 (6.0.0 available)
+  built_value 8.13.0 (8.13.1 available)
+  characters 1.3.0 (1.4.1 available)
+  checked_yaml 2.0.3 (2.0.4 available)
+  cli_util 0.4.2 (0.6.2 available)
+  clock 1.1.1 (1.1.3 available)
+  code_builder 4.10.1 (4.13.0 available)
+  collection 1.18.0 (1.19.1 available)
+  dart_style 2.3.7 (3.1.14 available)
+  dbus 0.7.12 (0.8.1 available)
+  drift 2.23.1 (2.35.4 available)
+  drift_dev 2.23.1 (2.35.3 available)
+  fake_async 1.3.1 (1.3.3 available)
+  ffi 2.1.3 (2.2.0 available)
+  flutter_lints 4.0.0 (6.0.0 available)
+  flutter_local_notifications 17.2.4 (23.0.4 available)
+  flutter_local_notifications_linux 4.0.1 (9.0.0 available)
+  flutter_local_notifications_platform_interface 7.2.0 (13.0.0 available)
+  flutter_riverpod 2.6.1 (3.5.0 available)
+  frontend_server_client 4.0.0 (4.2.0 available)
+  go_router 14.8.1 (18.1.5 available)
+  home_widget 0.7.0+1 (0.10.0 available)
+  http_parser 4.0.2 (4.1.2 available)
+  js 0.7.1 (0.7.2 available)
+  json_annotation 4.9.0 (4.12.0 available)
+  leak_tracker 10.0.5 (11.0.2 available)
+  leak_tracker_flutter_testing 3.0.5 (3.0.10 available)
+  leak_tracker_testing 3.0.1 (3.0.2 available)
+  lints 4.0.0 (6.1.0 available)
+  macros 0.1.2-main.4 (0.1.3-main.0 available)
+  matcher 0.12.16+1 (0.12.20 available)
+  material_color_utilities 0.11.1 (0.13.1 available)
+  meta 1.15.0 (1.19.0 available)
+  package_config 2.2.0 (3.0.0 available)
+  path 1.9.0 (1.9.1 available)
+  path_provider 2.1.5 (2.1.6 available)
+  path_provider_android 2.2.15 (2.3.1 available)
+  path_provider_foundation 2.4.1 (2.6.0 available)
+  path_provider_linux 2.2.1 (2.2.2 available)
+  path_provider_platform_interface 2.1.2 (2.1.3 available)
+  petitparser 6.0.2 (7.1.0 available)
+  platform 3.1.6 (3.2.0 available)
+  pubspec_parse 1.4.0 (1.7.0 available)
+  riverpod 2.6.1 (3.5.0 available)
+  shelf 1.4.1 (1.4.3 available)
+  shelf_web_socket 2.0.1 (3.0.0 available)
+  source_gen 1.5.0 (4.3.1 available)
+  source_span 1.10.0 (1.10.2 available)
+  sqlite3 2.9.4 (3.9.2 available)
+  sqlite3_flutter_libs 0.5.42 (0.6.0+eol available)
+  sqlparser 0.40.0 (0.45.1 available)
+  stack_trace 1.11.1 (1.12.2 available)
+  stream_channel 2.1.2 (2.1.4 available)
+  string_scanner 1.2.0 (1.4.1 available)
+  term_glyph 1.2.1 (1.2.2 available)
+  test_api 0.7.2 (0.7.15 available)
+  timezone 0.9.4 (0.11.2 available)
+  vector_math 2.1.4 (2.4.4 available)
+  vm_service 14.2.5 (15.4.0 available)
+  web 1.1.1 (1.1.2 available)
+  xml 6.5.0 (7.1.0 available)
+Got dependencies!
+71 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+PUBGET_EXIT=0
+== flutter analyze ==
+Analyzing Hgfgh...                                              
+No issues found! (ran in 13.0s)
+ANALYZE_EXIT=0
+== flutter test ==
+
+✅ /home/runner/work/Hgfgh/Hgfgh/test/study_plan_test.dart: har field ka Padhai Plan banta hai — har kadam ke saath
+✅ /home/runner/work/Hgfgh/Hgfgh/test/roadmap_graph_test.dart: merged data me 1614 nodes hain (saare 250 fields ke roadmap)
+✅ /home/runner/work/Hgfgh/Hgfgh/test/roadmap_graph_test.dart: 5 jad-darwaze dikhte hain
+✅ /home/runner/work/Hgfgh/Hgfgh/test/study_plan_test.dart: MBBS: NEET kadam par NCERT + Fingertips maanak chinh ke saath
+✅ /home/runner/work/Hgfgh/Hgfgh/test/roadmap_graph_test.dart: verified-niyam: draft nodes kabhi nahi dikhte (after10 = 8 bacche)
+✅ /home/runner/work/Hgfgh/Hgfgh/test/study_plan_test.dart: UPSC: Laxmikanth maanak soochi me
+✅ /home/runner/work/Hgfgh/Hgfgh/test/roadmap_graph_test.dart: building node badge ke saath dikhta hai
+✅ /home/runner/work/Hgfgh/Hgfgh/test/study_plan_test.dart: Engineering: HC Verma maanak soochi me
+✅ /home/runner/work/Hgfgh/Hgfgh/test/study_plan_test.dart: aam-salah wali entries par standard=false chinh pakka hai
+✅ /home/runner/work/Hgfgh/Hgfgh/test/roadmap_graph_test.dart: batch-01 upgrade: path.btech ab live poora roadmap hai
+✅ /home/runner/work/Hgfgh/Hgfgh/test/roadmap_graph_test.dart: English varnan taiyaar roadmaps par maujood hai
+✅ /home/runner/work/Hgfgh/Hgfgh/test/roadmap_graph_test.dart: CA raasta end-to-end: kadam kram + antim career
+✅ /home/runner/work/Hgfgh/Hgfgh/test/roadmap_graph_test.dart: root se career.ca tak ka rasta (breadcrumb)
+✅ /home/runner/work/Hgfgh/Hgfgh/test/roadmap_graph_test.dart: rajya-sensitive node par chetaavni flag hai
+✅ /home/runner/work/Hgfgh/Hgfgh/test/roadmap_graph_test.dart: data model me salary naam ka koi field nahi
+✅ /home/runner/work/Hgfgh/Hgfgh/test/roadmap_graph_test.dart: fraud patterns bhare hue hain (laal jhande)
+✅ /home/runner/work/Hgfgh/Hgfgh/test/widget_test.dart: theme + badges render hote hain (design system smoke)
+✅ /home/runner/work/Hgfgh/Hgfgh/test/widget_test.dart: design tokens v4 ke anusaar hain
+✅ /home/runner/work/Hgfgh/Hgfgh/test/database_test.dart: seed import: DB se 1614 nodes wapas milte hain
+✅ /home/runner/work/Hgfgh/Hgfgh/test/database_test.dart: import dobara chalane par data nahi bigadta (version jaanch)
+✅ /home/runner/work/Hgfgh/Hgfgh/test/database_test.dart: do profiles ki progress bilkul alag rehti hai
+✅ /home/runner/work/Hgfgh/Hgfgh/test/database_test.dart: Plan A ek profile ka dusre ko nahi dikhta
+✅ /home/runner/work/Hgfgh/Hgfgh/test/features050_test.dart: Progress hisaab (Feature 4) sirf is mahine ke kadam gine jate hain
+✅ /home/runner/work/Hgfgh/Hgfgh/test/features050_test.dart: Tulna (Feature 1) MBBS tulna-hisaab asal data se banta hai
+✅ /home/runner/work/Hgfgh/Hgfgh/test/features050_test.dart: Tulna (Feature 1) har ready field ka tulna-hisaab khaali nahi
+✅ /home/runner/work/Hgfgh/Hgfgh/test/features050_test.dart: ScholarshipScheme jod (Feature 2) field-vishesh pehle, aam baad me
+✅ /home/runner/work/Hgfgh/Hgfgh/test/features050_test.dart: ScholarshipScheme + Kahani data files (Feature 2/3) scholarships.json: asal yojanaen, saaf dono bhashaen
+✅ /home/runner/work/Hgfgh/Hgfgh/test/features050_test.dart: ScholarshipScheme + Kahani data files (Feature 2/3) success_stories.json: asal kahaniyan, sahi field ids
+::group::✅ /home/runner/work/Hgfgh/Hgfgh/test/features050_test.dart: Backup round-trip (Feature 5) export -> nayi DB me import -> sab data wapas
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:raasta/core/data/app_database.g.dart:4045:36)
+#4      new AppDatabase.memory (package:raasta/core/data/app_database.dart:168:26)
+#5      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/Hgfgh/Hgfgh/test/features050_test.dart:189:31)
+#6      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:215:19)
+<asynchronous suspension>
+#7      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:213:7)
+<asynchronous suspension>
+#8      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:258:9)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+::endgroup::
+✅ /home/runner/work/Hgfgh/Hgfgh/test/daily_logic_test.dart: dayKey / daysToExam dayKey format yyyy-mm-dd
+✅ /home/runner/work/Hgfgh/Hgfgh/test/daily_logic_test.dart: dayKey / daysToExam countdown: aaj 0, kal 1, beet gaya negative
+✅ /home/runner/work/Hgfgh/Hgfgh/test/daily_logic_test.dart: streak khaali = 0
+✅ /home/runner/work/Hgfgh/Hgfgh/test/daily_logic_test.dart: streak aaj + pichhle 2 din = 3
+✅ /home/runner/work/Hgfgh/Hgfgh/test/daily_logic_test.dart: streak aaj nahi, kal tak = streak zinda (kal ki gin-ti)
+✅ /home/runner/work/Hgfgh/Hgfgh/test/daily_logic_test.dart: streak beech me gap = tooti hui gin-ti
+✅ /home/runner/work/Hgfgh/Hgfgh/test/daily_logic_test.dart: tasks / routine JSON roundtrip
+✅ /home/runner/work/Hgfgh/Hgfgh/test/daily_logic_test.dart: tasks / routine JSON routine samay ke kram me sort hoti hai
+✅ /home/runner/work/Hgfgh/Hgfgh/test/daily_logic_test.dart: tasks / routine JSON kharab JSON par khaali soochi, crash nahi
+✅ /home/runner/work/Hgfgh/Hgfgh/test/daily_logic_test.dart: Field of the Week har hafte badalta hai, soochi ke andar rehta hai
+✅ /home/runner/work/Hgfgh/Hgfgh/test/daily_logic_test.dart: exam sujhav board stage par agla Feb 15
+✅ /home/runner/work/Hgfgh/Hgfgh/test/daily_logic_test.dart: exam sujhav doosre stage par sujhav nahi
+✅ /home/runner/work/Hgfgh/Hgfgh/test/daily_logic_test.dart: notification samagri — vyaktigat + emoji bhav subah: kadam + goal line me, streak par emoji badalta hai
+✅ /home/runner/work/Hgfgh/Hgfgh/test/daily_logic_test.dart: notification samagri — vyaktigat + emoji bhav milestone emoji: 30 shaant, 1 aag
+✅ /home/runner/work/Hgfgh/Hgfgh/test/daily_logic_test.dart: notification samagri — vyaktigat + emoji bhav wapas-bulana: 2 din halka naraz, 4 din gussa, 8 din sakht
+✅ /home/runner/work/Hgfgh/Hgfgh/test/daily_logic_test.dart: notification samagri — vyaktigat + emoji bhav hafte ka field: naam sandesh me
+✅ /home/runner/work/Hgfgh/Hgfgh/test/daily_logic_test.dart: notification samagri — vyaktigat + emoji bhav shaam: bacha hua kaam dikhta hai
+✅ /home/runner/work/Hgfgh/Hgfgh/test/style_responsive_test.dart: v0.6.0 design tokens — slate text, grey rim, Nunito
+::group::✅ /home/runner/work/Hgfgh/Hgfgh/test/flow_test.dart: asar flow: language → welcome → search → roadmap → goal
+
+Warning: A call to tap() with finder "Found 1 widget with type "TextField" (ignoring all but first): [
+  TextField(controller: TextEditingController#20b0e(TextEditingValue(text: ┤├, selection: TextSelection.invalid, composing: TextRange(start: -1, end: -1))), decoration: InputDecoration(hintText: "Search any field — CA, MBBS, Pilot…", isDense: true, contentPadding: EdgeInsets(2.0, 0.0, 2.0, 0.0), focusedBorder: _NoInputBorder(), enabledBorder: _NoInputBorder(), border: _NoInputBorder()), style: TextStyle(inherit: true, color: Color(0xff5a6d7e), size: 70.3, height: 1.1x), textInputAction: search, dependencies: [DefaultSelectionStyle, InheritedCupertinoTheme, MediaQuery, UnmanagedRestorationScope, _InheritedTheme, _LocalizationsScope-[GlobalKey#82583]], state: _TextFieldState#ece69),
+]" derived an Offset (Offset(505.7, 293.4)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderMouseRegion#a948e relayoutBoundary=up1 NEEDS-PAINT
+The hit test result at that offset is: HitTestResult(RenderDecoratedBox#3e77a@Offset(505.7, 293.4), RenderStack#91b40@Offset(505.7, 293.4), RenderAspectRatio#ba428@Offset(505.7, 293.4), RenderRepaintBoundary#442f5@Offset(505.7, 293.4), RenderIndexedSemantics#89156@Offset(505.7, 293.4), RenderSliverList@(mainAxis: 293.39639423631127, crossAxis: 505.678), RenderSliverPadding@(mainAxis: 293.39639423631127, crossAxis: 505.678), RenderViewport#07be5@Offset(505.7, 293.4), RenderIgnorePointer#3801f@Offset(505.7, 293.4), RenderSemanticsAnnotations#f4cb6@Offset(505.7, 293.4), RenderPointerListener#c7713@Offset(505.7, 293.4), RenderSemanticsGestureHandler#b8243@Offset(505.7, 293.4), RenderPointerListener#2d3ca@Offset(505.7, 293.4), _RenderScrollSemantics#568d5@Offset(505.7, 293.4), RenderClipRect#dba6f@Offset(505.7, 293.4), RenderPadding#9fb69@Offset(505.7, 293.4), RenderStack#1cd63@Offset(505.7, 293.4), RenderCustomMultiChildLayoutBox#44999@Offset(505.7, 293.4), _RenderInkFeatures#d1974@Offset(505.7, 293.4), RenderPhysicalModel#3a672@Offset(505.7, 293.4), RenderSemanticsAnnotations#a1c93@Offset(505.7, 293.4), RenderRepaintBoundary#a96b8@Offset(505.7, 293.4), RenderIgnorePointer#dc5be@Offset(505.7, 293.4), _RenderSnapshotWidget#8368d@Offset(505.7, 293.4), _RenderSnapshotWidget#17f5c@Offset(505.7, 293.4), _RenderSnapshotWidget#1c8eb@Offset(505.7, 293.4), _RenderSnapshotWidget#ba8f7@Offset(505.7, 293.4), RenderRepaintBoundary#8246f@Offset(505.7, 293.4), RenderSemanticsAnnotations#8ea53@Offset(505.7, 293.4), RenderOffstage#08e81@Offset(505.7, 293.4), RenderSemanticsAnnotations#7a5d3@Offset(505.7, 293.4), _RenderTheater#1ca25@Offset(505.7, 293.4), RenderAbsorbPointer#b3ec3@Offset(505.7, 293.4), RenderPointerListener#39d17@Offset(505.7, 293.4), RenderSemanticsAnnotations#84d24@Offset(505.7, 293.4), RenderSemanticsAnnotations#566cd@Offset(505.7, 293.4), RenderTapRegionSurface#1c5d3@Offset(505.7, 293.4), RenderSemanticsAnnotations#3f039@Offset(505.7, 293.4), RenderSemanticsAnnotations#74c7a@Offset(505.7, 293.4), RenderSemanticsAnnotations#71f6a@Offset(505.7, 293.4), HitTestEntry<HitTestTarget>#8fd8b(_ReusableRenderView#58aa4), HitTestEntry<HitTestTarget>#d13f4(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:1941:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1792:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1040:18)
+#3      main.<anonymous closure> (file:///home/runner/work/Hgfgh/Hgfgh/test/flow_test.dart:58:18)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:189:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1032:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+::endgroup::
+::group::✅ /home/runner/work/Hgfgh/Hgfgh/test/style_responsive_test.dart: Home: upar ke teen hisse har aakar par aadhi screen se kam
+
+Warning: A call to tap() with finder "Found 1 widget with type "TextField" (ignoring all but first): [
+  TextField(controller: TextEditingController#746da(TextEditingValue(text: ┤├, selection: TextSelection.invalid, composing: TextRange(start: -1, end: -1))), decoration: InputDecoration(hintText: "Search any field — CA, MBBS, Pilot…", isDense: true, contentPadding: EdgeInsets(2.0, 0.0, 2.0, 0.0), focusedBorder: _NoInputBorder(), enabledBorder: _NoInputBorder(), border: _NoInputBorder()), style: TextStyle(inherit: true, color: Color(0xff5a6d7e), size: 22.0, height: 1.1x), textInputAction: search, dependencies: [DefaultSelectionStyle, InheritedCupertinoTheme, MediaQuery, UnmanagedRestorationScope, _InheritedTheme, _LocalizationsScope-[GlobalKey#b80f7]], state: _TextFieldState#a00b4),
+]" derived an Offset (Offset(169.3, 188.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderMouseRegion#6bc30 relayoutBoundary=up1 NEEDS-PAINT
+The hit test result at that offset is: HitTestResult(RenderDecoratedBox#80eb4@Offset(169.3, 188.0), RenderStack#591f1@Offset(169.3, 188.0), RenderAspectRatio#a75e0@Offset(169.3, 188.0), RenderRepaintBoundary#cd784@Offset(169.3, 188.0), RenderIndexedSemantics#a705b@Offset(169.3, 188.0), RenderSliverList@(mainAxis: 188.00955850144092, crossAxis: 169.25799999999998), RenderSliverPadding@(mainAxis: 188.00955850144092, crossAxis: 169.25799999999998), RenderViewport#3cfc7@Offset(169.3, 188.0), RenderIgnorePointer#488cf@Offset(169.3, 188.0), RenderSemanticsAnnotations#ce3d5@Offset(169.3, 188.0), RenderPointerListener#52527@Offset(169.3, 188.0), RenderSemanticsGestureHandler#c184e@Offset(169.3, 188.0), RenderPointerListener#ec3fa@Offset(169.3, 188.0), _RenderScrollSemantics#32191@Offset(169.3, 188.0), RenderClipRect#d2c66@Offset(169.3, 188.0), RenderPadding#56e4a@Offset(169.3, 188.0), RenderStack#f8730@Offset(169.3, 188.0), RenderCustomMultiChildLayoutBox#cdb4b@Offset(169.3, 188.0), _RenderInkFeatures#75bce@Offset(169.3, 188.0), RenderPhysicalModel#5eea4@Offset(169.3, 188.0), RenderSemanticsAnnotations#a6365@Offset(169.3, 188.0), RenderRepaintBoundary#47789@Offset(169.3, 188.0), RenderIgnorePointer#d3923@Offset(169.3, 188.0), _RenderSnapshotWidget#bde1c@Offset(169.3, 188.0), _RenderSnapshotWidget#41f1f@Offset(169.3, 188.0), _RenderSnapshotWidget#d0392@Offset(169.3, 188.0), _RenderSnapshotWidget#ab8f2@Offset(169.3, 188.0), RenderRepaintBoundary#9094b@Offset(169.3, 188.0), RenderSemanticsAnnotations#60b2d@Offset(169.3, 188.0), RenderOffstage#a96f2@Offset(169.3, 188.0), RenderSemanticsAnnotations#15008@Offset(169.3, 188.0), _RenderTheater#fa699@Offset(169.3, 188.0), RenderAbsorbPointer#e8a50@Offset(169.3, 188.0), RenderPointerListener#a0e99@Offset(169.3, 188.0), RenderSemanticsAnnotations#33aa0@Offset(169.3, 188.0), RenderSemanticsAnnotations#f72bb@Offset(169.3, 188.0), RenderTapRegionSurface#5e978@Offset(169.3, 188.0), RenderSemanticsAnnotations#50016@Offset(169.3, 188.0), RenderSemanticsAnnotations#79019@Offset(169.3, 188.0), RenderSemanticsAnnotations#dec9c@Offset(169.3, 188.0), HitTestEntry<HitTestTarget>#8b43d(_ReusableRenderView#3da46), HitTestEntry<HitTestTarget>#c83fc(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:1941:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1792:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1040:18)
+#3      toHome (file:///home/runner/work/Hgfgh/Hgfgh/test/style_responsive_test.dart:81:16)
+<asynchronous suspension>
+#4      main.<anonymous closure> (file:///home/runner/work/Hgfgh/Hgfgh/test/style_responsive_test.dart:142:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:189:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1032:5)
+<asynchronous suspension>
+#7      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:raasta/core/data/app_database.g.dart:4045:36)
+#4      new AppDatabase.memory (package:raasta/core/data/app_database.dart:168:26)
+#5      toHome (file:///home/runner/work/Hgfgh/Hgfgh/test/style_responsive_test.dart:67:26)
+#6      main.<anonymous closure> (file:///home/runner/work/Hgfgh/Hgfgh/test/style_responsive_test.dart:142:13)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:189:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1032:5)
+<asynchronous suspension>
+#9      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+
+Warning: A call to tap() with finder "Found 1 widget with type "TextField" (ignoring all but first): [
+  TextField(controller: TextEditingController#57c1d(TextEditingValue(text: ┤├, selection: TextSelection.invalid, composing: TextRange(start: -1, end: -1))), decoration: InputDecoration(hintText: "Search any field — CA, MBBS, Pilot…", isDense: true, contentPadding: EdgeInsets(2.0, 0.0, 2.0, 0.0), focusedBorder: _NoInputBorder(), enabledBorder: _NoInputBorder(), border: _NoInputBorder()), style: TextStyle(inherit: true, color: Color(0xff5a6d7e), size: 25.4, height: 1.1x), textInputAction: search, dependencies: [DefaultSelectionStyle, InheritedCupertinoTheme, MediaQuery, UnmanagedRestorationScope, _InheritedTheme, _LocalizationsScope-[GlobalKey#34fb2]], state: _TextFieldState#615f1),
+]" derived an Offset (Offset(193.1, 195.5)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderMouseRegion#1f225 relayoutBoundary=up1 NEEDS-PAINT
+The hit test result at that offset is: HitTestResult(RenderDecoratedBox#135b0@Offset(193.1, 195.5), RenderStack#f08e1@Offset(193.1, 195.5), RenderAspectRatio#22961@Offset(193.1, 195.5), RenderRepaintBoundary#c4215@Offset(193.1, 195.5), RenderIndexedSemantics#7f92f@Offset(193.1, 195.5), RenderSliverList@(mainAxis: 195.47445936599422, crossAxis: 193.08775000000003), RenderSliverPadding@(mainAxis: 195.47445936599422, crossAxis: 193.08775000000003), RenderViewport#4a86c@Offset(193.1, 195.5), RenderIgnorePointer#ba42f@Offset(193.1, 195.5), RenderSemanticsAnnotations#ec3c7@Offset(193.1, 195.5), RenderPointerListener#4269d@Offset(193.1, 195.5), RenderSemanticsGestureHandler#5f287@Offset(193.1, 195.5), RenderPointerListener#4e341@Offset(193.1, 195.5), _RenderScrollSemantics#ce70e@Offset(193.1, 195.5), RenderClipRect#45d5d@Offset(193.1, 195.5), RenderPadding#0704d@Offset(193.1, 195.5), RenderStack#57795@Offset(193.1, 195.5), RenderCustomMultiChildLayoutBox#379c3@Offset(193.1, 195.5), _RenderInkFeatures#e9232@Offset(193.1, 195.5), RenderPhysicalModel#559f6@Offset(193.1, 195.5), RenderSemanticsAnnotations#b1401@Offset(193.1, 195.5), RenderRepaintBoundary#fb8cc@Offset(193.1, 195.5), RenderIgnorePointer#1c911@Offset(193.1, 195.5), _RenderSnapshotWidget#46217@Offset(193.1, 195.5), _RenderSnapshotWidget#b71c0@Offset(193.1, 195.5), _RenderSnapshotWidget#7e1c8@Offset(193.1, 195.5), _RenderSnapshotWidget#44315@Offset(193.1, 195.5), RenderRepaintBoundary#024a6@Offset(193.1, 195.5), RenderSemanticsAnnotations#172fd@Offset(193.1, 195.5), RenderOffstage#b1d97@Offset(193.1, 195.5), RenderSemanticsAnnotations#32660@Offset(193.1, 195.5), _RenderTheater#3e9cf@Offset(193.1, 195.5), RenderAbsorbPointer#826ce@Offset(193.1, 195.5), RenderPointerListener#7f549@Offset(193.1, 195.5), RenderSemanticsAnnotations#32406@Offset(193.1, 195.5), RenderSemanticsAnnotations#fa981@Offset(193.1, 195.5), RenderTapRegionSurface#9344a@Offset(193.1, 195.5), RenderSemanticsAnnotations#95dca@Offset(193.1, 195.5), RenderSemanticsAnnotations#9a9d3@Offset(193.1, 195.5), RenderSemanticsAnnotations#fa6ff@Offset(193.1, 195.5), HitTestEntry<HitTestTarget>#a5684(_ReusableRenderView#3da46), HitTestEntry<HitTestTarget>#6358e(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:1941:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1792:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1040:18)
+#3      toHome (file:///home/runner/work/Hgfgh/Hgfgh/test/style_responsive_test.dart:81:16)
+<asynchronous suspension>
+#4      main.<anonymous closure> (file:///home/runner/work/Hgfgh/Hgfgh/test/style_responsive_test.dart:142:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:189:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1032:5)
+<asynchronous suspension>
+#7      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:raasta/core/data/app_database.g.dart:4045:36)
+#4      new AppDatabase.memory (package:raasta/core/data/app_database.dart:168:26)
+#5      toHome (file:///home/runner/work/Hgfgh/Hgfgh/test/style_responsive_test.dart:67:26)
+#6      main.<anonymous closure> (file:///home/runner/work/Hgfgh/Hgfgh/test/style_responsive_test.dart:142:13)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:189:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1032:5)
+<asynchronous suspension>
+#9      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+
+Warning: A call to tap() with finder "Found 1 widget with type "TextField" (ignoring all but first): [
+  TextField(controller: TextEditingController#17db9(TextEditingValue(text: ┤├, selection: TextSelection.invalid, composing: TextRange(start: -1, end: -1))), decoration: InputDecoration(hintText: "Search any field — CA, MBBS, Pilot…", isDense: true, contentPadding: EdgeInsets(2.0, 0.0, 2.0, 0.0), focusedBorder: _NoInputBorder(), enabledBorder: _NoInputBorder(), border: _NoInputBorder()), style: TextStyle(inherit: true, color: Color(0xff5a6d7e), size: 38.1, height: 1.1x), textInputAction: search, dependencies: [DefaultSelectionStyle, InheritedCupertinoTheme, MediaQuery, UnmanagedRestorationScope, _InheritedTheme, _LocalizationsScope-[GlobalKey#d8c03]], state: _TextFieldState#353fe),
+]" derived an Offset (Offset(281.4, 223.1)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderMouseRegion#c88c9 relayoutBoundary=up1 NEEDS-PAINT
+The hit test result at that offset is: HitTestResult(RenderDecoratedBox#54d9d@Offset(281.4, 223.1), RenderStack#9909c@Offset(281.4, 223.1), RenderAspectRatio#dd478@Offset(281.4, 223.1), RenderRepaintBoundary#d3fc5@Offset(281.4, 223.1), RenderIndexedSemantics#bb9ec@Offset(281.4, 223.1), RenderSliverList@(mainAxis: 223.1385037463977, crossAxis: 281.398), RenderSliverPadding@(mainAxis: 223.1385037463977, crossAxis: 281.398), RenderViewport#593ed@Offset(281.4, 223.1), RenderIgnorePointer#3741d@Offset(281.4, 223.1), RenderSemanticsAnnotations#82461@Offset(281.4, 223.1), RenderPointerListener#2b962@Offset(281.4, 223.1), RenderSemanticsGestureHandler#bbefc@Offset(281.4, 223.1), RenderPointerListener#c8e7b@Offset(281.4, 223.1), _RenderScrollSemantics#e3559@Offset(281.4, 223.1), RenderClipRect#767aa@Offset(281.4, 223.1), RenderPadding#77f16@Offset(281.4, 223.1), RenderStack#ba74f@Offset(281.4, 223.1), RenderCustomMultiChildLayoutBox#138c8@Offset(281.4, 223.1), _RenderInkFeatures#02ebf@Offset(281.4, 223.1), RenderPhysicalModel#26f94@Offset(281.4, 223.1), RenderSemanticsAnnotations#c699f@Offset(281.4, 223.1), RenderRepaintBoundary#8d822@Offset(281.4, 223.1), RenderIgnorePointer#1395e@Offset(281.4, 223.1), _RenderSnapshotWidget#b9f5b@Offset(281.4, 223.1), _RenderSnapshotWidget#0f736@Offset(281.4, 223.1), _RenderSnapshotWidget#73a6e@Offset(281.4, 223.1), _RenderSnapshotWidget#1affb@Offset(281.4, 223.1), RenderRepaintBoundary#b80f0@Offset(281.4, 223.1), RenderSemanticsAnnotations#9d453@Offset(281.4, 223.1), RenderOffstage#08f44@Offset(281.4, 223.1), RenderSemanticsAnnotations#be65f@Offset(281.4, 223.1), _RenderTheater#ae728@Offset(281.4, 223.1), RenderAbsorbPointer#4f5c3@Offset(281.4, 223.1), RenderPointerListener#10388@Offset(281.4, 223.1), RenderSemanticsAnnotations#1194e@Offset(281.4, 223.1), RenderSemanticsAnnotations#9f217@Offset(281.4, 223.1), RenderTapRegionSurface#665de@Offset(281.4, 223.1), RenderSemanticsAnnotations#7819b@Offset(281.4, 223.1), RenderSemanticsAnnotations#1654a@Offset(281.4, 223.1), RenderSemanticsAnnotations#9c8ab@Offset(281.4, 223.1), HitTestEntry<HitTestTarget>#0b5aa(_ReusableRenderView#3da46), HitTestEntry<HitTestTarget>#968f6(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:1941:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1792:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1040:18)
+#3      toHome (file:///home/runner/work/Hgfgh/Hgfgh/test/style_responsive_test.dart:81:16)
+<asynchronous suspension>
+#4      main.<anonymous closure> (file:///home/runner/work/Hgfgh/Hgfgh/test/style_responsive_test.dart:142:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:189:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1032:5)
+<asynchronous suspension>
+#7      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+::endgroup::
+::group::✅ /home/runner/work/Hgfgh/Hgfgh/test/tour_600_test.dart: Saari mukhya screens bina overflow ke — Size(600, 960)
+
+Warning: A call to tap() with finder "Found 1 widget with type "TextField" (ignoring all but first): [
+  TextField(controller: TextEditingController#64ae0(TextEditingValue(text: ┤├, selection: TextSelection.invalid, composing: TextRange(start: -1, end: -1))), decoration: InputDecoration(hintText: "Search any field — CA, MBBS, Pilot…", isDense: true, contentPadding: EdgeInsets(2.0, 0.0, 2.0, 0.0), focusedBorder: _NoInputBorder(), enabledBorder: _NoInputBorder(), border: _NoInputBorder()), style: TextStyle(inherit: true, color: Color(0xff5a6d7e), size: 38.1, height: 1.1x), textInputAction: search, dependencies: [DefaultSelectionStyle, InheritedCupertinoTheme, MediaQuery, UnmanagedRestorationScope, _InheritedTheme, _LocalizationsScope-[GlobalKey#acaed]], state: _TextFieldState#a416e),
+]" derived an Offset (Offset(281.4, 223.1)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderMouseRegion#2b9e4 relayoutBoundary=up1 NEEDS-PAINT
+The hit test result at that offset is: HitTestResult(RenderDecoratedBox#acb59@Offset(281.4, 223.1), RenderStack#a77a3@Offset(281.4, 223.1), RenderAspectRatio#fd2eb@Offset(281.4, 223.1), RenderRepaintBoundary#a7a17@Offset(281.4, 223.1), RenderIndexedSemantics#8a0bf@Offset(281.4, 223.1), RenderSliverList@(mainAxis: 223.1385037463977, crossAxis: 281.398), RenderSliverPadding@(mainAxis: 223.1385037463977, crossAxis: 281.398), RenderViewport#2e705@Offset(281.4, 223.1), RenderIgnorePointer#747df@Offset(281.4, 223.1), RenderSemanticsAnnotations#9f26d@Offset(281.4, 223.1), RenderPointerListener#fde77@Offset(281.4, 223.1), RenderSemanticsGestureHandler#79153@Offset(281.4, 223.1), RenderPointerListener#b890c@Offset(281.4, 223.1), _RenderScrollSemantics#22cec@Offset(281.4, 223.1), RenderClipRect#eb041@Offset(281.4, 223.1), RenderPadding#29a1e@Offset(281.4, 223.1), RenderStack#c9244@Offset(281.4, 223.1), RenderCustomMultiChildLayoutBox#a9d6f@Offset(281.4, 223.1), _RenderInkFeatures#9b5ef@Offset(281.4, 223.1), RenderPhysicalModel#7078b@Offset(281.4, 223.1), RenderSemanticsAnnotations#4e9bf@Offset(281.4, 223.1), RenderRepaintBoundary#13b9f@Offset(281.4, 223.1), RenderIgnorePointer#2d9cc@Offset(281.4, 223.1), _RenderSnapshotWidget#15919@Offset(281.4, 223.1), _RenderSnapshotWidget#bc413@Offset(281.4, 223.1), _RenderSnapshotWidget#bbfac@Offset(281.4, 223.1), _RenderSnapshotWidget#bd352@Offset(281.4, 223.1), RenderRepaintBoundary#88dd1@Offset(281.4, 223.1), RenderSemanticsAnnotations#c7004@Offset(281.4, 223.1), RenderOffstage#e421a@Offset(281.4, 223.1), RenderSemanticsAnnotations#38c08@Offset(281.4, 223.1), _RenderTheater#35cfb@Offset(281.4, 223.1), RenderAbsorbPointer#f8ba1@Offset(281.4, 223.1), RenderPointerListener#d5c12@Offset(281.4, 223.1), RenderSemanticsAnnotations#4a824@Offset(281.4, 223.1), RenderSemanticsAnnotations#b9547@Offset(281.4, 223.1), RenderTapRegionSurface#f9eb9@Offset(281.4, 223.1), RenderSemanticsAnnotations#738a6@Offset(281.4, 223.1), RenderSemanticsAnnotations#356aa@Offset(281.4, 223.1), RenderSemanticsAnnotations#97129@Offset(281.4, 223.1), HitTestEntry<HitTestTarget>#d0819(_ReusableRenderView#c1c80), HitTestEntry<HitTestTarget>#fe424(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:1941:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1792:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1040:18)
+#3      toHome (file:///home/runner/work/Hgfgh/Hgfgh/test/tour_600_test.dart:65:16)
+<asynchronous suspension>
+#4      main.<anonymous closure> (file:///home/runner/work/Hgfgh/Hgfgh/test/tour_600_test.dart:105:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:189:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1032:5)
+<asynchronous suspension>
+#7      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+::endgroup::
+✅ /home/runner/work/Hgfgh/Hgfgh/test/sphere_view_test.dart: fibonacci sphere: har bindu unit gola par hota hai
+✅ /home/runner/work/Hgfgh/Hgfgh/test/sphere_view_test.dart: fibonacci sphere: ek hi card saamne beech me
+✅ /home/runner/work/Hgfgh/Hgfgh/test/sphere_view_test.dart: sphere view render hota hai — headline + card naam
+✅ /home/runner/work/Hgfgh/Hgfgh/test/duration_test.dart: har field ke har step par duration dono bhashaon me bhara hai
+✅ /home/runner/work/Hgfgh/Hgfgh/test/duration_test.dart: har step/course/exam node par duration khaali nahi
+✅ /home/runner/work/Hgfgh/Hgfgh/test/catalog_test.dart: catalog me 250 fields aur 10 categories hain
+✅ /home/runner/work/Hgfgh/Hgfgh/test/catalog_test.dart: 250 fields ke roadmap taiyaar hain, sabke path node asal me hain
+✅ /home/runner/work/Hgfgh/Hgfgh/test/catalog_test.dart: koi field taiyaar-nahi nahi bacha (jhootha roadmap nahi)
+✅ /home/runner/work/Hgfgh/Hgfgh/test/catalog_test.dart: har taiyaar field ki asal photo file maujood hai
+✅ /home/runner/work/Hgfgh/Hgfgh/test/catalog_test.dart: har naye node par English naam/one-line aur eligibility note hai
+✅ /home/runner/work/Hgfgh/Hgfgh/test/catalog_test.dart: har field ka English one-line maujood hai
+✅ /home/runner/work/Hgfgh/Hgfgh/test/catalog_test.dart: search: English, Hindi dono se field milta hai
+✅ /home/runner/work/Hgfgh/Hgfgh/test/language_purity_test.dart: data: kisi bhi *_en field me Devanagari nahi, _en khaali nahi
+::group::✅ /home/runner/work/Hgfgh/Hgfgh/test/tour_360_test.dart: Saari mukhya screens bina overflow ke — Size(360, 640)
+
+Warning: A call to tap() with finder "Found 1 widget with type "TextField" (ignoring all but first): [
+  TextField(controller: TextEditingController#9352c(TextEditingValue(text: ┤├, selection: TextSelection.invalid, composing: TextRange(start: -1, end: -1))), decoration: InputDecoration(hintText: "Search any field — CA, MBBS, Pilot…", isDense: true, contentPadding: EdgeInsets(2.0, 0.0, 2.0, 0.0), focusedBorder: _NoInputBorder(), enabledBorder: _NoInputBorder(), border: _NoInputBorder()), style: TextStyle(inherit: true, color: Color(0xff5a6d7e), size: 22.0, height: 1.1x), textInputAction: search, dependencies: [DefaultSelectionStyle, InheritedCupertinoTheme, MediaQuery, UnmanagedRestorationScope, _InheritedTheme, _LocalizationsScope-[GlobalKey#84fa2]], state: _TextFieldState#45cee),
+]" derived an Offset (Offset(169.3, 188.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderMouseRegion#50d72 relayoutBoundary=up1 NEEDS-PAINT
+The hit test result at that offset is: HitTestResult(RenderDecoratedBox#f6b70@Offset(169.3, 188.0), RenderStack#a1cd2@Offset(169.3, 188.0), RenderAspectRatio#d245e@Offset(169.3, 188.0), RenderRepaintBoundary#ee748@Offset(169.3, 188.0), RenderIndexedSemantics#df968@Offset(169.3, 188.0), RenderSliverList@(mainAxis: 188.00955850144092, crossAxis: 169.25799999999998), RenderSliverPadding@(mainAxis: 188.00955850144092, crossAxis: 169.25799999999998), RenderViewport#4f538@Offset(169.3, 188.0), RenderIgnorePointer#8834e@Offset(169.3, 188.0), RenderSemanticsAnnotations#11f1e@Offset(169.3, 188.0), RenderPointerListener#6d31e@Offset(169.3, 188.0), RenderSemanticsGestureHandler#09d15@Offset(169.3, 188.0), RenderPointerListener#11ea0@Offset(169.3, 188.0), _RenderScrollSemantics#76232@Offset(169.3, 188.0), RenderClipRect#1619c@Offset(169.3, 188.0), RenderPadding#9e4e9@Offset(169.3, 188.0), RenderStack#3cb05@Offset(169.3, 188.0), RenderCustomMultiChildLayoutBox#66dfc@Offset(169.3, 188.0), _RenderInkFeatures#625cf@Offset(169.3, 188.0), RenderPhysicalModel#dff1e@Offset(169.3, 188.0), RenderSemanticsAnnotations#539f0@Offset(169.3, 188.0), RenderRepaintBoundary#f2f2e@Offset(169.3, 188.0), RenderIgnorePointer#52272@Offset(169.3, 188.0), _RenderSnapshotWidget#449a0@Offset(169.3, 188.0), _RenderSnapshotWidget#727e0@Offset(169.3, 188.0), _RenderSnapshotWidget#f2378@Offset(169.3, 188.0), _RenderSnapshotWidget#fb25c@Offset(169.3, 188.0), RenderRepaintBoundary#80522@Offset(169.3, 188.0), RenderSemanticsAnnotations#6872b@Offset(169.3, 188.0), RenderOffstage#0d159@Offset(169.3, 188.0), RenderSemanticsAnnotations#29d64@Offset(169.3, 188.0), _RenderTheater#779f7@Offset(169.3, 188.0), RenderAbsorbPointer#610a7@Offset(169.3, 188.0), RenderPointerListener#adb4f@Offset(169.3, 188.0), RenderSemanticsAnnotations#55c37@Offset(169.3, 188.0), RenderSemanticsAnnotations#29d21@Offset(169.3, 188.0), RenderTapRegionSurface#ffbf8@Offset(169.3, 188.0), RenderSemanticsAnnotations#a45cd@Offset(169.3, 188.0), RenderSemanticsAnnotations#7eed5@Offset(169.3, 188.0), RenderSemanticsAnnotations#40499@Offset(169.3, 188.0), HitTestEntry<HitTestTarget>#17a62(_ReusableRenderView#5e341), HitTestEntry<HitTestTarget>#76d06(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:1941:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1792:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1040:18)
+#3      toHome (file:///home/runner/work/Hgfgh/Hgfgh/test/tour_360_test.dart:65:16)
+<asynchronous suspension>
+#4      main.<anonymous closure> (file:///home/runner/work/Hgfgh/Hgfgh/test/tour_360_test.dart:105:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:189:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1032:5)
+<asynchronous suspension>
+#7      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+::endgroup::
+::group::✅ /home/runner/work/Hgfgh/Hgfgh/test/language_purity_test.dart: screens: English mode me Home + Aaj par Devanagari nahi
+
+Warning: A call to tap() with finder "Found 1 widget with type "TextField" (ignoring all but first): [
+  TextField(controller: TextEditingController#37b2e(TextEditingValue(text: ┤├, selection: TextSelection.invalid, composing: TextRange(start: -1, end: -1))), decoration: InputDecoration(hintText: "Search any field — CA, MBBS, Pilot…", isDense: true, contentPadding: EdgeInsets(2.0, 0.0, 2.0, 0.0), focusedBorder: _NoInputBorder(), enabledBorder: _NoInputBorder(), border: _NoInputBorder()), style: TextStyle(inherit: true, color: Color(0xff5a6d7e), size: 70.3, height: 1.1x), textInputAction: search, dependencies: [DefaultSelectionStyle, InheritedCupertinoTheme, MediaQuery, UnmanagedRestorationScope, _InheritedTheme, _LocalizationsScope-[GlobalKey#15d9e]], state: _TextFieldState#90113),
+]" derived an Offset (Offset(505.7, 293.4)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderMouseRegion#3f41f relayoutBoundary=up1 NEEDS-PAINT
+The hit test result at that offset is: HitTestResult(RenderDecoratedBox#bd03b@Offset(505.7, 293.4), RenderStack#50350@Offset(505.7, 293.4), RenderAspectRatio#41ba6@Offset(505.7, 293.4), RenderRepaintBoundary#8c154@Offset(505.7, 293.4), RenderIndexedSemantics#2d4c5@Offset(505.7, 293.4), RenderSliverList@(mainAxis: 293.39639423631127, crossAxis: 505.678), RenderSliverPadding@(mainAxis: 293.39639423631127, crossAxis: 505.678), RenderViewport#61790@Offset(505.7, 293.4), RenderIgnorePointer#25f0d@Offset(505.7, 293.4), RenderSemanticsAnnotations#01cef@Offset(505.7, 293.4), RenderPointerListener#1d73c@Offset(505.7, 293.4), RenderSemanticsGestureHandler#fa229@Offset(505.7, 293.4), RenderPointerListener#c1547@Offset(505.7, 293.4), _RenderScrollSemantics#8f15b@Offset(505.7, 293.4), RenderClipRect#b14de@Offset(505.7, 293.4), RenderPadding#5f37b@Offset(505.7, 293.4), RenderStack#9cfe0@Offset(505.7, 293.4), RenderCustomMultiChildLayoutBox#7f4dd@Offset(505.7, 293.4), _RenderInkFeatures#0eaaf@Offset(505.7, 293.4), RenderPhysicalModel#ae71a@Offset(505.7, 293.4), RenderSemanticsAnnotations#48f05@Offset(505.7, 293.4), RenderRepaintBoundary#a5299@Offset(505.7, 293.4), RenderIgnorePointer#b2408@Offset(505.7, 293.4), _RenderSnapshotWidget#9a465@Offset(505.7, 293.4), _RenderSnapshotWidget#b5929@Offset(505.7, 293.4), _RenderSnapshotWidget#a4894@Offset(505.7, 293.4), _RenderSnapshotWidget#ad0ba@Offset(505.7, 293.4), RenderRepaintBoundary#7b435@Offset(505.7, 293.4), RenderSemanticsAnnotations#63364@Offset(505.7, 293.4), RenderOffstage#04a22@Offset(505.7, 293.4), RenderSemanticsAnnotations#11ad3@Offset(505.7, 293.4), _RenderTheater#3a5ba@Offset(505.7, 293.4), RenderAbsorbPointer#90818@Offset(505.7, 293.4), RenderPointerListener#c2256@Offset(505.7, 293.4), RenderSemanticsAnnotations#93680@Offset(505.7, 293.4), RenderSemanticsAnnotations#2c44f@Offset(505.7, 293.4), RenderTapRegionSurface#1c067@Offset(505.7, 293.4), RenderSemanticsAnnotations#d55cd@Offset(505.7, 293.4), RenderSemanticsAnnotations#2cff8@Offset(505.7, 293.4), RenderSemanticsAnnotations#2daae@Offset(505.7, 293.4), HitTestEntry<HitTestTarget>#009e9(_ReusableRenderView#36a10), HitTestEntry<HitTestTarget>#c3d77(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:1941:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1792:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1040:18)
+#3      main.<anonymous closure> (file:///home/runner/work/Hgfgh/Hgfgh/test/language_purity_test.dart:117:18)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:189:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1032:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+::endgroup::
+
+🎉 65 tests passed.
+TEST_EXIT=0
+== flutter build apk --release --split-per-abi ==
+
+Running Gradle task 'assembleRelease'...                        
+Warning: The plugin sqlite3_flutter_libs requires Android SDK version 35 or higher.
+For more information about build configuration, see https://flutter.dev/to/review-gradle-config.
+Your project is configured to compile against Android SDK 34, but the following plugin(s) require to be compiled against a higher Android SDK version:
+- sqlite3_flutter_libs compiles against Android SDK 35
+Fix this issue by compiling against the highest Android SDK version (they are backward compatible).
+Add the following to /home/runner/work/Hgfgh/Hgfgh/android/app/build.gradle:
+
+    android {
+        compileSdk = 35
+        ...
+    }
+
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+Checking the license for package Android SDK Build-Tools 33.0.1 in /usr/local/lib/android/sdk/licenses
+License for package Android SDK Build-Tools 33.0.1 accepted.
+Preparing "Install Android SDK Build-Tools 33.0.1 v.33.0.1".
+"Install Android SDK Build-Tools 33.0.1 v.33.0.1" ready.
+Installing Android SDK Build-Tools 33.0.1 in /usr/local/lib/android/sdk/build-tools/33.0.1
+"Install Android SDK Build-Tools 33.0.1 v.33.0.1" complete.
+"Install Android SDK Build-Tools 33.0.1 v.33.0.1" finished.
+Expected to find fonts for (packages/cupertino_icons/CupertinoIcons, MaterialIcons), but found (MaterialIcons). This usually means you are referring to font families in an IconData class but not including them in the assets section of your pubspec.yaml, are missing the package that would include them, or are missing "uses-material-design: true".
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 13972 bytes (99.2% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Caught exception: Already watching path: /home/runner/work/Hgfgh/Hgfgh/android
+Info: Proguard configuration rule does not match anything: `-keepclassmembers class j$.util.concurrent.ConcurrentHashMap$TreeBin {
+  int lockState;
+}`
+Info: Proguard configuration rule does not match anything: `-keepclassmembers class j$.util.concurrent.ConcurrentHashMap {
+  int sizeCtl;
+  int transferIndex;
+  long baseCount;
+  int cellsBusy;
+}`
+Info: Proguard configuration rule does not match anything: `-keepclassmembers class j$.util.concurrent.ConcurrentHashMap$CounterCell {
+  long value;
+}`
+Info: Proguard configuration rule does not match anything: `-keepclassmembers class j$.util.IntSummaryStatistics {
+  long count;
+  long sum;
+  int min;
+  int max;
+}`
+Info: Proguard configuration rule does not match anything: `-keepclassmembers class j$.util.LongSummaryStatistics {
+  long count;
+  long sum;
+  long min;
+  long max;
+}`
+Info: Proguard configuration rule does not match anything: `-keepclassmembers class j$.util.DoubleSummaryStatistics {
+  long count;
+  double sum;
+  double min;
+  double max;
+}`
+Running Gradle task 'assembleRelease'...                          252.1s
+✓ Built build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk (28.9MB)
+✓ Built build/app/outputs/flutter-apk/app-arm64-v8a-release.apk (31.4MB)
+✓ Built build/app/outputs/flutter-apk/app-x86_64-release.apk (32.5MB)
+BUILD_EXIT=0
+== outputs ==
+total 90636
+drwxr-xr-x 2 runner runner     4096 Dec  2 06:05 .
+drwxr-xr-x 7 runner runner     4096 Dec  2 06:05 ..
+-rw-r--r-- 1 runner runner 31382441 Dec  2 06:05 app-arm64-v8a-release.apk
+-rw-r--r-- 1 runner runner       40 Dec  2 06:05 app-arm64-v8a-release.apk.sha1
+-rw-r--r-- 1 runner runner 28874003 Dec  2 06:05 app-armeabi-v7a-release.apk
+-rw-r--r-- 1 runner runner       40 Dec  2 06:05 app-armeabi-v7a-release.apk.sha1
+-rw-r--r-- 1 runner runner 32528240 Dec  2 06:05 app-x86_64-release.apk
+-rw-r--r-- 1 runner runner       40 Dec  2 06:05 app-x86_64-release.apk.sha1

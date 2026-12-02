@@ -1,0 +1,4 @@
+SUCCESS
+5bdb47f10c9a502c33c2a6a83bc8ea01ed0dad491b283709a53f1c36828b0e99  /home/runner/work/Hgfgh/Hgfgh/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+-rw-r--r-- 1 runner runner 31382441 Dec  2 06:05 /home/runner/work/Hgfgh/Hgfgh/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+2026-12-02T06:05:54Z
